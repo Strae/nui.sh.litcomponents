@@ -1,0 +1,15 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+  background: var(--nlc-paper-bg, var(--nlc-color-card));
+  color: var(--nlc-color-card-foreground);
+  border-radius: var(--nlc-paper-radius, var(--nlc-radius-md));
+}
+:host([with-border]) {
+  border: 1px solid var(--nlc-paper-border-color, var(--nlc-color-border));
+}
+:host([radius="0"]) {
+  border-radius: 0;
+}
+@include style-props;

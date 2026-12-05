@@ -1,0 +1,147 @@
+<p>
+  Rich text with values: type <code>{{</code> (or press <b>Value</b>) to pick
+  from the tree, <code>.</code> or Enter to go into a relation,
+  <code>{{iva</code> to find a value further down, Enter, Tab or
+  <code>}}</code> to insert. The pills keep the size of the text around them.
+  Type <code>/</code> at the start of a line for the commands
+  (<code>/tit</code>, <code>/elenco</code>, <code>/h2</code>).
+</p>
+<label
+  style="
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  "
+>
+  <input type="checkbox" id="rt-demo-values" /> Show sample values
+</label>
+<nlc-rich-text
+  id="rt-demo"
+  label="Testo del preventivo"
+  placeholder="Scrivi qui, {{ per inserire un dato…"
+></nlc-rich-text>
+<pre
+  id="rt-demo-out"
+  style="max-height: 12rem; overflow: auto; font-size: 0.75rem"
+></pre>
+<script>
+  {
+    const company = (tone) => () => [
+      {
+        key: "name",
+        kind: "field",
+        label: "Ragione sociale",
+        value: "text",
+        preview: "Acme S.r.l.",
+      },
+      {
+        key: "vatNumber",
+        kind: "field",
+        label: "Partita IVA",
+        value: "text",
+        preview: "IT01234567890",
+      },
+      {
+        key: "city",
+        kind: "field",
+        label: "Città",
+        value: "text",
+        preview: "Milano",
+      },
+    ];
+    const tree = [
+      {
+        key: "quote",
+        kind: "root",
+        label: "Preventivo",
+        tone: "#c95d3b",
+        children: () => [
+          {
+            key: "number",
+            kind: "field",
+            label: "Numero",
+            value: "text",
+            preview: "202611.0042",
+          },
+          {
+            key: "quoteDate",
+            kind: "field",
+            label: "Data",
+            value: "date",
+            preview: "18/11/2026",
+          },
+          {
+            key: "totalAmount",
+            kind: "field",
+            label: "Totale",
+            value: "number",
+            preview: "12.345,68 €",
+          },
+          {
+            key: "buyer_company",
+            kind: "entity",
+            label: "Cliente",
+            value: "record",
+            tone: "#2563eb",
+            children: company(),
+          },
+          {
+            key: "seller_company",
+            kind: "entity",
+            label: "Venditore",
+            value: "record",
+            tone: "#0d9488",
+            children: company(),
+          },
+        ],
+      },
+      {
+        key: "today",
+        kind: "system",
+        label: "Oggi",
+        value: "date",
+        preview: "18/11/2026",
+        tone: "#16a34a",
+      },
+    ];
+    const el = document.getElementById("rt-demo");
+    const out = document.getElementById("rt-demo-out");
+    el.tree = tree;
+    el.doc = {
+      type: "doc",
+      content: [
+        {
+          type: "heading",
+          attrs: { level: 1 },
+          content: [
+            { type: "text", text: "Preventivo " },
+            { type: "variable", attrs: { path: "quote.number" } },
+          ],
+        },
+        {
+          type: "paragraph",
+          content: [
+            { type: "text", text: "Spettabile " },
+            { type: "variable", attrs: { path: "quote.buyer_company.name" } },
+            { type: "text", text: ", le inviamo la nostra offerta del " },
+            {
+              type: "variable",
+              attrs: {
+                path: "quote.quoteDate",
+                format: { kind: "date", pattern: "d MMMM yyyy" },
+              },
+            },
+            { type: "text", text: "." },
+          ],
+        },
+      ],
+    };
+    const show = () => (out.textContent = JSON.stringify(el.doc, null, 1));
+    show();
+    el.addEventListener("input", show);
+    document
+      .getElementById("rt-demo-values")
+      .addEventListener("change", (e) => (el.showValues = e.target.checked));
+  }
+</script>

@@ -1,0 +1,116 @@
+{
+  "name": "nui.sh.litcomponents",
+  "version": "0.2.0",
+  "description": "Customizable web components built with Lit",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.21.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/components/*/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "README.md",
+    "docs",
+    "THIRD-PARTY-NOTICES.md",
+    "!dist/opencalc",
+    "licenses"
+  ],
+  "keywords": [
+    "web-components",
+    "lit",
+    "sass",
+    "ui",
+    "theme",
+    "mobile-first"
+  ],
+  "scripts": {
+    "index": "node scripts/gen-index.mjs",
+    "predev": "npm run index",
+    "prebuild": "npm run index",
+    "pretypecheck": "npm run index",
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.build.json && npm run cem",
+    "cem": "cem analyze --config custom-elements-manifest.config.mjs",
+    "size": "node scripts/size.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/unit/*.test.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run typecheck && npm test && npm run build && npm run size",
+    "prepublishOnly": "npm run check",
+    "prestorybook": "npm run index && node scripts/gen-stories.mjs",
+    "storybook": "storybook dev --port 6006",
+    "prebuild-storybook": "npm run index && node scripts/gen-stories.mjs",
+    "build-storybook": "storybook build",
+    "spreadsheet:assets": "node scripts/prepare-opencalc.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@lezer/highlight": "^1.2.5",
+    "@tanstack/table-core": "9.3.1",
+    "@tanstack/virtual-core": "3.19.16",
+    "lit": "^3.3.3",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.2",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.12.7",
+    "prosemirror-view": "^1.44.0"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@opencalc/sheet": "0.0.1",
+    "@storybook/web-components-vite": "^10.6.10",
+    "exceljs": "^4.4.0",
+    "prettier": "^3.10.1",
+    "sass-embedded": "^1.108.2",
+    "storybook": "^10.6.10",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  },
+  "customElements": "custom-elements.json",
+  "sideEffects": [
+    "./src/**/*.ts",
+    "./dist/**/*.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Strae/nui.sh.litcomponents.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Strae/nui.sh.litcomponents/issues"
+  }
+}

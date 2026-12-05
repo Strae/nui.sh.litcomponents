@@ -1,0 +1,321 @@
+// The "ding" toast: a round badge that opens into a pill. The dock's colors (dark on every scheme), status color mixed towards the
+// text so it reads on that background.
+:host {
+  --_size: var(--nlc-toast-size, 44px);
+  --_bg: var(--nlc-toast-bg, var(--nlc-dock-bg, #1c1917));
+  --_fg: var(--nlc-toast-color, var(--nlc-dock-color, #fafaf9));
+  --_ring: var(
+    --nlc-toast-border,
+    var(--nlc-dock-border, color-mix(in srgb, var(--_fg) 14%, transparent))
+  );
+  --_c: color-mix(in srgb, var(--nlc-color-info, #2563eb) 70%, var(--_fg));
+  display: block;
+  pointer-events: auto;
+  font-family: var(--nlc-font-family, inherit);
+  font-size: calc(
+    var(--nlc-font-size-sm, 0.875rem) * var(--nlc-notification-text-scale, 1)
+  );
+  font-weight: 500;
+  line-height: 1.3;
+}
+:host([color="success"]) {
+  --_c: color-mix(in srgb, var(--nlc-color-success, #059669) 70%, var(--_fg));
+}
+:host([color="danger"]),
+:host([color="error"]),
+:host([color="red"]) {
+  --_c: color-mix(in srgb, var(--nlc-color-danger, #dc2626) 70%, var(--_fg));
+}
+:host([color="warning"]) {
+  --_c: color-mix(in srgb, var(--nlc-color-warning, #d97706) 70%, var(--_fg));
+}
+:host([color="primary"]) {
+  --_c: color-mix(in srgb, var(--nlc-color-primary, #2563eb) 70%, var(--_fg));
+}
+
+.pill {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: calc(var(--_size) / 2);
+  overflow: hidden;
+  color: var(--_fg);
+  background: var(--_bg);
+  box-shadow:
+    0 0 0 1px var(--_ring),
+    0 8px 24px -8px rgb(0 0 0 / 0.35);
+
+  // Grows from the corner it is anchored to.
+  transform-origin: 100% 100%;
+}
+:host([position$="left"]) .pill {
+  transform-origin: 0 100%;
+}
+:host([position$="center"]) .pill {
+  transform-origin: 50% 100%;
+}
+:host([position="top-right"]) .pill {
+  transform-origin: 100% 0;
+}
+:host([position="top-left"]) .pill {
+  transform-origin: 0 0;
+}
+:host([position="top-center"]) .pill {
+  transform-origin: 50% 0;
+}
+
+.icon {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: var(--_size);
+  height: var(--_size);
+  display: grid;
+  place-items: center;
+  color: var(--_c);
+}
+.icon ::slotted(*) {
+  width: 20px;
+  height: 20px;
+}
+.badge {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: nlc-toast-swap 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.1s both;
+}
+.svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nlc-toast-draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
+}
+.svg path:nth-child(n + 2) {
+  animation-duration: 0.32s;
+  animation-delay: 0.55s;
+}
+.svg path:nth-child(3) {
+  animation-delay: 0.63s;
+}
+// Each status has its own small gesture once drawn.
+.badge[data-kind="success"] .svg {
+  animation:
+    nlc-toast-swap 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.1s both,
+    nlc-toast-pulse 0.45s cubic-bezier(0.3, 1.5, 0.6, 1) 0.8s;
+}
+.badge[data-kind="success"]::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--_c);
+  opacity: 0;
+  animation: nlc-toast-ripple 0.7s cubic-bezier(0.2, 0, 0, 1) 0.8s;
+}
+.badge[data-kind="danger"] .svg {
+  animation:
+    nlc-toast-swap 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.1s both,
+    nlc-toast-shake 0.42s cubic-bezier(0.3, 0, 0.3, 1) 0.85s;
+}
+.badge[data-kind="warning"] .svg path:nth-child(2) {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: nlc-toast-drop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) 0.55s both;
+}
+.badge[data-kind="warning"] .svg path:nth-child(3),
+.badge[data-kind="info"] .svg path:nth-child(3) {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: nlc-toast-dot 0.38s cubic-bezier(0.3, 1.5, 0.6, 1) 0.7s both;
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--_fg) 25%, transparent);
+  border-top-color: var(--_c);
+  animation: nlc-toast-spin 0.8s linear infinite;
+}
+
+// The body sits at its own width next to the badge; the pill (overflow hidden) reveals it while opening.
+.body {
+  position: absolute;
+  inset-inline-start: var(--_size);
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  max-width: min(
+    400px,
+    calc(100vw - 2 * var(--nlc-notifications-offset, 16px) - var(--_size))
+  );
+  min-height: var(--_size);
+  padding-inline-end: 8px;
+  box-sizing: border-box;
+}
+.copy {
+  min-width: 0;
+  max-width: 340px;
+  padding-block: 11px;
+  padding-inline-end: 6px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.title {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.desc {
+  margin-top: 2px;
+  font-size: 0.93em;
+  font-weight: 450;
+  opacity: 0.72;
+}
+.copy:not([data-heading]) .desc {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  opacity: 1;
+}
+.count {
+  margin-inline-start: 6px;
+  font-weight: 600;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+.close {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in srgb, var(--_fg) 65%, transparent);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
+}
+.close::before {
+  content: "";
+  position: absolute;
+  inset: -8px -3px;
+}
+.close:hover {
+  background: color-mix(in srgb, var(--_fg) 12%, transparent);
+  color: var(--_fg);
+}
+.close:focus-visible {
+  outline: 2px solid var(--_fg);
+  outline-offset: 2px;
+}
+.close svg {
+  width: 12px;
+  height: 12px;
+}
+.timer {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--_c);
+  opacity: 0.5;
+  transform-origin: left;
+  animation: nlc-toast-timer var(--_life, 5s) linear forwards;
+  pointer-events: none;
+}
+:host(:hover) .timer,
+:host(:focus-within) .timer {
+  animation-play-state: paused;
+}
+
+@keyframes nlc-toast-swap {
+  from {
+    opacity: 0;
+    scale: 0.25;
+  }
+}
+@keyframes nlc-toast-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nlc-toast-pulse {
+  40% {
+    transform: scale(1.14);
+  }
+}
+@keyframes nlc-toast-ripple {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes nlc-toast-shake {
+  20% {
+    translate: -2.5px 0;
+  }
+  45% {
+    translate: 2.5px 0;
+  }
+  70% {
+    translate: -1.5px 0;
+  }
+  to {
+    translate: 0;
+  }
+}
+@keyframes nlc-toast-drop {
+  from {
+    opacity: 0;
+    translate: 0 -5px;
+  }
+}
+@keyframes nlc-toast-dot {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+@keyframes nlc-toast-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes nlc-toast-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg,
+  .svg path,
+  .badge::after {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .timer {
+    display: none;
+  }
+}

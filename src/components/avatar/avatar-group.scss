@@ -1,0 +1,8 @@
+:host {
+  --_spacing: var(--nlc-avatar-group-spacing, -8px);
+  display: inline-flex;
+  align-items: center;
+}
+::slotted(*:not(:first-child)) {
+  margin-inline-start: var(--_spacing);
+}

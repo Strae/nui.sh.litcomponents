@@ -1,0 +1,99 @@
+<nlc-json-input id="json-object" label="Impostazioni"></nlc-json-input>
+<nlc-json-input
+  id="json-array"
+  label="Etichette"
+  shape="array"
+  helper='Un array JSON, ad esempio ["a", "b"]'
+></nlc-json-input>
+<nlc-json-input
+  label="Settings (English labels)"
+  format-label="Format"
+  invalid-label="Invalid JSON"
+  object-label="A JSON object is required"
+></nlc-json-input>
+<nlc-json-input
+  id="json-schema"
+  label="Configurazione di loadRecord (con schema, alberi e «Inserisci dato»)"
+  helper="Chiavi e valori proposti dallo schema; entityTypeKey e sortBy si scelgono dall'albero; i problemi sono elencati sotto"
+></nlc-json-input>
+<script type="module">
+  const object = document.getElementById("json-object");
+  object.jsonValue = { calculation: { role: "quantity" }, preserved: true };
+  document.getElementById("json-array").jsonValue = ["urgent", "vip"];
+  const fields = (type) => [
+    { key: "number", label: `${type}: numero`, kind: "field", value: "text" },
+    {
+      key: "totalAmount",
+      label: `${type}: totale`,
+      kind: "field",
+      value: "number",
+    },
+  ];
+  const types = ["quote", "quote_item", "invoice"].map((key) => ({
+    key,
+    label: key,
+    kind: "entity",
+  }));
+  const withSchema = document.getElementById("json-schema");
+  withSchema.trees = { entityTypes: types, fields: fields("quote") };
+  withSchema.variables = [
+    {
+      key: "input",
+      label: "Input",
+      kind: "root",
+      children: () => [
+        { key: "quoteId", label: "Preventivo", kind: "field", value: "text" },
+      ],
+    },
+    {
+      key: "context",
+      label: "Contesto",
+      kind: "root",
+      children: () => [
+        {
+          key: "quote",
+          label: "Preventivo caricato",
+          kind: "entity",
+          children: () => fields("quote"),
+        },
+      ],
+    },
+  ];
+  withSchema.schema = {
+    type: "object",
+    additionalProperties: false,
+    required: ["entityTypeKey", "id"],
+    properties: {
+      entityTypeKey: {
+        type: "string",
+        title: "Tipo di entità",
+        "x-tree": "entityTypes",
+      },
+      id: { type: "string", title: "Id del record", "x-expression": true },
+      children: {
+        type: "array",
+        items: {
+          type: "object",
+          required: ["alias", "entityTypeKey", "parentField"],
+          additionalProperties: false,
+          properties: {
+            alias: { type: "string" },
+            entityTypeKey: { type: "string", "x-tree": "entityTypes" },
+            parentField: { type: "string" },
+            sortBy: { type: "string", "x-tree": "fields" },
+            optional: { type: "boolean" },
+          },
+        },
+      },
+    },
+  };
+  withSchema.jsonValue = {
+    entityTypeKey: "quote",
+    id: "${ input.quoteId }",
+    children: [{ alias: "items", extra: 1 }],
+  };
+  for (const input of document.querySelectorAll("nlc-json-input"))
+    input.addEventListener("nlc-json-change", (event) =>
+      console.debug("nlc-json-change", event.detail),
+    );
+</script>

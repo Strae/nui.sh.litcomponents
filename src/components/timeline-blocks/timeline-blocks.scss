@@ -1,0 +1,94 @@
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+  --_tone: var(--nlc-block-color, var(--nlc-color-text-muted, #666));
+}
+:host([tone="entity"]) {
+  --_tone: var(--nlc-block-color, var(--_seg-entity));
+}
+:host([tone="field"]) {
+  --_tone: var(--nlc-block-color, var(--_seg-field));
+}
+:host([tone="value"]) {
+  --_tone: var(--nlc-block-color, var(--_seg-value));
+}
+:host([tone="rule"]) {
+  --_tone: var(--nlc-block-color, var(--_seg-root));
+}
+:host([tone="system"]) {
+  --_tone: var(--nlc-block-color, var(--_seg-system));
+}
+[part="block"] {
+  position: relative;
+  display: grid;
+  gap: var(--nlc-space-sm, 0.75rem);
+  min-width: 0;
+  padding: var(--nlc-space-sm, 0.75rem) var(--nlc-space-md, 1rem);
+  border: 1.5px solid color-mix(in srgb, var(--_tone) 55%, transparent);
+  border-radius: var(--nlc-radius-lg, 12px);
+  background: var(--nlc-color-card, transparent);
+}
+[part="ball"] {
+  display: var(--_ball-display, grid);
+  position: absolute;
+  inset-inline-start: -3rem;
+  top: 0.6rem;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px solid var(--_tone);
+  border-radius: 50%;
+  background: var(--nlc-color-card, #fff);
+  color: var(--_tone);
+  font: 700 0.8rem var(--nlc-font-family-monospace, monospace);
+}
+[part="tag"] {
+  margin: 0;
+}
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1.5px solid var(--_tone);
+  border-radius: 4px;
+  color: var(--_tone);
+  font: 700 0.7rem var(--nlc-font-family-monospace, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  cursor: pointer;
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--_tone);
+  outline-offset: 2px;
+}
+.chev {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-inline-end: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: transform 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chev {
+    transition: none;
+  }
+}
+:host([collapsed]) .chev {
+  transform: rotate(-45deg);
+}
+[part="content"][hidden] {
+  display: none;
+}
+[part="content"] {
+  display: grid;
+  gap: var(--nlc-space-sm, 0.75rem);
+  min-width: 0;
+}

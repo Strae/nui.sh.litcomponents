@@ -1,0 +1,36 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+}
+[part="content"] {
+  position: relative;
+  overflow: hidden;
+  transition: max-height var(--nlc-motion-duration) var(--nlc-motion-easing);
+}
+:host([data-overflowing]:not([expanded])) [part="content"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.5em;
+  background: linear-gradient(
+    transparent,
+    var(--nlc-spoiler-fade, var(--nlc-color-bg))
+  );
+  pointer-events: none;
+}
+[part="control"] {
+  all: unset;
+  margin-top: var(--nlc-space-xs);
+  color: var(--nlc-color-primary);
+  font-size: var(--nlc-font-size-sm);
+  cursor: pointer;
+  border-radius: var(--nlc-radius-xs);
+
+  &:hover {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

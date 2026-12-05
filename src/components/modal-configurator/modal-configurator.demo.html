@@ -1,0 +1,62 @@
+<nlc-group>
+  <nlc-button id="cfg-open">Apri il configuratore</nlc-button>
+</nlc-group>
+<nlc-modal-configurator id="cfg" size-key="demo">
+  <span slot="title">Configuratore</span>
+  <span slot="meta">Tre schermate che scorrono sui fogli di carta</span>
+  <nlc-text slot="footer-start" c="dimmed" id="cfg-where"></nlc-text>
+  <nlc-button slot="footer" variant="default" id="cfg-back"
+    >Indietro</nlc-button
+  >
+  <nlc-button slot="footer" id="cfg-next">Avanti</nlc-button>
+</nlc-modal-configurator>
+<script>
+  const cfg = document.getElementById("cfg");
+  const steps = [
+    { key: "one", label: "Dati" },
+    { key: "two", label: "Elenco", count: 12 },
+    { key: "three", label: "Riepilogo" },
+  ];
+  const go = (i, dir) => {
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    cfg.direction = dir;
+    cfg.view = steps[i].key;
+    cfg.step = steps[i].key;
+    cfg.crumbs = [
+      { label: "Configuratore", key: "home" },
+      { label: steps[i].label },
+    ];
+    document.getElementById("cfg-where").textContent = steps[i].label;
+  };
+  cfg.steps = steps;
+  cfg.renderView = (view) => {
+    const p = document.createElement("div");
+    p.style.cssText = "display:grid;gap:1rem";
+    const rows = view === "two" ? 30 : 4;
+    for (let n = 1; n <= rows; n++) {
+      const c = document.createElement("div");
+      c.style.cssText =
+        "padding:1rem;border:1px solid var(--nlc-color-border);border-radius:var(--nlc-sheet-card-radius,.5rem);background:var(--nlc-sheet-card-bg,var(--nlc-color-card))";
+      c.textContent = `${steps.find((s) => s.key === view).label} · riga ${n}`;
+      p.append(c);
+    }
+    return p;
+  };
+  go(0, "none");
+  cfg.addEventListener("nlc-step", (e) => {
+    const from = steps.findIndex((s) => s.key === cfg.view);
+    const to = steps.findIndex((s) => s.key === e.detail.key);
+    go(to, to > from ? "forward" : "back");
+  });
+  document.getElementById("cfg-next").addEventListener("click", () => {
+    const i = steps.findIndex((s) => s.key === cfg.view);
+    go(i + 1, "forward");
+  });
+  document.getElementById("cfg-back").addEventListener("click", () => {
+    const i = steps.findIndex((s) => s.key === cfg.view);
+    go(i - 1, "back");
+  });
+  document
+    .getElementById("cfg-open")
+    .addEventListener("click", () => cfg.show());
+</script>

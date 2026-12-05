@@ -1,0 +1,78 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+@include size-map(
+  (
+    xs: 3px,
+    sm: 5px,
+    md: 8px,
+    lg: 12px,
+    xl: 16px,
+  )
+);
+:host {
+  display: block;
+}
+.root {
+  display: flex;
+  overflow: hidden;
+  height: var(--nlc-progress-size, var(--_s));
+  border-radius: var(--nlc-progress-radius, var(--nlc-radius-full));
+  background: var(--nlc-progress-track, var(--nlc-color-surface));
+}
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  background: var(--_c);
+  color: var(--_on);
+  font-size: min(calc(var(--_s) * 0.65), var(--nlc-font-size-xs));
+  font-weight: var(--nlc-font-weight-bold);
+  white-space: nowrap;
+  transition: width var(--nlc-motion-duration-slow) var(--nlc-motion-easing);
+}
+:host([striped]) .section,
+:host([animated]) .section {
+  background-image: linear-gradient(
+    45deg,
+    rgb(255 255 255 / 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgb(255 255 255 / 0.15) 50%,
+    rgb(255 255 255 / 0.15) 75%,
+    transparent 75%
+  );
+  background-size: 1rem 1rem;
+}
+:host([animated]) .section {
+  animation: stripes 1s linear infinite;
+}
+:host([indeterminate]) .section {
+  width: 40% !important;
+  animation: indeterminate 1.4s ease-in-out infinite;
+}
+@keyframes stripes {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@include reduced-motion {
+  :host([animated]) .section,
+  :host([indeterminate]) .section {
+    animation: none;
+  }
+}

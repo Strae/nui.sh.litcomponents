@@ -1,0 +1,21 @@
+@use "mixins" as *;
+:host {
+  box-sizing: border-box;
+  font-family: var(--nlc-font-family);
+  line-height: var(--nlc-font-line-height);
+  letter-spacing: var(--nlc-font-letter-spacing, normal);
+  color: var(--nlc-color-text);
+  -webkit-tap-highlight-color: transparent;
+}
+:host([hidden]) {
+  display: none !important;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+// Scrollbars follow the theme tokens inside every component (shadow roots do not see the document's rules).
+* {
+  @include scrollbar;
+}

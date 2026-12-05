@@ -1,0 +1,27 @@
+@use "../../styles/field" as *;
+@use "../../styles/floating" as *;
+
+@include field;
+@include floating-panel;
+
+.dropdown {
+  z-index: var(--nlc-z-index-dropdown);
+  padding: var(--nlc-space-sm);
+}
+.wrapper {
+  cursor: pointer;
+}
+.control {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.placeholder {
+  color: var(--nlc-color-text-muted);
+}
+.native {
+  cursor: text;
+}

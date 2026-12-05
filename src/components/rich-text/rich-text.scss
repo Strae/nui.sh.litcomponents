@@ -1,0 +1,142 @@
+:host {
+  display: block;
+  --_pill-tone: var(--nlc-color-primary);
+}
+.frame {
+  border: 1px solid
+    var(
+      --nlc-input-border-color,
+      var(--nlc-color-input, var(--nlc-color-border))
+    );
+  border-radius: var(--nlc-input-radius, var(--nlc-radius-md));
+  background: var(--nlc-input-bg, var(--nlc-color-bg));
+}
+.frame:focus-within {
+  border-color: var(--nlc-input-focus-color, var(--nlc-color-primary));
+}
+:host([toolbar="none"]) .frame {
+  border: 0;
+  background: transparent;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-bottom: 1px solid var(--nlc-color-border);
+  font-family: var(--nlc-font-family);
+  font-size: var(--nlc-font-size-sm);
+}
+.toolbar .sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 4px;
+  background: var(--nlc-color-border);
+}
+.toolbar button,
+.toolbar select {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--nlc-radius-sm);
+  background: transparent;
+  color: var(--nlc-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.toolbar button:hover:not(:disabled),
+.toolbar select:hover {
+  background: var(--nlc-color-surface);
+}
+.toolbar button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--nlc-color-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--nlc-color-primary) 12%, transparent);
+  color: var(--nlc-color-primary);
+}
+.toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.toolbar button:focus-visible,
+.toolbar select:focus-visible {
+  outline: 2px solid var(--nlc-color-focus-ring, var(--nlc-color-primary));
+  outline-offset: 1px;
+}
+.toolbar .var {
+  color: var(--nlc-color-primary);
+  font-weight: var(--nlc-font-weight-medium);
+}
+.content {
+  position: relative;
+  min-height: 3em;
+  padding: 0.5em 0.75em;
+}
+:host([toolbar="none"]) .content {
+  padding: 0;
+}
+.ProseMirror {
+  min-height: inherit;
+  outline: none;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.ProseMirror p {
+  margin: 0 0 0.4em;
+}
+.ProseMirror[data-empty]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: var(--nlc-color-text-muted);
+  pointer-events: none;
+}
+.content:not(:has(.ProseMirror))::before {
+  content: attr(data-loading);
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-sm);
+}
+/* the pill: the font of the text around it, the tone of its entity */
+.nlc-var {
+  display: inline;
+  padding: 0 0.25em;
+  border: 1px solid
+    color-mix(in srgb, var(--_tone, var(--_pill-tone)) 55%, transparent);
+  border-radius: 0.3em;
+  background: color-mix(
+    in srgb,
+    var(--_tone, var(--_pill-tone)) 13%,
+    transparent
+  );
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.nlc-var .k {
+  color: color-mix(
+    in srgb,
+    var(--_tone, var(--_pill-tone)) 80%,
+    var(--nlc-color-text)
+  );
+}
+.nlc-var .f {
+  margin-inline-start: 0.2em;
+  opacity: 0.7;
+  font-size: 0.75em;
+  vertical-align: super;
+}
+.nlc-var[data-missing] {
+  border-style: dashed;
+  --_tone: var(--nlc-color-warning, #d97706);
+}
+.nlc-var.selected {
+  outline: 2px solid var(--_tone, var(--_pill-tone));
+  outline-offset: 1px;
+}
+.nlc-var[data-value] .k {
+  color: inherit;
+}

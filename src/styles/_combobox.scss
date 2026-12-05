@@ -1,0 +1,84 @@
+@use "mixins" as *;
+@use "field" as *;
+@use "floating" as *;
+
+// Field + listbox dropdown shared by select, autocomplete, tree-select...
+@mixin combobox {
+  @include field;
+  @include floating-panel;
+
+  .dropdown {
+    z-index: var(--nlc-z-index-dropdown);
+    padding: 4px;
+  }
+  .listbox {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--nlc-space-xs);
+    min-height: 32px;
+    padding: 4px var(--nlc-space-sm);
+    border-radius: var(--nlc-radius-sm);
+    font-size: var(--_fs);
+    cursor: pointer;
+    user-select: none;
+
+    &[data-active] {
+      background: var(--nlc-color-surface);
+    }
+    &[aria-selected="true"] {
+      color: var(--nlc-color-primary);
+      font-weight: var(--nlc-font-weight-medium);
+    }
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+    @include touch {
+      min-height: var(--nlc-control-touch);
+    }
+  }
+  .check {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1em;
+
+    svg {
+      width: 1em;
+      height: 1em;
+      stroke-width: 3;
+    }
+  }
+  .option-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .group {
+    padding: 8px var(--nlc-space-sm) 4px;
+    color: var(--nlc-color-text-muted);
+    font-size: var(--nlc-font-size-xs);
+    font-weight: var(--nlc-font-weight-medium);
+  }
+  .empty {
+    padding: var(--nlc-space-sm);
+    color: var(--nlc-color-text-muted);
+    font-size: var(--_fs);
+    text-align: center;
+  }
+  .chevron {
+    display: flex;
+    margin-inline-end: calc(var(--_h) / 4);
+    color: var(--nlc-color-text-muted);
+    pointer-events: none;
+    transition: transform var(--nlc-motion-duration-fast);
+  }
+  :host([dropdown-opened]) .chevron {
+    transform: rotate(180deg);
+  }
+}

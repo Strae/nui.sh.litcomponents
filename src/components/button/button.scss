@@ -1,0 +1,37 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/button-base" as *;
+
+@include button-base;
+
+:host([block]) {
+  display: block;
+}
+.btn {
+  gap: var(--nlc-button-gap, calc(var(--_h) / 5));
+  padding-inline: var(--nlc-button-padding-x, calc(var(--_h) / 2.4));
+  height: var(--nlc-button-height, var(--_h));
+  border-radius: var(--nlc-button-radius, var(--_r));
+  font-weight: var(--nlc-button-font-weight, var(--nlc-font-weight-medium));
+}
+:host([compact]) .btn {
+  height: calc(var(--_h) * 0.8);
+  padding-inline: calc(var(--_h) / 4);
+}
+:host([justify="between"]) .btn {
+  justify-content: space-between;
+}
+.label {
+  display: inline-flex;
+  line-height: 1.3;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:host([loading]) .label,
+:host([loading]) ::slotted(*) {
+  visibility: hidden;
+}
+::slotted([slot="left-section"]),
+::slotted([slot="right-section"]) {
+  display: inline-flex;
+}

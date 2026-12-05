@@ -1,0 +1,43 @@
+<nlc-group>
+  <nlc-menu id="demo-menu">
+    <nlc-button slot="target" variant="default">Apri menu ▾</nlc-button>
+    <nlc-menu-label>Applicazione</nlc-menu-label>
+    <nlc-menu-item value="settings"
+      >Impostazioni<span slot="right-section">⌘,</span></nlc-menu-item
+    >
+    <nlc-menu-item value="messages">Messaggi</nlc-menu-item>
+    <nlc-menu-item value="disabled" disabled>Disabilitato</nlc-menu-item>
+    <nlc-menu-divider></nlc-menu-divider>
+    <nlc-menu-label>Zona pericolosa</nlc-menu-label>
+    <nlc-menu-item value="delete" color="danger">Elimina account</nlc-menu-item>
+  </nlc-menu>
+  <nlc-text id="menu-out" size="sm" c="dimmed">Nessuna selezione</nlc-text>
+</nlc-group>
+<nlc-paper with-border p="xs">
+  <nlc-menubar>
+    <nlc-menu>
+      <nlc-button slot="target" variant="subtle" size="sm">File</nlc-button>
+      <nlc-menu-item>Nuovo</nlc-menu-item>
+      <nlc-menu-item>Apri…</nlc-menu-item>
+      <nlc-menu-item>Salva</nlc-menu-item>
+    </nlc-menu>
+    <nlc-menu>
+      <nlc-button slot="target" variant="subtle" size="sm">Modifica</nlc-button>
+      <nlc-menu-item>Annulla</nlc-menu-item>
+      <nlc-menu-item>Ripeti</nlc-menu-item>
+    </nlc-menu>
+    <nlc-menu>
+      <nlc-button slot="target" variant="subtle" size="sm">Vista</nlc-button>
+      <nlc-menu-item>Zoom +</nlc-menu-item>
+      <nlc-menu-item>Zoom −</nlc-menu-item>
+    </nlc-menu>
+  </nlc-menubar>
+</nlc-paper>
+<script>
+  document
+    .getElementById("demo-menu")
+    .addEventListener("nlc-item-click", (e) => {
+      document.getElementById("menu-out").textContent =
+        "Selezionato: " + e.detail.value;
+    });
+</script>

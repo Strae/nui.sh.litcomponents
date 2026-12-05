@@ -1,0 +1,151 @@
+<nlc-entity-items
+  id="invoice-items"
+  heading="Invoice items"
+  group-by="group"
+  mode="compact"
+  can-delete
+  can-move
+  group-add
+  can-add-group
+  group-subtotals
+  selectable
+  actions-placement="right"
+>
+</nlc-entity-items>
+<h4>Selection (conversion modal style)</h4>
+<nlc-entity-items
+  id="selection-items"
+  heading="Quote items"
+  group-by="group"
+  selection-key="selected"
+  group-add
+  pencil="false"
+>
+</nlc-entity-items>
+<script type="module">
+  const columns = [
+    { key: "code", label: "Code" },
+    { key: "description", label: "Item details", editable: true },
+    {
+      key: "quantity",
+      label: "Qty",
+      type: "number",
+      editable: true,
+      bulk: true,
+    },
+    { key: "unitPrice", label: "Unit price", type: "currency", editable: true },
+    {
+      key: "discountPercent",
+      label: "Discount %",
+      type: "number",
+      editable: true,
+      bulk: true,
+    },
+    { key: "total", label: "Total", type: "currency", aggregate: "sum" },
+  ];
+  const rows = () => [
+    {
+      id: "1",
+      group: "Software & licenses",
+      code: "SW-ENT-01",
+      description: "Enterprise suite license",
+      quantity: 1,
+      unitPrice: 12500,
+      discountPercent: 0,
+      taxRate: 22,
+      selected: true,
+    },
+    {
+      id: "2",
+      group: "Software & licenses",
+      code: "SW-AI-ADD",
+      description: "AI analytics add-on",
+      quantity: 12,
+      unitPrice: 220,
+      discountPercent: 0,
+      taxRate: 22,
+      selected: true,
+    },
+    {
+      id: "3",
+      group: "Consulting",
+      code: "SRV-SAP-B",
+      description: "SAP bridge integration",
+      quantity: 40,
+      unitPrice: 185,
+      discountPercent: 0,
+      taxRate: 22,
+      selected: true,
+    },
+    {
+      id: "4",
+      group: "Consulting",
+      code: "SRV-TRN-ON",
+      description: "On-site training",
+      quantity: 3,
+      unitPrice: 950,
+      discountPercent: 10,
+      taxRate: 22,
+      selected: false,
+    },
+  ];
+  const lineTotal = (row) =>
+    Number(row.quantity || 0) *
+    Number(row.unitPrice || 0) *
+    (1 - Number(row.discountPercent || 0) / 100);
+  for (const id of ["invoice-items", "selection-items"]) {
+    const table = document.querySelector("#" + id);
+    table.columns = columns;
+    table.lineTotal = lineTotal;
+    table.summary = {
+      totalKey: "total",
+      taxRateKey: "taxRate",
+      currency: "EUR",
+    };
+    table.groupSubtotals = true;
+    table.canAddGroup = id === "invoice-items";
+    table.actionsPlacement = "right";
+    table.bulkActions =
+      id === "invoice-items"
+        ? [
+            { key: "bulk-edit", label: "Bulk edit" },
+            { key: "bulk-delete", label: "Delete selected", color: "danger" },
+          ]
+        : [];
+    table.rows = rows();
+    table.addEventListener("item-add", (e) =>
+      console.info("Add item", e.detail),
+    );
+    table.addEventListener("items-add-group", () => console.info("Add group"));
+    table.addEventListener("item-edit", (e) =>
+      console.info("Edit item", e.detail),
+    );
+    table.addEventListener(
+      "item-delete",
+      (e) => (table.rows = table.rows.filter((r) => r.id !== e.detail.row.id)),
+    );
+    table.addEventListener("item-change", (e) => {
+      table.rows = table.rows.map((r) =>
+        r.id === e.detail.row.id
+          ? { ...r, [e.detail.field]: e.detail.value }
+          : r,
+      );
+    });
+    table.addEventListener("item-move", (e) => {
+      const { row, group, before } = e.detail;
+      const moved = { ...table.rows.find((r) => r.id === row.id), group };
+      const rest = table.rows.filter((r) => r.id !== row.id);
+      const at = before ? rest.findIndex((r) => r.id === before) : -1;
+      rest.splice(at < 0 ? rest.length : at, 0, moved);
+      table.rows = rest;
+    });
+    table.addEventListener("item-select", (e) => {
+      table.rows = table.rows.map((r) =>
+        r.id === e.detail.row.id ? { ...r, selected: e.detail.selected } : r,
+      );
+    });
+    table.addEventListener("bulk-action", (e) =>
+      console.info("Bulk action", e.detail),
+    );
+  }
+</script>

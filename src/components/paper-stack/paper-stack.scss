@@ -1,0 +1,72 @@
+:host {
+  --_card: var(--nlc-color-card, var(--nlc-color-bg));
+  --_muted: var(--nlc-color-muted, var(--nlc-color-surface));
+  --_bd: var(--nlc-color-border);
+  position: relative;
+  /* the sheets stack among themselves: a floating footer or header stays above them */
+  isolation: isolate;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(
+    --nlc-paper-stack-width,
+    var(--nlc-configurator-sheet-width, 1240px)
+  );
+  min-height: var(--nlc-paper-stack-min-height, 0);
+  margin: 0 auto;
+  /* what the content reads: section cards as faint wells, inner wells on the paper */
+  --nlc-sheet-card-bg: var(
+    --nlc-paper-stack-card-bg,
+    color-mix(in srgb, var(--_muted) 30%, var(--_card))
+  );
+  --nlc-sheet-card-radius: var(--nlc-paper-stack-card-radius, 0.6rem);
+  --nlc-sheet-card-shadow: var(
+    --nlc-paper-stack-card-shadow,
+    0 1px 2px rgb(0 0 0 / 0.03)
+  );
+  --nlc-sheet-inner-bg: var(--_card);
+}
+:host([single]) .back {
+  display: none;
+}
+.back {
+  display: var(--nlc-paper-stack-backs, block);
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1px solid var(--_bd);
+  pointer-events: none;
+}
+.b1 {
+  z-index: 1;
+  background: color-mix(in srgb, var(--_card) 92%, var(--_muted));
+  transform: translate(6px, -4px) rotate(0.6deg);
+  box-shadow: 0 15px 30px -10px rgb(0 0 0 / 0.1);
+}
+.b2 {
+  z-index: 2;
+  background: color-mix(in srgb, var(--_card) 85%, var(--_muted));
+  transform: translate(-5px, 6px) rotate(-0.4deg);
+  box-shadow: 0 10px 25px -8px rgb(0 0 0 / 0.09);
+}
+.sheet {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--nlc-paper-stack-padding, 2rem 2.25rem 2.5rem);
+  border-radius: var(--nlc-paper-stack-radius, 4px);
+  border: var(--nlc-paper-stack-border, 1px solid var(--_bd));
+  background: var(--nlc-paper-stack-bg, var(--_card));
+  box-shadow: var(
+    --nlc-paper-stack-shadow,
+    0 20px 40px -15px rgb(0 0 0 / 0.18),
+    0 0 0 1px rgb(0 0 0 / 0.03)
+  );
+}
+@media (max-width: 760px) {
+  .sheet {
+    padding: var(--nlc-paper-stack-padding, 1rem);
+  }
+}

@@ -1,0 +1,123 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+:host {
+  display: block;
+}
+[part="list"] {
+  display: flex;
+  gap: var(--nlc-tabs-gap, 0);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+// Sideways scrolling: the edge with more tabs behind it fades out.
+:host([data-more-start]:not([orientation="vertical"])) {
+  --_fade-start: 1.75rem;
+}
+:host([data-more-end]:not([orientation="vertical"])) {
+  --_fade-end: 1.75rem;
+}
+:host([data-more-start]:not([orientation="vertical"])) [part="list"],
+:host([data-more-end]:not([orientation="vertical"])) [part="list"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--_fade-start, 0px),
+    #000 calc(100% - var(--_fade-end, 0px)),
+    transparent
+  );
+}
+// The list line is an inset shadow (not a border), so the active tab's own border can
+// cover it without overflowing the scrollable list.
+:host([variant="default"]) [part="list"],
+:host(:not([variant])) [part="list"] {
+  box-shadow: inset 0 -2px 0 var(--nlc-color-border);
+}
+:host([variant="outline"]) [part="list"] {
+  box-shadow: inset 0 -1px 0 var(--nlc-color-border);
+}
+:host([variant="pills"]) [part="list"] {
+  --nlc-tabs-gap: var(--nlc-space-xs);
+}
+:host([grow]) ::slotted([slot="list"]) {
+  flex: 1;
+}
+:host([justify="center"]) [part="list"] {
+  justify-content: center;
+}
+:host([justify="end"]) [part="list"] {
+  justify-content: flex-end;
+}
+:host([orientation="vertical"]) {
+  display: flex;
+
+  [part="list"] {
+    flex-direction: column;
+    flex-shrink: 0;
+    box-shadow: inset -2px 0 0 var(--nlc-color-border);
+  }
+  [part="panels"] {
+    flex: 1;
+    min-width: 0;
+  }
+}
+:host([orientation="vertical"][variant="outline"]) [part="list"] {
+  box-shadow: inset -1px 0 0 var(--nlc-color-border);
+}
+:host([orientation="vertical"][variant="pills"]) [part="list"],
+:host([variant="pills"]) [part="list"] {
+  box-shadow: none;
+}
+:host([placement="right"]) {
+  flex-direction: row-reverse;
+}
+
+// Arrows at the ends of a scrolling list (horizontal): shown only while more tabs are behind that edge, over the fade.
+[part="bar"] {
+  position: relative;
+  min-width: 0;
+}
+[part~="scroll"] {
+  all: unset;
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 2px;
+  z-index: 1;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  color: var(--nlc-color-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+[part~="scroll"]:hover {
+  color: var(--nlc-color-text);
+}
+[part~="scroll"]:focus-visible {
+  outline: 2px solid var(--nlc-color-focus-ring, var(--nlc-color-primary));
+  outline-offset: -2px;
+}
+[part~="scroll-start"] {
+  inset-inline-start: 0;
+  background: linear-gradient(
+    to right,
+    var(--nlc-tabs-edge, var(--nlc-color-card, var(--nlc-color-bg))) 55%,
+    transparent
+  );
+}
+[part~="scroll-end"] {
+  inset-inline-end: 0;
+  background: linear-gradient(
+    to left,
+    var(--nlc-tabs-edge, var(--nlc-color-card, var(--nlc-color-bg))) 55%,
+    transparent
+  );
+}
+:host(:not([orientation="vertical"])[data-more-start]) [part~="scroll-start"],
+:host(:not([orientation="vertical"])[data-more-end]) [part~="scroll-end"] {
+  display: inline-flex;
+}

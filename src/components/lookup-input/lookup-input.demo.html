@@ -1,0 +1,34 @@
+<nlc-lookup-input
+  id="lookup-demo"
+  label="Cliente"
+  helper="Scrivi per cercare: si può inserire anche un valore fuori elenco"
+></nlc-lookup-input>
+<script type="module">
+  const customers = [
+    { value: "c-001", label: "Acme Corporation" },
+    { value: "c-002", label: "Globex" },
+    { value: "c-003", label: "Initech" },
+    { value: "c-004", label: "Umbrella" },
+  ];
+  const lookup = document.getElementById("lookup-demo");
+  // A slow service: the previous request is aborted when the user keeps typing.
+  lookup.loadOptions = (search, signal) =>
+    new Promise((resolve, reject) => {
+      const timer = setTimeout(
+        () =>
+          resolve(
+            customers.filter((c) =>
+              c.label.toLowerCase().includes(search.toLowerCase()),
+            ),
+          ),
+        300,
+      );
+      signal.addEventListener("abort", () => {
+        clearTimeout(timer);
+        reject(new DOMException("aborted", "AbortError"));
+      });
+    });
+  lookup.addEventListener("nlc-lookup-change", (event) =>
+    console.debug("nlc-lookup-change", event.detail),
+  );
+</script>

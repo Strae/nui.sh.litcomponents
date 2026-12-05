@@ -1,0 +1,33 @@
+<nlc-customer-information
+  heading="Customer information"
+  description="Billing details for this invoice"
+>
+  <div class="customer-fields">
+    <div><strong>Company name</strong><span>Acme Corporation</span></div>
+    <div>
+      <strong>Billing address</strong
+      ><span>1200 Industrial Way<br />Milan, Italy</span>
+    </div>
+    <div>
+      <strong>Primary contact</strong
+      ><span>Alex Morgan · alex@example.test</span>
+    </div>
+  </div>
+</nlc-customer-information>
+<style>
+  .customer-fields {
+    display: grid;
+    gap: var(--nlc-space-md);
+  }
+  .customer-fields div {
+    display: grid;
+    gap: var(--nlc-space-xs);
+    padding-bottom: var(--nlc-space-sm);
+    border-bottom: 1px solid var(--nlc-color-border);
+  }
+  .customer-fields strong {
+    color: var(--nlc-color-text-muted);
+    font-size: var(--nlc-font-size-xs);
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,33 @@
+@use "../../styles/mixins" as *;
+
+@include accent(neutral);
+
+:host {
+  display: inline;
+  font-family: var(--nlc-font-family-mono);
+  font-size: 0.9em;
+}
+code,
+pre {
+  font: inherit;
+  margin: 0;
+}
+code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--nlc-radius-sm);
+  background: var(--nlc-code-bg, var(--nlc-color-surface));
+}
+:host([color]) code,
+:host([color]) pre {
+  background: var(--nlc-code-bg, var(--_c-light));
+}
+:host([block]) {
+  display: block;
+}
+pre {
+  padding: var(--nlc-space-md);
+  overflow: auto;
+  border-radius: var(--nlc-radius-md);
+  background: var(--nlc-code-bg, var(--nlc-color-surface));
+  white-space: pre;
+}

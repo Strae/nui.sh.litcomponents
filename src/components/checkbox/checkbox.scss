@@ -1,0 +1,63 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/choice" as *;
+
+@include choice;
+
+input {
+  appearance: none;
+  margin: 0;
+  width: var(--_box);
+  height: var(--_box);
+  border: 1px solid var(--nlc-checkbox-border-color, var(--nlc-color-border));
+  border-radius: var(--nlc-checkbox-radius, var(--nlc-radius-sm));
+  background: var(--nlc-color-bg);
+  cursor: pointer;
+  transition:
+    background-color var(--nlc-motion-duration-fast),
+    border-color var(--nlc-motion-duration-fast);
+
+  &:checked,
+  &:indeterminate {
+    background: var(--_c);
+    border-color: var(--_c);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    background: var(--nlc-color-surface);
+    border-color: var(--nlc-color-border);
+  }
+}
+:host([data-invalid]) input {
+  border-color: var(--nlc-color-danger);
+}
+[part="icon"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--_on);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--nlc-motion-duration-fast),
+    transform var(--nlc-motion-duration-fast);
+
+  svg {
+    width: 70%;
+    height: 70%;
+    stroke-width: 3;
+  }
+}
+input:checked + [part="icon"],
+input:indeterminate + [part="icon"] {
+  opacity: 1;
+  transform: none;
+}
+input:disabled + [part="icon"] {
+  color: var(--nlc-color-text-muted);
+}

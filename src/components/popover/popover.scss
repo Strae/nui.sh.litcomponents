@@ -1,0 +1,10 @@
+@use "../../styles/floating" as *;
+
+@include floating-panel;
+
+:host {
+  display: inline-block;
+}
+.dropdown {
+  z-index: var(--nlc-z-index-popover);
+}

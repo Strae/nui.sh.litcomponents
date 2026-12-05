@@ -1,0 +1,102 @@
+<nlc-group>
+  <nlc-button id="modal-open">Apri modal</nlc-button>
+  <nlc-button id="modal-wide-open" variant="light"
+    >Wide (predefinita)</nlc-button
+  >
+  <nlc-button id="modal2-open" variant="light">Fullscreen su mobile</nlc-button>
+  <nlc-button id="modal3-open" variant="default"
+    >Converti preventivo</nlc-button
+  >
+  <!-- Page styles: header and footer stay fixed with their edge
+       shadows; Paper = a sheet with the sheets under it on the desk, Material = the sheet fills the body. -->
+  <nlc-button id="look-paper" variant="subtle">Stile Paper</nlc-button>
+  <nlc-button id="look-material" variant="subtle">Stile Material</nlc-button>
+</nlc-group>
+<nlc-modal id="modal" heading="Conferma" size="sm" centered>
+  <nlc-text
+    >Sei sicuro di voler procedere? L'azione non è reversibile.</nlc-text
+  >
+  <nlc-button slot="footer" variant="default" data-close>Annulla</nlc-button>
+  <nlc-button slot="footer" color="danger" data-close>Elimina</nlc-button>
+</nlc-modal>
+<nlc-modal
+  id="modal-wide"
+  heading="Wide: viewport meno 200px per lato (da 992px)"
+>
+  <nlc-text
+    >Senza <code>size</code> la modal è <code>wide</code>: su desktop occupa il
+    viewport meno 200px di margine su ogni lato, su schermi stretti tutta la
+    larghezza meno il bordo. Header e piede restano fissi con la loro ombra,
+    scorre solo il corpo. I pulsanti "Stile Paper" e "Stile Material" passano
+    dal foglio con i fogli sotto al foglio che riempie il corpo: la scelta vale
+    per tutte le modali e i configuratori.</nlc-text
+  >
+  <nlc-button slot="footer" data-close>Chiudi</nlc-button>
+</nlc-modal>
+<nlc-modal id="modal2" heading="Modulo" fullscreen="mobile" size="lg">
+  <nlc-stack>
+    <nlc-text-input label="Nome" data-autofocus></nlc-text-input>
+    <nlc-textarea label="Messaggio" autosize></nlc-textarea>
+  </nlc-stack>
+  <nlc-button slot="footer" data-close>Invia</nlc-button>
+</nlc-modal>
+<nlc-modal id="modal3" heading="Converti in fattura" size="lg" centered>
+  <nlc-theme-icon slot="icon" variant="light" size="lg">📄</nlc-theme-icon>
+  <nlc-badge slot="badge" variant="light" color="warning">Bozza</nlc-badge>
+  <span slot="meta">Preventivo PR-2026-014 · Acme Srl · 12/10/2026</span>
+  <nlc-stack gap="sm">
+    <nlc-text size="sm"
+      >Le righe selezionate diventano la nuova fattura.</nlc-text
+    >
+    <nlc-table size="sm">
+      <table>
+        <thead>
+          <tr>
+            <th>Descrizione</th>
+            <th data-numeric>Q.tà</th>
+            <th data-numeric>Importo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Consulenza</td>
+            <td data-numeric>10</td>
+            <td data-numeric>8.000,00</td>
+          </tr>
+          <tr>
+            <td>Licenze</td>
+            <td data-numeric>5</td>
+            <td data-numeric>4.450,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </nlc-table>
+  </nlc-stack>
+  <nlc-text slot="footer-start" size="sm">Totale <b>€ 12.450,00</b></nlc-text>
+  <nlc-button slot="footer" variant="default" data-close>Annulla</nlc-button>
+  <nlc-button slot="footer" data-close>Crea fattura</nlc-button>
+</nlc-modal>
+<script>
+  const look = (value) =>
+    window.dispatchEvent(
+      new CustomEvent("nlc-modal-look", { detail: { look: value } }),
+    );
+  document
+    .getElementById("look-paper")
+    .addEventListener("click", () => look("sheet"));
+  document
+    .getElementById("look-material")
+    .addEventListener("click", () => look("metro"));
+  for (const [btn, id] of [
+    ["modal-open", "modal"],
+    ["modal-wide-open", "modal-wide"],
+    ["modal2-open", "modal2"],
+    ["modal3-open", "modal3"],
+  ]) {
+    const m = document.getElementById(id);
+    document.getElementById(btn).addEventListener("click", () => m.open());
+    m.querySelectorAll("[data-close]").forEach((b) =>
+      b.addEventListener("click", () => m.close()),
+    );
+  }
+</script>

@@ -1,0 +1,125 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variants" as *;
+
+@include accent;
+
+:host {
+  display: block;
+}
+[part="link"] {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-sm);
+  width: 100%;
+  min-height: 38px;
+  // `--nlc-density-scale`: the spacing chosen by the user (0.75 compact, 1, 1.25 ample)
+  padding: calc(var(--nlc-space-xs) * var(--nlc-density-scale, 1))
+    calc(var(--nlc-space-sm) * var(--nlc-density-scale, 1));
+  padding-inline-start: calc(
+    var(--nlc-space-sm) + var(--_depth, 0) * var(--nlc-nav-link-indent, 16px)
+  );
+  border-radius: var(--nlc-nav-link-radius, var(--nlc-radius-sm));
+  color: var(--nlc-nav-link-color, var(--nlc-color-text));
+  font-size: var(--nlc-font-size-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--nlc-motion-duration-fast);
+
+  &:hover {
+    background: var(--nlc-nav-link-hover-bg, var(--nlc-color-surface));
+    color: var(--nlc-nav-link-hover-color, inherit);
+  }
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: -2px;
+  }
+  @include touch {
+    min-height: var(--nlc-control-touch);
+  }
+}
+:host([active]) [part="link"] {
+  background: var(--nlc-nav-link-active-bg, var(--_c-light));
+  color: var(--nlc-nav-link-active-color, var(--_c));
+  font-weight: var(--nlc-font-weight-medium);
+  // A bar on the start edge, as in the sidebar of the invoice prototype (`--nlc-nav-link-active-bar`: 0 hides it).
+  box-shadow: inset var(--nlc-nav-link-active-bar, 3px) 0 0 var(--_c);
+}
+:host([active][variant="filled"]) [part="link"] {
+  background: var(--_c);
+  color: var(--_on);
+}
+:host([active][variant="subtle"]) [part="link"] {
+  background: transparent;
+}
+:host([disabled]) [part="link"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: none;
+}
+.body {
+  flex: 1;
+  min-width: 0;
+}
+[part="label"] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[part="description"] {
+  display: block;
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-text-muted);
+}
+:host([active][variant="filled"]) [part="description"] {
+  color: inherit;
+  opacity: 0.8;
+}
+::slotted([slot="left-section"]),
+::slotted([slot="right-section"]) {
+  display: inline-flex;
+}
+[part="chevron"] {
+  display: inline-flex;
+  color: var(--nlc-color-text-muted);
+  transition: transform var(--nlc-motion-duration) var(--nlc-motion-easing);
+}
+:host([opened]) [part="chevron"] {
+  transform: rotate(90deg);
+}
+
+// A link with children: the link and its chevron button side by side.
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+.row [part="link"] {
+  flex: 1;
+  min-width: 0;
+}
+[part="toggle"] {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  border-radius: var(--nlc-nav-link-radius, var(--nlc-radius-sm));
+  cursor: pointer;
+
+  &:hover {
+    background: var(--nlc-color-surface);
+  }
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: -2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}

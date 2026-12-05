@@ -1,0 +1,55 @@
+@use "../../styles/mixins" as *;
+
+@include control-size(sm);
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  max-width: 100%;
+  height: calc(var(--_h) * 0.62);
+  padding-inline: calc(var(--_h) / 3.5);
+  border-radius: var(--nlc-pill-radius, var(--nlc-radius-full));
+  background: var(--nlc-pill-bg, var(--nlc-color-surface));
+  color: var(--nlc-color-text);
+  font-size: calc(var(--_fs) * 0.9);
+  line-height: 1;
+  white-space: nowrap;
+}
+:host([variant="contrast"]) {
+  background: var(--nlc-pill-bg, var(--nlc-color-text));
+  color: var(--nlc-color-bg);
+}
+:host([with-remove-button]) {
+  padding-inline-end: 0.15em;
+}
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.7;
+
+  &:hover {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+  svg {
+    width: 0.85em;
+    height: 0.85em;
+  }
+}
+:host([disabled]) {
+  opacity: 0.6;
+}

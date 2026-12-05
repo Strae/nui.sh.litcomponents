@@ -1,0 +1,36 @@
+:host {
+  --_thumb: color-mix(in srgb, var(--nlc-color-text) 30%, transparent);
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+[part="viewport"] {
+  height: 100%;
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nlc-scroll-area-thumb, var(--_thumb)) transparent;
+}
+:host([scrollbars="x"]) [part="viewport"] {
+  overflow-y: hidden;
+}
+:host([scrollbars="y"]) [part="viewport"] {
+  overflow-x: hidden;
+}
+:host([type="always"]) [part="viewport"] {
+  overflow: scroll;
+}
+:host([type="hover"]) [part="viewport"] {
+  scrollbar-color: transparent transparent;
+}
+:host([type="hover"]:hover) [part="viewport"],
+:host([type="hover"]:focus-within) [part="viewport"] {
+  scrollbar-color: var(--nlc-scroll-area-thumb, var(--_thumb)) transparent;
+}
+:host([type="never"]) [part="viewport"] {
+  scrollbar-width: none;
+}
+:host([offset-scrollbars]) [part="viewport"] {
+  scrollbar-gutter: stable;
+}

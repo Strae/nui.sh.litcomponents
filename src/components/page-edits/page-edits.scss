@@ -1,0 +1,467 @@
+@use "../../styles/mixins" as *;
+
+// The colors of `tone="inverse"` are taken here (on the host) and used below (on the panel), where the theme tokens are
+// redefined from them: the buttons and badges inside follow without a rule of their own.
+:host {
+  display: block;
+  width: min(var(--nlc-page-edits-width, 640px), 100%);
+  color: var(--nlc-color-text);
+  font-family: var(--nlc-font-family);
+  --_ink: var(--nlc-page-edits-inverse-bg, var(--nlc-color-text, #1f1f1f));
+  --_paper: var(--nlc-page-edits-inverse-color, var(--nlc-color-bg, #fff));
+  --_ok: var(--nlc-color-success, #2f9e44);
+  --_ko: var(--nlc-color-destructive, var(--nlc-color-danger, #e03131));
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-radius-xl);
+  box-shadow: var(--nlc-shadow-xl, 0 12px 32px rgba(0, 0, 0, 0.25));
+  background: var(--nlc-color-card);
+  color: var(--nlc-color-card-foreground, var(--nlc-color-text));
+}
+
+:host([tone="inverse"]) .panel {
+  --nlc-color-text: var(--_paper);
+  --nlc-color-bg: var(--_ink);
+  --nlc-color-card: var(--_ink);
+  --nlc-color-card-foreground: var(--_paper);
+  --nlc-color-surface: color-mix(in srgb, var(--_paper) 8%, var(--_ink));
+  --nlc-color-muted: color-mix(in srgb, var(--_paper) 12%, var(--_ink));
+  --nlc-color-muted-foreground: color-mix(
+    in srgb,
+    var(--_paper) 70%,
+    var(--_ink)
+  );
+  --nlc-color-text-muted: color-mix(in srgb, var(--_paper) 65%, var(--_ink));
+  --nlc-color-border: color-mix(in srgb, var(--_paper) 18%, var(--_ink));
+  --nlc-color-destructive: color-mix(in oklab, var(--_ko) 70%, var(--_paper));
+  --nlc-color-danger: var(--nlc-color-destructive);
+  --nlc-color-success: color-mix(in oklab, var(--_ok) 70%, var(--_paper));
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+// ---- Header (compact, like the modals) ------------------------------------------------------------------------------
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+  min-height: 2.25rem;
+  padding: 0.3rem var(--nlc-space-xs) 0.3rem var(--nlc-space-md);
+  border-bottom: 1px solid var(--nlc-color-border);
+  font-size: calc(var(--nlc-font-size-md) * 0.92);
+}
+.heading-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: var(--nlc-radius-md);
+  background: color-mix(in srgb, var(--nlc-color-warning) 18%, transparent);
+  color: var(--nlc-color-warning);
+  font-size: 0.85em;
+}
+[data-state="saved"] .heading-icon {
+  background: color-mix(in srgb, var(--nlc-color-success) 20%, transparent);
+  color: var(--nlc-color-success);
+}
+[data-state="error"] .heading-icon {
+  background: color-mix(in srgb, var(--nlc-color-destructive) 20%, transparent);
+  color: var(--nlc-color-destructive);
+}
+[data-state="saving"] .heading-icon {
+  background: transparent;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: inherit;
+  font-weight: var(--nlc-font-weight-bold);
+  line-height: 1.3;
+}
+.count {
+  min-width: 1.25rem;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--nlc-color-primary);
+  color: var(--nlc-color-on-primary, #fff);
+  font-size: var(--nlc-font-size-xs);
+  line-height: 1.25rem;
+  text-align: center;
+}
+.description {
+  display: none;
+}
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nlc-radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.close:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  opacity: 1;
+}
+.close:focus-visible {
+  outline: 2px solid var(--nlc-color-focus-ring, currentColor);
+  outline-offset: 1px;
+}
+
+// ---- List -----------------------------------------------------------------------------------------------------------
+.list {
+  display: block;
+  // The middle part scrolls: at most 500px (or the room the page leaves).
+  max-height: min(500px, var(--nlc-page-edits-max-height, 500px));
+  padding: var(--nlc-space-xs) var(--nlc-space-md);
+}
+.group + .group {
+  margin-top: var(--nlc-space-xs);
+  padding-top: var(--nlc-space-xs);
+}
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--nlc-color-border);
+  color: var(--nlc-color-muted-foreground);
+  font-size: var(--nlc-font-size-xs);
+  font-weight: var(--nlc-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.group h3 .group-count {
+  color: var(--nlc-color-text-muted);
+  font-family: var(--nlc-font-family-mono);
+  font-weight: var(--nlc-font-weight-regular);
+}
+.group-items {
+  display: grid;
+}
+.item {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--nlc-color-border);
+  transition: opacity 120ms ease;
+}
+.group-items .item:last-child {
+  border-bottom: 0;
+}
+.item:hover {
+  background: color-mix(in srgb, var(--nlc-color-border) 25%, transparent);
+}
+.item[data-undone] {
+  opacity: 0.45;
+}
+.item[data-state="error"] {
+  background: color-mix(in srgb, var(--nlc-color-text) 4%, transparent);
+}
+// A change: its name on a line of its own, then the diff as columns: actions | field | before (red) | after (green).
+.item-label {
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(var(--nlc-font-size-sm) - 1px);
+  font-weight: var(--nlc-font-weight-medium);
+}
+.item-grid {
+  display: grid;
+  grid-template-columns: auto minmax(4rem, max-content) minmax(0, 1fr) minmax(
+      0,
+      1fr
+    );
+  align-items: start;
+  column-gap: var(--nlc-space-sm);
+  row-gap: 2px;
+  font-family: var(--nlc-font-family-mono);
+  font-size: var(--nlc-font-size-xs);
+  overflow-wrap: anywhere;
+}
+.item-actions {
+  display: flex;
+  align-items: flex-start;
+  min-width: 3.5rem;
+}
+.item-grid .field {
+  justify-self: start;
+  max-width: 12rem;
+  padding: 1px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--nlc-font-family);
+  font-weight: var(--nlc-font-weight-medium);
+  color: var(--nlc-color-text-muted);
+}
+.item-grid .before,
+.item-grid .after {
+  padding: 1px 6px;
+  border-radius: var(--nlc-radius-xs);
+}
+.item-grid .before {
+  justify-self: end;
+  text-align: right;
+}
+.item-grid .after {
+  justify-self: start;
+  text-align: left;
+}
+.removed {
+  background: color-mix(in srgb, var(--nlc-color-text) 6%, transparent);
+  color: var(--nlc-color-text-muted);
+  text-decoration: line-through;
+}
+.added {
+  background: color-mix(in srgb, var(--nlc-color-success) 14%, transparent);
+  color: var(--nlc-color-success);
+}
+.item-error {
+  margin-top: 2px;
+  padding: 2px 6px;
+  border-inline-start: 3px solid var(--nlc-color-destructive);
+  color: var(--nlc-color-destructive);
+  font-size: var(--nlc-font-size-xs);
+  overflow-wrap: anywhere;
+}
+.row-actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+.group h3 .row-actions {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.progress {
+  height: 2px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--nlc-color-primary);
+  animation: progress 1.2s ease-in-out infinite alternate;
+}
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid
+    color-mix(in srgb, var(--nlc-color-primary) 25%, transparent);
+  border-top-color: var(--nlc-color-primary);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+.state-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: var(--nlc-font-weight-bold);
+}
+.state-icon.success {
+  background: color-mix(in srgb, var(--nlc-color-success) 18%, transparent);
+  color: var(--nlc-color-success);
+}
+.state-icon.danger {
+  background: color-mix(in srgb, var(--nlc-color-destructive) 18%, transparent);
+  color: var(--nlc-color-destructive);
+}
+
+// ---- Footer (compact, like the modals) ------------------------------------------------------------------------------
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nlc-space-xs);
+  padding: 0.35rem var(--nlc-space-md);
+  border-top: 1px solid var(--nlc-color-border);
+  background: color-mix(
+    in srgb,
+    var(--nlc-color-muted) 45%,
+    var(--nlc-color-card)
+  );
+}
+.empty {
+  padding: var(--nlc-space-lg);
+  color: var(--nlc-color-text-muted);
+  text-align: center;
+}
+.undo-description {
+  margin-top: var(--nlc-space-xs);
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-sm);
+}
+
+// ---- appearance="cards": no frame, a card per group (a host column with its own title) -------------------------------
+:host([appearance="cards"]) {
+  width: 100%;
+}
+.cards {
+  display: grid;
+  gap: 6px;
+}
+.cards .status {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+  font-size: var(--nlc-font-size-sm);
+  font-weight: var(--nlc-font-weight-bold);
+}
+.cards[data-state="error"] .status {
+  color: var(--nlc-color-destructive);
+}
+.card {
+  display: grid;
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-radius-md);
+  background: var(--nlc-color-card, var(--nlc-color-bg));
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--nlc-color-primary);
+}
+.card h3 {
+  padding: 6px 8px 2px;
+  border-bottom: 0;
+  color: var(--nlc-color-text);
+  font-size: var(--nlc-font-size-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.card .group-items {
+  padding: 0 8px 6px;
+}
+.card .item-actions:empty {
+  min-width: 0;
+}
+.card .item:hover {
+  background: none;
+}
+.card-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px 4px;
+  border-top: 1px solid var(--nlc-color-border);
+  background: color-mix(in srgb, var(--nlc-color-text) 3%, transparent);
+}
+.cards .footer {
+  padding: 2px 0 0;
+  border-top: 0;
+  background: none;
+}
+
+// Page style of the cards: only colors, corners, shadows, borders' style and transforms change, never a size or a
+// position (same box, padding and 1px borders in both styles).
+.card .group-count {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  line-height: 1.4;
+  font-size: var(--nlc-font-size-xs);
+}
+// Paper: a light post-it (a pale warm tint, almost square corners, a faint shadow; no sheet under it, nothing turned),
+// an outlined uppercase count, dashed dividers.
+:host([page-style="paper"]) .card {
+  border-color: var(--nlc-color-border);
+  border-radius: 2px;
+  background: color-mix(
+    in srgb,
+    var(--nlc-color-card, var(--nlc-color-bg)) 97%,
+    var(--nlc-color-text)
+  );
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+:host([page-style="paper"]) .card .group-count {
+  border-color: currentColor;
+  border-radius: 2px;
+  color: var(--nlc-color-primary);
+  font-family: var(--nlc-font-family);
+  font-weight: var(--nlc-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+// only the divider each one already has (`border-style` alone would also switch on the other three sides, with the
+// browser's default medium width and current color)
+:host([page-style="paper"]) .card .item {
+  border-bottom-style: dashed;
+}
+:host([page-style="paper"]) .card-foot {
+  border-top-style: dashed;
+}
+// Material: a rounded card with a light elevation, a tonal pill count.
+:host([page-style="material"]) .card {
+  border-radius: 10px;
+  border-color: color-mix(in srgb, var(--nlc-color-border) 60%, transparent);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 2px 6px rgb(0 0 0 / 0.06);
+}
+:host([page-style="material"]) .card .group-count {
+  border-radius: 999px;
+  background: var(--nlc-color-primary-light);
+  color: var(--nlc-color-primary);
+  font-weight: var(--nlc-font-weight-bold);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes progress {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .header,
+  .list {
+    padding-inline: var(--nlc-space-sm);
+  }
+  .item-grid .field {
+    max-width: 7rem;
+  }
+  .footer {
+    padding-inline: var(--nlc-space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

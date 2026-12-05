@@ -1,0 +1,91 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  --_c: var(--nlc-accent, var(--nlc-color-primary));
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nlc-space-xs);
+  min-height: var(--nlc-control-sm);
+  padding: var(--nlc-space-xs) var(--nlc-space-md);
+  color: var(--nlc-color-text);
+  font-size: var(--nlc-font-size-sm);
+  font-weight: var(--nlc-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--nlc-motion-duration-fast),
+    color var(--nlc-motion-duration-fast);
+
+  @include touch {
+    min-height: var(--nlc-control-touch);
+  }
+}
+@each $c in primary, neutral, success, warning, danger, info {
+  :host([data-color="#{$c}"]) {
+    --_c: var(--nlc-accent, var(--nlc-color-#{$c}));
+  }
+}
+:host(:hover) {
+  background: var(--nlc-color-surface);
+}
+:host(:focus-visible) {
+  @include focus-ring;
+  outline-offset: -2px;
+}
+:host([disabled]) {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: none;
+}
+
+// default: underline
+:host([data-variant="default"]) {
+  border-bottom: 2px solid transparent;
+  border-radius: var(--nlc-radius-sm) var(--nlc-radius-sm) 0 0;
+}
+:host([data-variant="default"][aria-selected="true"]) {
+  border-color: var(--_c);
+}
+:host([data-variant="default"][data-orientation="vertical"]) {
+  border-bottom: 0;
+  border-inline-end: 2px solid transparent;
+  border-radius: var(--nlc-radius-sm) 0 0 var(--nlc-radius-sm);
+  justify-content: flex-start;
+}
+:host(
+  [data-variant="default"][data-orientation="vertical"][aria-selected="true"]
+) {
+  border-color: var(--_c);
+}
+
+// outline: folder-like tab
+:host([data-variant="outline"]) {
+  border: 1px solid transparent;
+  border-radius: var(--nlc-radius-md) var(--nlc-radius-md) 0 0;
+}
+:host([data-variant="outline"][aria-selected="true"]) {
+  border-color: var(--nlc-color-border);
+  border-bottom-color: var(--nlc-color-bg);
+  background: var(--nlc-color-bg);
+}
+
+// pills
+:host([data-variant="pills"]) {
+  border-radius: var(--nlc-radius-md);
+}
+:host([data-variant="pills"][aria-selected="true"]) {
+  // A tint of the accent with its own text and a thin border (the invoice prototype), not a solid fill.
+  background: color-mix(in srgb, var(--_c) 10%, transparent);
+  color: var(--_c);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_c) 30%, transparent);
+}
+:host([data-variant="pills"][data-orientation="vertical"]) {
+  justify-content: flex-start;
+}
+::slotted([slot]) {
+  display: inline-flex;
+}

@@ -1,0 +1,11 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--_gap);
+}
+@include gap-prop;
+@include flex-align-props;
+@include style-props;

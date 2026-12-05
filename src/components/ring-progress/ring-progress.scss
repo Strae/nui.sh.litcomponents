@@ -1,0 +1,46 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+:host {
+  --_size: var(--nlc-ring-progress-size, 120px);
+  display: inline-block;
+}
+.root {
+  position: relative;
+  width: var(--_size);
+  height: var(--_size);
+}
+:host([half]) .root {
+  height: calc(var(--_size) / 2 + var(--_thickness, 12px) / 2);
+  overflow: hidden;
+}
+svg {
+  width: 100%;
+  height: var(--_size);
+  transform: rotate(-90deg);
+}
+:host([half]) svg {
+  transform: rotate(-180deg);
+}
+circle {
+  fill: none;
+  transition: stroke-dasharray var(--nlc-motion-duration-slow)
+    var(--nlc-motion-easing);
+}
+.track {
+  stroke: var(--nlc-ring-progress-track, var(--nlc-color-surface));
+}
+[part="label"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: calc(var(--_size) / 7);
+  font-weight: var(--nlc-font-weight-bold);
+}
+:host([half]) [part="label"] {
+  align-items: flex-end;
+}

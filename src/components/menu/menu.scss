@@ -1,0 +1,12 @@
+@use "../../styles/floating" as *;
+
+@include floating-panel;
+
+:host {
+  display: inline-block;
+}
+.dropdown {
+  z-index: var(--nlc-z-index-dropdown);
+  min-width: var(--nlc-menu-min-width, 180px);
+  padding: 4px;
+}

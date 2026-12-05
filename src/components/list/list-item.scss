@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nlc-space-sm);
+  line-height: var(--nlc-font-line-height);
+}
+:host([data-center]) {
+  align-items: center;
+}
+[part="marker"] {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  min-width: 1em;
+  color: var(--nlc-list-marker-color, var(--nlc-color-text-muted));
+  font-variant-numeric: tabular-nums;
+}
+:host([data-type="ordered"]) [part="marker"] {
+  min-width: 1.6em;
+}
+.body {
+  flex: 1;
+  min-width: 0;
+}

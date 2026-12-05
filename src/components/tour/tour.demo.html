@@ -1,0 +1,30 @@
+<nlc-group>
+  <nlc-button id="tour-start">Avvia il tour</nlc-button>
+  <nlc-button id="tour-a" variant="light">Nuovo</nlc-button>
+  <nlc-button id="tour-b" variant="default">Impostazioni</nlc-button>
+</nlc-group>
+<nlc-tour id="tour"></nlc-tour>
+<script>
+  const tour = document.getElementById("tour");
+  tour.steps = [
+    {
+      title: "Benvenuto 👋",
+      content: "Ti mostro le funzioni principali in tre passi.",
+    },
+    {
+      target: "#tour-a",
+      title: "Crea",
+      content: "Da qui crei un nuovo elemento.",
+      placement: "bottom",
+    },
+    {
+      target: "#tour-b",
+      title: "Impostazioni",
+      content: "Personalizza l'applicazione.",
+      placement: "right",
+    },
+  ];
+  document
+    .getElementById("tour-start")
+    .addEventListener("click", () => tour.start());
+</script>

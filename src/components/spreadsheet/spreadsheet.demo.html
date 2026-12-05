@@ -1,0 +1,91 @@
+<p data-sheet-assets hidden>
+  Prepare the optional OpenCalc demo assets with
+  <code>npm run spreadsheet:assets</code>
+  before starting Storybook.
+</p>
+<button type="button" data-sheet-open>Open sample spreadsheet</button>
+<button type="button" data-sheet-form>
+  Open a generated form (Italian, protected)
+</button>
+<nlc-spreadsheet name="catalog.csv"></nlc-spreadsheet>
+<p data-sheet-log role="status"></p>
+<script>
+  {
+    const button = document.querySelector("[data-sheet-open]");
+    const form = document.querySelector("[data-sheet-form]");
+    const sheet = document.querySelector("nlc-spreadsheet");
+    const log = document.querySelector("[data-sheet-log]");
+    const assets = new URL("./opencalc/", document.baseURI);
+    sheet.assetsUrl = assets.href;
+    const hint = document.querySelector("[data-sheet-assets]");
+    const setAvailable = (available) => {
+      button.disabled = !available;
+      form.disabled = !available;
+      hint.hidden = available;
+    };
+    button.disabled = true;
+    form.disabled = true;
+    fetch(new URL("embed.js", assets), { method: "HEAD" })
+      .then((response) =>
+        setAvailable(
+          response.ok &&
+            /javascript/.test(response.headers.get("content-type") ?? ""),
+        ),
+      )
+      .catch(() => setAvailable(false));
+    button.addEventListener("click", () => {
+      sheet.workbook = null;
+      sheet.access = "view";
+      sheet.locale = "";
+      sheet.name = "catalog.csv";
+      sheet.src = new Blob(["sku,price\nA4-BOX,15.80\nA3-BOX,23.70"], {
+        type: "text/csv",
+      });
+    });
+    // A workbook built by the component: labels locked, values editable, a dropdown list.
+    form.addEventListener("click", () => {
+      sheet.src = null;
+      sheet.access = "edit";
+      sheet.locale = "it-IT";
+      sheet.name = "modulo";
+      sheet.workbookOptions = { dateFormat: "dd/mm/yyyy" };
+      sheet.workbook = [
+        {
+          name: "Modulo",
+          protect: true,
+          freezeRows: 1,
+          columnWidths: [28, 36],
+          rows: [
+            [
+              { value: "Campo", bold: true },
+              { value: "Valore", bold: true },
+            ],
+            ["Cliente *", { value: "ACME", locked: false }],
+            [
+              "Data",
+              {
+                value: new Date(Date.UTC(2026, 8, 1)),
+                format: "date",
+                locked: false,
+              },
+            ],
+            [
+              "Stato",
+              {
+                value: "Bozza",
+                locked: false,
+                list: ["Bozza", "Inviato"],
+                listError: "Scegli un valore dall'elenco",
+              },
+            ],
+            ["Codice", "Q-0001"],
+          ],
+        },
+      ];
+    });
+    sheet.addEventListener("nlc-spreadsheet-change", (event) => {
+      const { row, col, value } = event.detail;
+      log.textContent = `Cell ${row},${col} → ${value}`;
+    });
+  }
+</script>

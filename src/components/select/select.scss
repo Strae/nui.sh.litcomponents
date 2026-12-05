@@ -1,0 +1,32 @@
+@use "../../styles/combobox" as *;
+
+@include combobox;
+
+.wrapper {
+  cursor: pointer;
+}
+:host([searchable]) .wrapper,
+:host([multiple]) .wrapper {
+  cursor: text;
+}
+.values {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px calc(var(--_h) / 3);
+}
+.values .control {
+  flex: 1;
+  min-width: 4ch;
+  padding: 0;
+}
+:host(:not([searchable]):not([multiple])) .control {
+  cursor: pointer;
+  caret-color: transparent;
+}
+.create {
+  color: var(--nlc-color-primary);
+}

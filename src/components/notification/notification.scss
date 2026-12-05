@@ -1,0 +1,164 @@
+@use "../../styles/mixins" as *;
+
+@include text-area-scale(--nlc-notification-text-scale);
+
+@include accent;
+
+:host {
+  display: block;
+  pointer-events: auto;
+  // The accent as the stripe and the text accents; the card is a tint of it on the theme's card color, so the
+  // notification stands out from the page whatever the color scheme.
+  --_tint: color-mix(in srgb, var(--_c) 7%, var(--nlc-color-card));
+}
+.root {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nlc-space-sm);
+  padding: var(--nlc-space-md) var(--nlc-space-sm) var(--nlc-space-md)
+    var(--nlc-space-md);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--_c) 35%, var(--nlc-color-border));
+  // A hairline all around (no thick stripe) and a soft ambient shadow.
+  border-left-width: var(--nlc-notification-stripe, 1px);
+  border-radius: var(--nlc-notification-radius, var(--nlc-radius-md));
+  background: var(--nlc-notification-bg, var(--_tint));
+  color: var(--nlc-color-card-foreground);
+  box-shadow:
+    0 4px 20px -2px color-mix(in srgb, var(--nlc-color-text) 10%, transparent),
+    0 2px 6px -1px color-mix(in srgb, var(--nlc-color-text) 6%, transparent);
+}
+[part="icon"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--_c) 40%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--_c) 14%, var(--nlc-color-card));
+  color: var(--_c);
+
+  ::slotted(svg),
+  ::slotted(*) {
+    width: 55%;
+    height: 55%;
+  }
+}
+:host([loading]) [part="icon"] {
+  background: none;
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid color-mix(in srgb, var(--_c) 25%, transparent);
+  border-top-color: var(--_c);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.body {
+  flex: 1;
+  min-width: 0;
+  padding-block: 1px;
+}
+[part="title"] {
+  font-size: var(--nlc-font-size-md);
+  font-weight: var(--nlc-font-weight-bold);
+  color: var(--nlc-color-text);
+}
+[part="message"] {
+  margin-top: 2px;
+  font-size: var(--nlc-font-size-sm);
+  color: var(--nlc-color-text-muted);
+  word-break: break-word;
+}
+:host(:not([heading])) [part="message"] {
+  margin-top: 0;
+  color: var(--nlc-color-text);
+}
+// Actions or tags under the message, on a hairline.
+[part="footer"] {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nlc-space-sm);
+  margin-top: var(--nlc-space-sm);
+  padding-top: var(--nlc-space-sm);
+  border-top: 1px solid
+    color-mix(in srgb, var(--_c) 18%, var(--nlc-color-border));
+  font-size: var(--nlc-font-size-sm);
+}
+:host([data-has-footer]) [part="footer"] {
+  display: flex;
+}
+.side {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--nlc-space-xs);
+}
+[part="meta"] {
+  font-family: var(--nlc-font-family-monospace, monospace);
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-text-muted);
+  white-space: nowrap;
+}
+[part="close"] {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--nlc-radius-sm);
+  color: var(--nlc-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--_c) 14%, transparent);
+    color: var(--nlc-color-text);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+// The time left before the notification closes by itself: a bar on the bottom edge that runs down; it stops while
+// the pointer or the focus is on the card (the auto-close timer pauses with it).
+.progress {
+  display: none;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: var(--_c);
+  transform-origin: left center;
+  animation: nlc-notification-progress var(--nlc-notification-duration, 5s)
+    linear forwards;
+}
+:host([timed]) .progress {
+  display: block;
+}
+:host(:hover) .progress,
+:host(:focus-within) .progress {
+  animation-play-state: paused;
+}
+@keyframes nlc-notification-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@include reduced-motion {
+  .spinner {
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,50 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  --_style: solid;
+  --_color: var(--nlc-divider-color, var(--nlc-color-border));
+  display: block;
+}
+:host([orientation="vertical"]) {
+  display: inline-block;
+  align-self: stretch;
+  border-inline-start: var(--_w) var(--_style) var(--_color);
+}
+:host([variant="dashed"]) {
+  --_style: dashed;
+}
+:host([variant="dotted"]) {
+  --_style: dotted;
+}
+@include size-map(
+  (
+    xs: 1px,
+    sm: 2px,
+    md: 3px,
+    lg: 4px,
+    xl: 5px,
+  ),
+  --_w,
+  xs
+);
+.line {
+  border-top: var(--_w) var(--_style) var(--_color);
+}
+.labeled {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-sm);
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-text-muted);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: var(--_w) var(--_style) var(--_color);
+  }
+}
+:host([label-position="left"]) .labeled::before,
+:host([label-position="right"]) .labeled::after {
+  flex: 0 0 var(--nlc-space-sm);
+}

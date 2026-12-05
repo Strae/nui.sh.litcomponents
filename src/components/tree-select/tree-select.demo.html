@@ -1,0 +1,45 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-tree-select
+    class="ts-demo"
+    label="Categoria"
+    placeholder="Scegli una categoria"
+    leaves-only
+    clearable
+  ></nlc-tree-select>
+  <nlc-tree-select
+    class="ts-demo"
+    label="Categorie (multiple)"
+    placeholder="Scegli"
+    multiple
+    value='["phones"]'
+  ></nlc-tree-select>
+</nlc-grid>
+<script>
+  const cats = [
+    {
+      value: "electronics",
+      label: "Elettronica",
+      children: [
+        { value: "phones", label: "Telefoni" },
+        { value: "laptops", label: "Portatili" },
+        {
+          value: "audio",
+          label: "Audio",
+          children: [
+            { value: "headphones", label: "Cuffie" },
+            { value: "speakers", label: "Casse" },
+          ],
+        },
+      ],
+    },
+    {
+      value: "home",
+      label: "Casa",
+      children: [
+        { value: "kitchen", label: "Cucina" },
+        { value: "garden", label: "Giardino" },
+      ],
+    },
+  ];
+  document.querySelectorAll(".ts-demo").forEach((el) => (el.data = cats));
+</script>

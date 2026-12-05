@@ -1,0 +1,33 @@
+<nlc-group>
+  <nlc-button id="slide-demo-previous" disabled>Previous</nlc-button>
+  <nlc-button id="slide-demo-next">Next</nlc-button>
+</nlc-group>
+<nlc-slide-view
+  id="slide-demo"
+  flow
+  style="--nlc-slide-padding: var(--nlc-space-md)"
+>
+</nlc-slide-view>
+<script>
+  const slide = document.querySelector("#slide-demo");
+  const previous = document.querySelector("#slide-demo-previous");
+  const next = document.querySelector("#slide-demo-next");
+  slide.renderView = (view) => {
+    const page = document.createElement("nlc-text");
+    page.textContent = view === "first" ? "First view" : "Second view";
+    return page;
+  };
+  slide.view = "first";
+  previous.addEventListener("click", () => {
+    slide.direction = "back";
+    slide.view = "first";
+    previous.disabled = true;
+    next.disabled = false;
+  });
+  next.addEventListener("click", () => {
+    slide.direction = "forward";
+    slide.view = "second";
+    previous.disabled = false;
+    next.disabled = true;
+  });
+</script>

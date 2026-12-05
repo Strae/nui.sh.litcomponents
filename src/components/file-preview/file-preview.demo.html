@@ -1,0 +1,24 @@
+<nlc-file-preview
+  id="preview"
+  name="sample.txt"
+  content-type="text/plain"
+  status="available"
+></nlc-file-preview>
+<p id="gallery-hint" hidden>
+  Start the playground with <code>npm run dev</code> and select “file-preview”.
+  The demo needs a development server to resolve its Lit imports.
+</p>
+<script>
+  if (location.protocol === "file:")
+    document.querySelector("#gallery-hint").hidden = false;
+</script>
+<script type="module">
+  const preview = document.querySelector("#preview");
+  preview.file = new Blob(
+    ["Safe text preview\nHTML and SVG are download-only."],
+    {
+      type: "text/plain",
+    },
+  );
+  preview.size = preview.file.size;
+</script>

@@ -1,0 +1,88 @@
+<nlc-grid cols="1" cols-md="2" gap="md">
+  <nlc-text-input
+    label="Email"
+    type="email"
+    helper="Non la condividiamo"
+    placeholder="tu@example.com"
+    required
+  ></nlc-text-input>
+  <nlc-text-input
+    order="helper label input"
+    label="Ordine custom"
+    helper="Helper prima della label"
+  ></nlc-text-input>
+  <nlc-text-input
+    label="Errore"
+    error="Valore non valido"
+    value="abc"
+  ></nlc-text-input>
+  <nlc-text-input
+    label="Password"
+    type="password"
+    value="segreta"
+  ></nlc-text-input>
+  <nlc-text-input
+    label="Maschera telefono"
+    mask="(999) 999-9999"
+    placeholder="(000) 000-0000"
+    inputmode="tel"
+  ></nlc-text-input>
+  <nlc-text-input label="Clearable + sezioni" clearable value="Cancellami">
+    <span slot="left-section">🔍</span>
+  </nlc-text-input>
+  <nlc-text-input
+    label="Variante filled"
+    variant="filled"
+    placeholder="filled"
+  ></nlc-text-input>
+  <nlc-text-input
+    label="Size lg, radius xl"
+    size="lg"
+    radius="xl"
+  ></nlc-text-input>
+  <nlc-text-input
+    disabled
+    label="Disabilitato"
+    value="Non modificabile"
+  ></nlc-text-input>
+  <nlc-text-input placeholder="Label via slot">
+    <span slot="label">Label <b>custom</b> via slot</span>
+  </nlc-text-input>
+</nlc-grid>
+<nlc-text size="sm" c="dimmed"
+  >Moduli documento: variant="underline", icona iniziale (left-section), badge
+  accanto all'etichetta e campo calcolato disabilitato.</nlc-text
+>
+<nlc-grid cols="1" cols-md="3" gap="md">
+  <nlc-text-input
+    variant="underline"
+    label="Numero fattura"
+    value="FT-2026-001"
+    disabled
+  >
+    <nlc-badge slot="badge" size="xs" variant="light" color="success"
+      >Auto-generato</nlc-badge
+    >
+  </nlc-text-input>
+  <nlc-text-input
+    variant="underline"
+    label="Cliente"
+    placeholder="Cerca cliente"
+  >
+    <span slot="left-section" aria-hidden="true">🔍</span>
+  </nlc-text-input>
+  <nlc-number-input variant="underline" label="Sconto" value="10">
+    <span slot="right-section">%</span>
+  </nlc-number-input>
+  <nlc-textarea
+    variant="underline"
+    label="Note"
+    placeholder="Note interne"
+  ></nlc-textarea>
+  <nlc-native-select
+    variant="underline"
+    label="Pagamento"
+    data='["Bonifico 30 gg","Ri.Ba. 60 gg","Contanti"]'
+  ></nlc-native-select>
+  <nlc-date-input variant="underline" label="Data documento"></nlc-date-input>
+</nlc-grid>

@@ -1,0 +1,291 @@
+<nlc-data-table
+  id="orders"
+  selectable
+  searchable
+  local
+  page-size="3"
+  page-sizes="[3, 5]"
+  group-by="date:month,customer"
+  state-key="orders-demo-levels"
+  style="--nlc-data-table-max-height: 32rem"
+></nlc-data-table>
+<script type="module">
+  const rows = [
+    {
+      id: "1",
+      number: "INV-1042",
+      customer: "Acme S.p.A.",
+      date: "2026-10-03",
+      status: "paid",
+      total: 1280.5,
+    },
+    {
+      id: "2",
+      number: "INV-1043",
+      customer: "Beta Studio",
+      date: "2026-10-12",
+      status: "open",
+      total: 740,
+    },
+    {
+      id: "3",
+      number: "INV-1044",
+      customer: "Acme S.p.A.",
+      date: "2026-11-01",
+      status: "overdue",
+      total: 2150,
+    },
+    {
+      id: "4",
+      number: "INV-1045",
+      customer: "Gamma S.r.l.",
+      date: "2026-11-07",
+      status: "paid",
+      total: 390.75,
+    },
+    {
+      id: "5",
+      number: "INV-1046",
+      customer: "Beta Studio",
+      date: "2026-12-02",
+      status: "open",
+      total: 980,
+    },
+  ];
+  const table = document.querySelector("#orders");
+  table.columns = [
+    { key: "number", label: "Document", pinned: "start", hideable: false },
+    { key: "customer", label: "Customer" },
+    { key: "date", label: "Date", type: "date", aggregate: "min" },
+    {
+      key: "status",
+      label: "Status",
+      type: "enum",
+      options: [
+        { value: "paid", label: "Paid", color: "success" },
+        { value: "open", label: "Open", color: "info" },
+        { value: "overdue", label: "Overdue", color: "danger" },
+      ],
+    },
+    {
+      key: "total",
+      label: "Total",
+      type: "currency",
+      currency: "EUR",
+      pinned: "end",
+    },
+  ];
+  table.filters = [
+    {
+      key: "status",
+      label: "Status",
+      type: "select",
+      quick: true,
+      options: [
+        { value: "paid", label: "Paid" },
+        { value: "open", label: "Open" },
+        { value: "overdue", label: "Overdue" },
+      ],
+    },
+    { key: "customer", label: "Customer", type: "text", group: "Customer" },
+    { key: "date", label: "Document date", type: "date", group: "Dates" },
+    { key: "total", label: "Total amount", type: "number", group: "Amounts" },
+  ];
+  table.rows = rows;
+  table.rowActions = [
+    { key: "open", label: "Open", icon: "↗" },
+    { key: "duplicate", label: "Duplicate", icon: "⧉" },
+  ];
+  table.addEventListener("nlc-row-action", (event) =>
+    console.log(event.detail),
+  );
+  table.addEventListener("nlc-selection-change", (event) =>
+    console.log(event.detail),
+  );
+  await table.updateComplete;
+</script>
+
+<!-- Nested groups: each level a sand tint, one bar per containing level, the stripes restarting
+     in every group, name and code indented 18px per level; the groups open and close from the chevron only. -->
+<nlc-data-table
+  id="lines"
+  local
+  page-size="20"
+  group-by="section,family"
+  toolbar-hidden
+  style="margin-top: 2rem"
+></nlc-data-table>
+<script type="module">
+  const lines = document.querySelector("#lines");
+  lines.columns = [
+    { key: "sku", label: "Code" },
+    { key: "description", label: "Description" },
+    { key: "qty", label: "Qty", type: "number", aggregate: "sum" },
+    {
+      key: "total",
+      label: "Total",
+      type: "currency",
+      currency: "EUR",
+      aggregate: "sum",
+    },
+  ];
+  lines.groupings = [
+    { key: "section", label: "Group" },
+    { key: "family", label: "Family" },
+  ];
+  lines.rows = [
+    {
+      id: "1",
+      section: "Group A",
+      family: "Stationery",
+      sku: "01605",
+      description: "Notebook A5 ruled",
+      qty: 4,
+      total: 12.8,
+    },
+    {
+      id: "2",
+      section: "Group A",
+      family: "Stationery",
+      sku: "01608",
+      description: "Cardstock Pack",
+      qty: 2,
+      total: 16.2,
+    },
+    {
+      id: "3",
+      section: "Group A",
+      family: "Stationery",
+      sku: "01611",
+      description: "Sticky notes",
+      qty: 6,
+      total: 9,
+    },
+    {
+      id: "4",
+      section: "Group A",
+      family: "Accessories",
+      sku: "01606",
+      description: "Adhesive Tape",
+      qty: 3,
+      total: 1.5,
+    },
+    {
+      id: "5",
+      section: "Group A",
+      family: "Accessories",
+      sku: "01607",
+      description: "Stapler",
+      qty: 1,
+      total: 7.4,
+    },
+    {
+      id: "6",
+      section: "Group B (services)",
+      family: "Delivery",
+      sku: "S001",
+      description: "Delivery and setup",
+      qty: 1,
+      total: 35,
+    },
+  ];
+</script>
+
+<!-- Row detail: a click on the row (not on its checkbox) opens a nested selectable table; the parent checkbox selects all
+     its children, a partial choice shows it indeterminate, and a primary bulk action with an icon appears. -->
+<nlc-data-table
+  id="parents"
+  local
+  selectable
+  expandable
+  expand-on-row-click
+  page-size="5"
+  style="margin-top: 2rem"
+></nlc-data-table>
+<script type="module">
+  const parents = document.querySelector("#parents");
+  const children = {
+    p1: [
+      { id: "c1", name: "Paper A4", qty: 10 },
+      { id: "c2", name: "Toner", qty: 2 },
+    ],
+    p2: [{ id: "c3", name: "Desk lamp", qty: 1 }],
+  };
+  const picked = new Set();
+  const cart = `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2 12h11l2-8H6"/></svg>`;
+  parents.columns = [
+    { key: "code", label: "Code" },
+    { key: "customer", label: "Customer" },
+  ];
+  parents.rows = [
+    { id: "p1", code: "Q-001", customer: "Acme" },
+    { id: "p2", code: "Q-002", customer: "Beta" },
+  ];
+  const sync = () => {
+    const keys = Object.keys(children);
+    parents.selected = keys.filter((k) =>
+      children[k].every((c) => picked.has(c.id)),
+    );
+    parents.indeterminateKeys = keys.filter((k) =>
+      children[k].some((c) => picked.has(c.id)),
+    );
+    parents.selectionCount = picked.size;
+    parents.bulkActions = [
+      {
+        key: "order",
+        label: "Create orders",
+        variant: "filled",
+        icon: Object.assign(document.createElement("span"), {
+          innerHTML: cart,
+        }),
+      },
+    ];
+    parents.requestUpdate();
+  };
+  // one nested table per parent, kept across renders (a new node on every render would lose its state)
+  const made = new Map();
+  parents.rowDetail = (row) => {
+    if (made.has(row.id)) {
+      const kept = made.get(row.id);
+      kept.selected = kept.rows
+        .filter((c) => picked.has(c.id))
+        .map((c) => c.id);
+      return kept;
+    }
+    const child = document.createElement("nlc-data-table");
+    made.set(row.id, child);
+    child.setAttribute("local", "");
+    child.setAttribute("selectable", "");
+    child.setAttribute("toolbar-hidden", "");
+    child.setAttribute("density", "compact");
+    child.columns = [
+      { key: "name", label: "Item" },
+      { key: "qty", label: "Qty", type: "number" },
+    ];
+    child.rows = children[row.id] ?? [];
+    child.selected = child.rows
+      .filter((c) => picked.has(c.id))
+      .map((c) => c.id);
+    child.addEventListener("nlc-selection-change", (event) => {
+      for (const c of child.rows) picked.delete(c.id);
+      for (const k of event.detail.keys) picked.add(k);
+      sync();
+    });
+    return child;
+  };
+  parents.addEventListener("nlc-selection-change", (event) => {
+    for (const k of Object.keys(children)) {
+      const on = event.detail.keys.includes(k);
+      const all = children[k].every((c) => picked.has(c.id));
+      if (on && !all) children[k].forEach((c) => picked.add(c.id));
+      if (!on && all) children[k].forEach((c) => picked.delete(c.id));
+    }
+    if (!event.detail.keys.length) picked.clear();
+    sync();
+  });
+  parents.addEventListener("nlc-row-toggle", (event) =>
+    console.log(event.detail),
+  );
+  parents.addEventListener("nlc-bulk-action", () => console.log([...picked]));
+  sync();
+</script>

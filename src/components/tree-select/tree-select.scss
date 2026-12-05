@@ -1,0 +1,27 @@
+@use "../../styles/combobox" as *;
+
+@include combobox;
+
+.wrapper {
+  cursor: pointer;
+}
+.control {
+  cursor: pointer;
+  caret-color: transparent;
+}
+.values {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px calc(var(--_h) / 3);
+  align-items: center;
+}
+.placeholder {
+  color: var(--nlc-color-text-muted);
+}
+.dropdown {
+  max-height: var(--_mh, 300px);
+  overflow-y: auto;
+}

@@ -1,0 +1,25 @@
+<nlc-stepper id="stepper" active="1">
+  <nlc-step label="Account" description="Crea un account"
+    ><nlc-text>Passo 1: dati di accesso.</nlc-text></nlc-step
+  >
+  <nlc-step label="Verifica" description="Controlla l'email"
+    ><nlc-text>Passo 2: inserisci il codice ricevuto.</nlc-text></nlc-step
+  >
+  <nlc-step label="Fine" description="Accedi"
+    ><nlc-text>Passo 3: tutto pronto.</nlc-text></nlc-step
+  >
+  <nlc-text slot="completed" c="success">Completato! 🎉</nlc-text>
+</nlc-stepper>
+<nlc-group>
+  <nlc-button variant="default" id="stepper-prev">Indietro</nlc-button>
+  <nlc-button id="stepper-next">Avanti</nlc-button>
+</nlc-group>
+<script>
+  const st = document.getElementById("stepper");
+  document
+    .getElementById("stepper-prev")
+    .addEventListener("click", () => st.prev());
+  document
+    .getElementById("stepper-next")
+    .addEventListener("click", () => st.next());
+</script>

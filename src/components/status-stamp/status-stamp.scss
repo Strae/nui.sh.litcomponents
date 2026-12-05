@@ -1,0 +1,76 @@
+:host {
+  --_stamp: var(--nlc-color-neutral);
+  display: inline-flex;
+  vertical-align: middle;
+}
+:host([color="primary"]) {
+  --_stamp: var(--nlc-color-primary);
+}
+:host([color="success"]) {
+  --_stamp: var(--nlc-color-success);
+}
+:host([color="warning"]) {
+  --_stamp: var(--nlc-color-warning);
+}
+:host([color="danger"]) {
+  --_stamp: var(--nlc-color-danger);
+}
+:host([color="info"]) {
+  --_stamp: var(--nlc-color-info);
+}
+// The grain belongs to the two frames so the label and icon stay crisp.
+.stamp {
+  --_ink: color-mix(in srgb, var(--_stamp) 78%, var(--nlc-color-text, #000));
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  max-inline-size: 100%;
+  padding: var(--_stamp-padding, 0.375rem 0.625rem);
+  border: 2px solid transparent;
+  border-radius: 3px;
+  color: var(--_ink);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: var(--_stamp-size, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--nlc-status-stamp-opacity, 1);
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid currentColor;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2px transparent,
+    inset 0 0 0 3px currentColor;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:host([size="sm"]) .stamp {
+  --_stamp-padding: 0.25rem 0.5rem;
+  --_stamp-size: 0.875rem;
+}
+
+:host([size="xs"]) .stamp {
+  --_stamp-padding: 0.1875rem 0.4375rem;
+  --_stamp-size: 0.75rem;
+}
+
+[part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+::slotted([slot="icon"]) {
+  display: inline-flex;
+  flex: none;
+}

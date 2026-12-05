@@ -1,0 +1,152 @@
+<p>
+  The one drill-down selector of values (also inside
+  <code>nlc-token-field</code>, the <code>{{</code> menu of the rich text and
+  the <code>${</code> completion of <code>nlc-json-input</code>). Here a plain
+  input drives it: type to filter (<code>iva</code> searches further down),
+  arrows move, Enter picks, Backspace on an empty filter goes up. Type an unused
+  name to add a key at the current level.
+</p>
+<nlc-group gap="sm" align="center">
+  <input
+    id="tp-demo-input"
+    placeholder="Pick a value…"
+    autocomplete="off"
+    style="width: 20rem; padding: 0.4rem"
+  />
+  <code id="tp-demo-out">—</code>
+</nlc-group>
+<nlc-token-picker id="tp-demo" deep manual-text allow-create></nlc-token-picker>
+<script>
+  {
+    const company = () => [
+      {
+        key: "name",
+        kind: "field",
+        label: "Ragione sociale",
+        value: "text",
+        preview: "Acme S.r.l.",
+      },
+      {
+        key: "vatNumber",
+        kind: "field",
+        label: "Partita IVA",
+        value: "text",
+        preview: "IT01234567890",
+      },
+      {
+        key: "city",
+        kind: "field",
+        label: "Città",
+        value: "text",
+        preview: "Milano",
+      },
+    ];
+    const tree = [
+      {
+        key: "quote",
+        kind: "root",
+        label: "Preventivo",
+        children: () => [
+          {
+            key: "number",
+            kind: "field",
+            label: "Numero",
+            value: "text",
+            preview: "202611.0042",
+          },
+          {
+            key: "quoteDate",
+            kind: "field",
+            label: "Data",
+            value: "date",
+            preview: "18/11/2026",
+          },
+          {
+            key: "totalAmount",
+            kind: "field",
+            label: "Totale",
+            value: "number",
+            preview: "12.345,68 €",
+          },
+          {
+            key: "buyer_company",
+            kind: "entity",
+            label: "Cliente",
+            value: "record",
+            children: company,
+          },
+          {
+            key: "seller_company",
+            kind: "entity",
+            label: "Venditore",
+            value: "record",
+            children: company,
+          },
+        ],
+      },
+      {
+        key: "today",
+        kind: "system",
+        label: "Oggi",
+        value: "date",
+        preview: "18/11/2026",
+      },
+    ];
+    const input = document.getElementById("tp-demo-input");
+    const out = document.getElementById("tp-demo-out");
+    const picker = document.getElementById("tp-demo");
+    picker.tree = tree;
+    let segs = [];
+    const sync = () => {
+      picker.segs = segs;
+      picker.filter = input.value;
+    };
+    const write = (path) => {
+      out.textContent = "{{" + path.join(".") + "}}";
+      segs = [];
+      input.value = "";
+      sync();
+    };
+    input.addEventListener("focus", () => {
+      sync();
+      picker.show(input, { matchWidth: true });
+    });
+    input.addEventListener("blur", () => picker.hide());
+    input.addEventListener("input", sync);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        picker.move(e.key === "ArrowDown" ? 1 : -1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        picker.pickActive();
+      } else if (e.key === "Backspace" && !input.value && segs.length) {
+        segs = segs.slice(0, -1);
+        sync();
+      } else if (e.key === "Escape") picker.hide();
+    });
+    picker.addEventListener("nlc-token-pick", (e) => {
+      if (e.detail.leaf) write(e.detail.segs);
+      else {
+        segs = e.detail.segs;
+        input.value = "";
+        sync();
+      }
+    });
+    picker.addEventListener("nlc-token-use", (e) => write(e.detail.segs));
+    picker.addEventListener("nlc-token-create", (e) => {
+      const { segs } = e.detail;
+      const ancestors = segs.slice(0, -1);
+      let level = tree;
+      for (const ancestor of ancestors) {
+        const parent = level.find((entry) => entry.key === ancestor);
+        const children = parent.children?.() ?? [];
+        parent.children = () => children;
+        level = children;
+      }
+      level.push({ key: segs.at(-1), kind: "field" });
+      picker.tree = [...tree];
+      write(segs);
+    });
+  }
+</script>

@@ -1,0 +1,33 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-autocomplete
+    label="Città"
+    placeholder="Inizia a scrivere"
+    data='["Milano","Roma","Napoli","Torino","Palermo","Genova","Bologna","Firenze","Bari","Catania","Venezia","Verona"]'
+  ></nlc-autocomplete>
+  <nlc-autocomplete
+    label="Valore fisso"
+    value="Milano"
+    readonly
+  ></nlc-autocomplete>
+  <nlc-autocomplete
+    label="Senza pulsante di cancellazione"
+    value="Roma"
+    clearable="false"
+  ></nlc-autocomplete>
+  <nlc-autocomplete
+    label="Email"
+    type="email"
+    placeholder="nome@"
+    id="ac-email"
+  ></nlc-autocomplete>
+</nlc-grid>
+<script>
+  // Dynamic suggestions: complete the domain.
+  const ac = document.getElementById("ac-email");
+  ac.addEventListener("input", () => {
+    const [user] = ac.value.split("@");
+    ac.data = user
+      ? ["gmail.com", "outlook.com", "libero.it"].map((d) => `${user}@${d}`)
+      : [];
+  });
+</script>

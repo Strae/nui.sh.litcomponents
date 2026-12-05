@@ -1,0 +1,30 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  --_cols: 12;
+  display: grid;
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  gap: var(--_gap);
+}
+// Plain children (not grid-col) take one cell each: `cols="1" cols-md="3"` = SimpleGrid.
+@for $i from 1 through 12 {
+  :host([cols="#{$i}"]) {
+    --_cols: #{$i};
+  }
+}
+@each $bp, $_ in $breakpoints {
+  @include up($bp) {
+    @for $i from 1 through 12 {
+      :host([cols-#{$bp}="#{$i}"]) {
+        --_cols: #{$i};
+      }
+    }
+  }
+}
+@each $a in start, center, end, stretch {
+  :host([align="#{$a}"]) {
+    align-items: $a;
+  }
+}
+@include gap-prop;
+@include style-props;

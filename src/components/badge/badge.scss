@@ -1,0 +1,69 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variants" as *;
+
+@include accent;
+@include control-size(md);
+@include variants;
+
+:host {
+  // Half the control height of the same size; font, padding and gap follow the height.
+  --_bh: var(--nlc-badge-height, calc(var(--_h) * 0.5));
+  --_px: var(--nlc-badge-padding-x, calc(var(--_bh) / 2));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--_bh) / 4);
+  height: var(--_bh);
+  padding-inline: var(--_px);
+  border: 1px solid var(--_bd);
+  border-radius: var(--nlc-badge-radius, var(--nlc-radius-full));
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--nlc-badge-font-size, calc(var(--_bh) / 2));
+  font-weight: var(--nlc-badge-font-weight, var(--nlc-font-weight-bold));
+  letter-spacing: 0.02em;
+  text-transform: var(--nlc-badge-transform, uppercase);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  max-width: 100%;
+}
+:host([variant="dot"]) {
+  @include variant("default");
+}
+.dot {
+  width: calc(var(--_bh) / 3);
+  height: calc(var(--_bh) / 3);
+  border-radius: 50%;
+  background: var(--_c);
+}
+:host([full-width]) {
+  display: flex;
+  width: 100%;
+}
+:host([circle]) {
+  width: var(--_bh);
+  padding: 0;
+}
+@include radius-attr;
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+::slotted([slot]) {
+  display: inline-flex;
+}
+// Light badges: a theme may darken the text toward the text color (`--nlc-badge-light-ink`, a share such as 45%) and
+// draw a border of the accent (`--nlc-badge-light-border`, a share such as 30%); both 0% by default.
+:host([variant="light"]) {
+  color: color-mix(
+    in srgb,
+    var(--_fg) calc(100% - var(--nlc-badge-light-ink, 0%)),
+    var(--nlc-color-text)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--_c) var(--nlc-badge-light-border, 0%),
+    transparent
+  );
+}

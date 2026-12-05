@@ -1,0 +1,68 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+@include control-size(sm);
+@include radius;
+
+:host {
+  display: block;
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nlc-pagination-gap, calc(var(--_h) / 6));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--_h);
+  height: var(--_h);
+  padding: 0 calc(var(--_h) / 4);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-pagination-radius, var(--_r));
+  background: var(--nlc-pagination-bg, var(--nlc-color-bg));
+  color: var(--nlc-color-text);
+  font-size: var(--_fs);
+  cursor: pointer;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+
+  &:hover:not(:disabled):not([aria-current="page"]) {
+    background: var(--nlc-color-surface);
+  }
+  &[aria-current="page"] {
+    font-weight: var(--nlc-font-weight-medium, 500);
+    border-color: var(--_c);
+    background: var(--_c);
+    color: var(--_on);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  @include touch {
+    min-width: max(var(--_h), var(--nlc-control-touch));
+    height: max(var(--_h), var(--nlc-control-touch));
+  }
+}
+.dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--_h);
+  color: var(--nlc-color-text-muted);
+}

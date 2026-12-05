@@ -1,0 +1,20 @@
+:host {
+  --_gap: var(--nlc-list-spacing, 0px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  margin: 0;
+  padding: 0;
+  font-size: var(--_fs, inherit);
+}
+:host([with-padding]) {
+  padding-inline-start: var(--nlc-space-md);
+}
+@each $s in xs, sm, md, lg, xl {
+  :host([spacing="#{$s}"]) {
+    --_gap: var(--nlc-space-#{$s});
+  }
+  :host([size="#{$s}"]) {
+    --_fs: var(--nlc-font-size-#{$s});
+  }
+}

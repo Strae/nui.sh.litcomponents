@@ -1,0 +1,75 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variants" as *;
+
+@include accent;
+@include control-size(sm);
+
+:host {
+  // A chip is a bit lower than the control of the same size; padding and gap follow it.
+  --_ch: var(--nlc-chip-height, calc(var(--_h) * 0.85));
+  --_px: var(--nlc-chip-padding-x, calc(var(--_ch) / 2));
+  --_gap: calc(var(--_ch) / 5);
+  --_r: var(--nlc-radius-full);
+  display: inline-block;
+}
+@include radius-attr(--_r);
+input {
+  @include visually-hidden;
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+  height: var(--_ch);
+  padding-inline: var(--_px);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-chip-radius, var(--_r));
+  background: var(--nlc-color-bg);
+  color: var(--nlc-color-text);
+  font-size: var(--_fs);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--nlc-motion-duration-fast),
+    border-color var(--nlc-motion-duration-fast);
+
+  &:hover {
+    background: var(--nlc-color-surface);
+  }
+  @include touch {
+    min-height: var(--nlc-control-touch);
+  }
+}
+[part="icon"] {
+  display: none;
+  width: 0.9em;
+  height: 0.9em;
+  stroke-width: 3;
+}
+input:focus-visible + label {
+  @include focus-ring;
+}
+input:checked + label {
+  [part="icon"] {
+    display: inline-flex;
+  }
+}
+// Checked look per variant (default: outline).
+:host([checked]) label {
+  border-color: var(--_c);
+  color: var(--_c);
+  background: var(--nlc-color-bg);
+}
+:host([checked][variant="filled"]) label {
+  background: var(--_c);
+  color: var(--_on);
+}
+:host([checked][variant="light"]) label {
+  background: var(--_c-light);
+  border-color: transparent;
+}
+:host([disabled]) label {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

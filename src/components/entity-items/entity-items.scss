@@ -1,0 +1,204 @@
+@use "../../styles/mixins" as *;
+
+@include text-area-scale(--nlc-table-text-scale);
+
+:host {
+  display: block;
+  min-width: 0;
+}
+[part="root"] {
+  min-width: 0;
+}
+[part="header"] {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-sm);
+  margin-bottom: var(--nlc-space-sm);
+  padding-bottom: var(--nlc-space-sm);
+  border-bottom: 2px solid var(--nlc-color-text);
+}
+[part="header"] nlc-title {
+  flex: 1;
+  min-width: 0;
+}
+[part="count"] {
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+[part="add"] {
+  flex: none;
+}
+nlc-data-table {
+  --nlc-data-table-gap: var(--nlc-space-sm);
+}
+
+// Inline editors sit in the table cells; one with a change waiting to be saved is marked.
+// `contain: inline-size`: the 20-character width of an input does not widen its column; the column width decides.
+[part="editor"] {
+  --nlc-input-bg: var(--nlc-color-card, #fff);
+  contain: inline-size;
+  min-width: 3rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+[part="editor"][data-changed] {
+  --nlc-input-border-color: var(--nlc-color-warning, #d97706);
+  box-shadow: 0 0 0 1px var(--nlc-color-warning, #d97706);
+  border-radius: var(--nlc-radius-sm);
+}
+[part="edit"] {
+  color: var(--nlc-color-text-muted);
+}
+[part="row-actions"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nlc-space-2xs, 0.25rem);
+  min-height: 2rem;
+}
+[part="row-actions"] nlc-icon-button {
+  --nlc-icon-button-size: 2rem;
+}
+
+[part="group-add"] {
+  margin-inline-start: auto;
+  color: var(--nlc-color-primary);
+}
+
+// Summary: subtotal per group, then taxable, VAT and total (right aligned, like the totals of a document).
+[part="summary"] {
+  margin: var(--nlc-space-md) 0 0 auto;
+  max-width: 24rem;
+  padding: var(--nlc-space-sm) var(--nlc-space-md);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-radius-lg);
+  background: color-mix(in srgb, var(--nlc-color-border) 18%, transparent);
+  font-size: var(--nlc-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+[part="summary"] h4 {
+  margin: 0 0 var(--nlc-space-xs);
+  color: var(--nlc-color-text-muted);
+  font-size: calc(var(--nlc-font-size-xs) * 0.917);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+[part="summary"] ul {
+  margin: 0 0 var(--nlc-space-sm);
+  padding: 0;
+  list-style: none;
+}
+[part="summary"] li,
+[part="summary"] dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nlc-space-md);
+  padding: 0.15rem 0;
+}
+[part="summary"] li::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-end: 0.5rem;
+  border-radius: 50%;
+  background: var(--nlc-color-primary);
+}
+[part="summary"] li span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[part="summary"] dl {
+  margin: 0;
+  padding-top: var(--nlc-space-xs);
+  border-top: 1px solid var(--nlc-color-border);
+}
+[part="summary"] dt {
+  color: var(--nlc-color-text-muted);
+}
+[part="summary"] dd {
+  margin: 0;
+}
+[part="summary-total"] {
+  margin-top: var(--nlc-space-xs);
+  padding-top: var(--nlc-space-xs) !important;
+  border-top: 2px solid var(--nlc-color-text);
+  font-weight: 700;
+}
+[part="summary-total"] dd {
+  color: var(--nlc-color-primary);
+  font-size: var(--nlc-font-size-md, 1rem);
+}
+
+// `summary-layout="bar"`: one sticky bar (conversion modal): taxable, VAT and total side by side.
+:host([summary-layout="bar"]) [part="summary"] {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nlc-space-lg);
+  max-width: none;
+  margin: var(--nlc-space-md) calc(-1 * var(--nlc-space-md))
+    calc(-1 * var(--nlc-space-md));
+  padding: var(--nlc-space-sm) var(--nlc-space-md);
+  border-width: 1px 0 0;
+  border-radius: 0;
+  background: var(--nlc-color-card, var(--nlc-color-bg));
+  box-shadow: 0 -6px 12px -10px rgba(61, 58, 41, 0.35);
+}
+:host([summary-layout="bar"]) [part="summary"] dl {
+  display: flex;
+  gap: var(--nlc-space-lg);
+  padding: 0;
+  border: 0;
+}
+:host([summary-layout="bar"]) [part="summary"] dl > div {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+:host([summary-layout="bar"]) [part="summary"] dt {
+  font-size: calc(var(--nlc-font-size-xs) * 0.917);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+:host([summary-layout="bar"]) [part="summary-total"] {
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+}
+:host([summary-layout="bar"]) [part="summary-total"] dd {
+  font-size: var(--nlc-font-size-lg, 1.125rem);
+}
+
+// Heading of a group (the mock): handle, pencil, name, "(n voci)"; "Add item" at the far end.
+[part="group-title"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+}
+[part="group-name"] {
+  font-weight: 600;
+  font-size: var(--nlc-font-size-sm);
+}
+[part="group-count"] {
+  color: var(--nlc-color-text-muted);
+  font-family: var(--nlc-font-mono, ui-monospace, monospace);
+  font-size: calc(var(--nlc-font-size-xs) * 0.833);
+}
+[part="group-edit"] {
+  color: var(--nlc-color-text-muted);
+}
+[part="options"] {
+  margin-inline-start: auto;
+  flex: none;
+}

@@ -1,0 +1,27 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background-image: var(--_src);
+  background-size: var(--nlc-background-image-size, cover);
+  background-position: var(--nlc-background-image-position, center);
+  background-repeat: no-repeat;
+  border-radius: var(--nlc-background-image-radius, 0);
+}
+// Optional overlay to keep text readable over the image.
+:host([overlay])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(
+    --nlc-background-image-overlay,
+    linear-gradient(transparent, rgb(0 0 0 / 0.65))
+  );
+}
+[part="content"] {
+  position: relative;
+  height: 100%;
+}
+@include style-props;

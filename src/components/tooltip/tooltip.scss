@@ -1,0 +1,33 @@
+@use "../../styles/floating" as *;
+
+@include floating-panel;
+
+:host {
+  display: inline-block;
+}
+.dropdown {
+  --_arrow: 6px;
+  z-index: var(--nlc-z-index-tooltip);
+  max-width: min(var(--nlc-tooltip-max-width, 280px), calc(100vw - 16px));
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--nlc-tooltip-radius, var(--nlc-radius-sm));
+  background: var(--nlc-tooltip-bg, var(--_bg));
+  color: var(--nlc-tooltip-color, var(--_fg));
+  box-shadow: none;
+  font-size: var(--nlc-font-size-xs);
+  pointer-events: none;
+}
+:host {
+  --_bg: var(--nlc-color-text);
+  --_fg: var(--nlc-color-bg);
+}
+@each $c in primary, neutral, success, warning, danger, info {
+  :host([color="#{$c}"]) {
+    --_bg: var(--nlc-color-#{$c});
+    --_fg: var(--nlc-color-on-#{$c});
+  }
+}
+:host(:not([multiline])) .dropdown {
+  white-space: nowrap;
+}

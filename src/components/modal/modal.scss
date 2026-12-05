@@ -1,0 +1,549 @@
+@use "../../styles/mixins" as *;
+
+@use "sass:map";
+
+// Sizes xs..xl are fixed widths; `wide` (the default) is the viewport minus
+// `--nlc-modal-wide-margin` (200px) on every side from 992px up, and the whole width
+// minus the gutter below it.
+$modal-widths: map.merge(
+  $dialog-widths,
+  (
+    wide: calc(100vw - 2 * var(--nlc-modal-wide-margin, 200px)),
+  )
+);
+@include size-map($modal-widths, --_w, wide);
+@media (max-width: 991.98px) {
+  :host(:not([size])),
+  :host([size="wide"]) {
+    --_w: 100vw;
+  }
+}
+:host {
+  display: contents;
+  --_card: var(--nlc-color-card, var(--nlc-color-bg));
+  --_bd: var(--nlc-color-border);
+  --_muted: var(--nlc-color-muted, var(--nlc-color-surface));
+  --_gut: var(--nlc-modal-gutter, 2rem);
+  --_pad: 1.5rem;
+  // Header and footer edge shadows: the header shadow falls on the body below
+  // it, the footer's (mirrored) on the body above it.
+  --_head-shadow: var(
+    --nlc-modal-header-shadow,
+    0 6px 14px -8px rgb(0 0 0 / 0.35)
+  );
+  --_foot-shadow: var(
+    --nlc-modal-footer-shadow,
+    0 -6px 14px -8px rgb(0 0 0 / 0.35)
+  );
+}
+:host([size="sm"]),
+:host([size="xs"]),
+:host([size="md"]) {
+  --_gut: var(--nlc-modal-gutter, 1.25rem);
+  --_pad: 1rem;
+  --nlc-paper-stack-padding: 1.25rem 1.4rem 1.4rem;
+  --_mat-pad: 0.9rem 1.15rem 1.2rem;
+}
+:host([size="auto"]) {
+  --_w: fit-content;
+}
+dialog {
+  box-sizing: border-box;
+  width: min(
+    var(--nlc-modal-size, var(--_w)),
+    calc(100% - 2 * var(--nlc-space-md))
+  );
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--_y));
+  margin: var(--_y) auto auto;
+  padding: 0;
+  overflow: hidden;
+  position: fixed;
+  // A frame in the theme's border color, a soft large shadow: the look of every modal.
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(
+    --nlc-modal-radius,
+    calc(var(--nlc-radius-lg, 1rem) * 1.5)
+  );
+  background: var(--nlc-modal-bg, var(--_card));
+  color: var(--nlc-color-text);
+  box-shadow: var(--nlc-shadow-xl);
+  font-family: var(--nlc-font-family);
+  line-height: var(--nlc-font-line-height);
+  --_y: var(--nlc-modal-y-offset, 5dvh);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background: var(--nlc-modal-overlay, var(--nlc-color-overlay));
+    backdrop-filter: blur(var(--nlc-modal-overlay-blur, 3px));
+  }
+  &:focus-visible {
+    outline: none;
+  }
+}
+// Desktop `wide`: the same margin above and below, so the box never fills the viewport.
+@media (min-width: 992px) {
+  :host(:not([size])) dialog,
+  :host([size="wide"]) dialog {
+    --_y: var(--nlc-modal-y-offset, var(--nlc-modal-wide-margin, 200px));
+  }
+}
+:host([centered]) dialog {
+  margin: auto;
+}
+// `fullscreen=""` always; `fullscreen="mobile"` is handled by the media query below.
+:host([fullscreen]:not([fullscreen="mobile"])) dialog {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+}
+// Mobile first: full screen on small viewports when requested.
+@media (max-width: 575.98px) {
+  // Like *Expand*: a size dragged on a wider screen (inline, per `size-key`) gives way, since a phone cannot resize.
+  :host([fullscreen="mobile"]:not([inline])) dialog {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 0;
+  }
+}
+// Text: the whole modal follows `--nlc-modal-text-scale` (the text size of the modals chosen by the user, 1 by default);
+// header, second row and footer are a little smaller than the body (`--nlc-modal-chrome-font-scale`, 0.92). The font
+// tokens are scaled from the values the modal inherits, so the user's text size and categories still apply, and they
+// reach the title, the slotted buttons and fields and the texts that use the tokens.
+@include text-area-scale(--nlc-modal-text-scale);
+:host {
+  --_chrome-scale: var(--nlc-modal-chrome-font-scale, 0.92);
+}
+[part="header"],
+[part="subheader"],
+[part="footer"] {
+  --nlc-font-size-xs: calc(var(--_ta-xs) * var(--_ta-k) * var(--_chrome-scale));
+  --nlc-font-size-sm: calc(var(--_ta-sm) * var(--_ta-k) * var(--_chrome-scale));
+  --nlc-font-size-md: calc(var(--_ta-md) * var(--_ta-k) * var(--_chrome-scale));
+  --nlc-font-size-lg: calc(var(--_ta-lg) * var(--_ta-k) * var(--_chrome-scale));
+  --nlc-font-size-xl: calc(var(--_ta-xl) * var(--_ta-k) * var(--_chrome-scale));
+  font-size: var(--nlc-font-size-md);
+}
+// Header and footer stay fixed, on the card color, each with the edge shadow of the workspace header and footer; only
+// the body between them scrolls. Paper (the `sheet` look): the body is a desk with a sheet on it, the sheets of a stack
+// under it (`nlc-paper-stack`); Material (`metro`): the sheet is the whole body.
+[part="header"] {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.75rem;
+  // compact: the room goes to the content (header and footer are about one button high)
+  padding: 0.6rem var(--_gut) 0.55rem;
+  background: var(--nlc-modal-header-bg, var(--_card));
+  border-bottom: 1px solid var(--_bd);
+  box-shadow: var(--_head-shadow);
+}
+// A second row: the header's shadow moves under it.
+[part="subheader"] {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  padding: 0.3rem var(--_gut);
+  background: var(--_card);
+  border-bottom: 1px solid var(--_bd);
+  box-shadow: var(--_head-shadow);
+}
+[part="header"]:has(+ [part="subheader"]) {
+  box-shadow: none;
+}
+[part="title"] {
+  flex: 1;
+  margin: 0;
+  font-size: var(--nlc-font-size-lg);
+  font-weight: var(--nlc-font-weight-bold);
+  line-height: 1.3;
+}
+[part="body"] {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: var(--_pad) var(--_gut);
+  overflow: auto;
+  overscroll-behavior: contain;
+  // the desk: the workspace body color (the desk of the paper style), else darker than the sheets in both schemes (the
+  // theme sets color-scheme)
+  background: var(
+    --nlc-modal-desk-bg,
+    var(
+      --nlc-shell-workspace-bg,
+      light-dark(
+        color-mix(
+          in srgb,
+          #000 7%,
+          color-mix(in srgb, var(--_muted) 80%, var(--nlc-color-bg))
+        ),
+        color-mix(in srgb, #000 38%, var(--nlc-color-bg))
+      )
+    )
+  );
+}
+// With the modal's own sheet the body is a column, so the Material sheet can fill its height.
+[part="body"]:has(> [part="sheet"]) {
+  display: flex;
+  flex-direction: column;
+}
+[part="sheet"] {
+  --nlc-paper-stack-width: 100%;
+  flex: 0 0 auto;
+}
+// fixed under the body (a row of the dialog, not over the body)
+[part="footer"] {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.5rem var(--_gut);
+  background: var(--nlc-modal-footer-bg, var(--_card));
+  border-top: 1px solid var(--_bd);
+  box-shadow: var(--_foot-shadow);
+}
+[part="actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nlc-space-sm);
+}
+[part="footer-start"] {
+  flex: 1;
+  min-width: 0;
+}
+
+// Detail panels in the body use a dashed rule on paper and a solid one on Material.
+:host([look="sheet"]) [part="body"] {
+  --nlc-modal-section-divider-style: dashed;
+}
+:host([look="metro"]) [part="body"] {
+  --nlc-modal-section-divider-style: solid;
+}
+
+// Document header: icon + title/badge + meta line.
+[part="icon"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: var(--nlc-modal-icon-align, flex-start);
+}
+[part="heading"] {
+  flex: 1;
+  min-width: 0;
+}
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nlc-space-xs) var(--nlc-space-sm);
+}
+[part="heading"] [part="title"] {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+[part="subheading"] {
+  min-width: 0;
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-md);
+}
+[part="meta"] {
+  margin-top: 2px;
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+
+// ── Header commands: the host's actions, *Close*, a vertical line, the size switch ─────────────────────────────────
+// The host's buttons take the free space; the commands follow right after them.
+[part="header-actions"] {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-xs, 0.4rem);
+  margin-inline-start: auto;
+}
+.commands {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+[part="header-actions"] ~ .commands {
+  margin-inline-start: 0;
+}
+.vsep {
+  width: 1px;
+  height: 1.4rem;
+  background: var(--_bd);
+}
+[part="close"] {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--_bd);
+  background: var(--_card);
+  color: var(--nlc-color-text);
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background: color-mix(in srgb, var(--_muted) 60%, var(--_card));
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+// Icon only: a round button.
+@mixin close-icon-only($size) {
+  width: $size;
+  height: $size;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  .close-label {
+    display: none;
+  }
+}
+:host([size="sm"]) [part="close"],
+:host([size="xs"]) [part="close"] {
+  @include close-icon-only(2.25rem);
+}
+
+// Size switch: *Full screen* on the left, *Resize* on the right (the current one filled).
+.sizes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 2.125rem;
+  padding: 3px;
+  border: 1px solid var(--_bd);
+  border-radius: 999px;
+  background: var(--_card);
+  .seg {
+    all: unset;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 100%;
+    border-radius: 999px;
+    color: var(--nlc-color-text-muted);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+    &:hover:not(.on) {
+      color: var(--nlc-color-text);
+    }
+    &:focus-visible {
+      @include focus-ring;
+    }
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  .seg.on {
+    background: var(--nlc-color-primary);
+    color: var(--nlc-color-on-primary, #fff);
+  }
+  // the pressed resize segment is the handle: hold and drag
+  .seg[part="resize"].on {
+    cursor: nesw-resize;
+    touch-action: none;
+  }
+}
+:host(:dir(rtl)) .sizes .seg[part="resize"].on {
+  cursor: nwse-resize;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sizes .seg {
+    transition: none;
+  }
+}
+// No text selection while the size is dragged.
+dialog.resizing {
+  user-select: none;
+}
+
+// Full screen from *Full screen*: like `fullscreen`, and the size dragged before gives way.
+:host([expanded]) dialog {
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0;
+}
+
+// ── Metro look: flat Material / Metro tiles instead of paper ───────────────────────────────────────────────────────
+// Square corners, a band in the primary color on top, header and footer with their edge shadows; the modal's own
+// sheet fills the whole body (100% wide and tall, no border, no sheets under it, a slightly smaller padding). Content
+// with its own `nlc-paper-stack` (e.g. the screens of `nlc-modal-configurator`) is a flat tile with a light elevation
+// on a plain body, through the inherited variables.
+:host([look="metro"]) {
+  // the body under the tiles: a light grey in light, darker than the tiles in dark (the theme sets color-scheme)
+  --_metro-bg: light-dark(
+    color-mix(in srgb, var(--_muted) 55%, var(--nlc-color-bg)),
+    color-mix(in srgb, #000 30%, var(--nlc-color-bg))
+  );
+  --_metro-tile: light-dark(
+    var(--_card),
+    color-mix(in srgb, #fff 5%, var(--_card))
+  );
+  --nlc-paper-stack-backs: none;
+  --nlc-paper-stack-radius: 2px;
+  --nlc-paper-stack-border: 0;
+  --nlc-paper-stack-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.08);
+  --nlc-paper-stack-bg: var(--_metro-tile);
+  --nlc-paper-stack-card-bg: light-dark(
+    var(--_metro-bg),
+    color-mix(in srgb, #fff 4%, var(--_metro-tile))
+  );
+  --nlc-paper-stack-card-radius: 2px;
+  --nlc-paper-stack-card-shadow: none;
+  dialog {
+    border-radius: var(--nlc-modal-metro-radius, 4px);
+    border-top: 4px solid var(--nlc-color-primary);
+  }
+  [part="body"] {
+    background: var(--nlc-modal-desk-bg, var(--_metro-bg));
+  }
+  // the sheet is the body
+  [part="body"]:has(> [part="sheet"]) {
+    padding: 0;
+    background: var(--_card);
+  }
+  [part="sheet"] {
+    flex: 1 0 auto;
+    --nlc-paper-stack-backs: none;
+    --nlc-paper-stack-radius: 0;
+    --nlc-paper-stack-border: 0;
+    --nlc-paper-stack-shadow: none;
+    --nlc-paper-stack-bg: var(--_card);
+    --nlc-paper-stack-padding: var(
+      --nlc-modal-material-padding,
+      var(--_mat-pad, 1.375rem 1.625rem 1.875rem)
+    );
+  }
+  [part="close"],
+  .sizes,
+  .sizes .seg {
+    border-radius: 2px;
+  }
+}
+:host([look="metro"][fullscreen]:not([fullscreen="mobile"])) dialog,
+:host([look="metro"][expanded]) dialog {
+  border-radius: 0;
+}
+
+// ── Light mode: a narrow dialog (xs / sm, or resized small) ────────────────────────────────────────────────────────
+// No second header row, icon-only commands on one line, smaller fonts and lower header and footer.
+:host([mode="light"]) {
+  [part="subheader"] {
+    display: none;
+  }
+  [part="header"],
+  [part="footer"] {
+    padding-block: 0.3rem;
+    gap: 0.5rem;
+    font-size: 0.9em;
+    // the host's buttons (nlc-button, slotted) are lower too: the height is inherited
+    --nlc-button-height: 2rem;
+    --nlc-button-padding-x: 0.75rem;
+  }
+  [part="header"] {
+    flex-wrap: nowrap;
+  }
+  [part="title"] {
+    font-size: calc(var(--nlc-font-size-lg) * 0.88);
+  }
+  [part="meta"] {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .commands {
+    gap: 0.35rem;
+  }
+  [part="close"] {
+    @include close-icon-only(1.85rem);
+  }
+  .sizes {
+    height: 1.85rem;
+    padding: 2px;
+  }
+  .sizes .seg {
+    width: 1.6rem;
+  }
+}
+:host([mode="light"][look="metro"]) [part="close"],
+:host([look="metro"][size="sm"]) [part="close"],
+:host([look="metro"][size="xs"]) [part="close"] {
+  border-radius: 2px;
+}
+@media (max-width: 575.98px) {
+  // A phone: the heading keeps the line beside the icon, the commands and header actions wrap below it (right-aligned
+  // by their auto margin), and the meta line is cut instead of wrapping word by word.
+  :host,
+  :host([size]) {
+    --_gut: var(--nlc-modal-gutter, 1rem);
+    --_pad: 0.75rem;
+  }
+  [part="header"] {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  [part="heading"] {
+    flex-basis: calc(100% - 4rem);
+  }
+  [part="meta"] {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  [part="close"] .close-label {
+    display: none;
+  }
+}
+
+// `inline`: in the page, filling its container (a workspace tab): no top layer, so no backdrop and no shadow; it wins
+// over every size and full-screen rule above (no fixed position, no size of its own).
+:host([inline]) {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+:host([inline]) dialog {
+  position: static !important;
+  inset: auto;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  transform: none;
+  box-shadow: none;
+}

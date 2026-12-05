@@ -1,0 +1,56 @@
+@use "../../styles/field" as *;
+
+@include field;
+
+:host {
+  box-sizing: border-box;
+  width: var(--nlc-number-input-width, 11ch);
+  min-width: var(--nlc-number-input-min-width, 8ch);
+  max-width: min(var(--nlc-number-input-max-width, 24rem), 100%);
+  resize: horizontal;
+  overflow: auto;
+}
+
+.root,
+.wrapper {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.control {
+  font-family: var(--nlc-font-family-mono, ui-monospace, monospace);
+}
+
+.steppers {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  border-inline-start: 1px solid
+    var(--nlc-input-border-color, var(--nlc-color-input));
+}
+.step {
+  all: unset;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--_h) * 0.7);
+  color: var(--nlc-color-text-muted);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--nlc-color-surface);
+    color: var(--nlc-color-text);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  & + & {
+    border-top: 1px solid var(--nlc-input-border-color, var(--nlc-color-input));
+  }
+  svg {
+    width: 0.8em;
+    height: 0.8em;
+  }
+}

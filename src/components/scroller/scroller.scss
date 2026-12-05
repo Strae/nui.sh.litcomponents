@@ -1,0 +1,84 @@
+:host {
+  position: relative;
+  display: block;
+  /* Don't grow with the content inside flex/grid parents. */
+  min-width: 0;
+  max-width: 100%;
+}
+[part="viewport"] {
+  display: flex;
+  gap: var(--nlc-scroller-gap, var(--nlc-space-sm));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+[part="viewport"]::-webkit-scrollbar {
+  display: none;
+}
+:host([snap]) [part="viewport"] {
+  scroll-snap-type: x mandatory;
+}
+:host([snap]) ::slotted(*) {
+  scroll-snap-align: start;
+}
+::slotted(*) {
+  flex-shrink: 0;
+}
+.control {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  width: 48px;
+  pointer-events: none;
+}
+.control.start {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--nlc-scroller-fade-color, var(--nlc-color-bg)),
+    transparent
+  );
+}
+.control.end {
+  right: 0;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to left,
+    var(--nlc-scroller-fade-color, var(--nlc-color-bg)),
+    transparent
+  );
+}
+button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--nlc-color-border);
+  border-radius: 50%;
+  background: var(--nlc-color-bg);
+  box-shadow: var(--nlc-shadow-sm);
+  cursor: pointer;
+  pointer-events: auto;
+}
+button:focus-visible {
+  outline: 2px solid var(--nlc-color-focus-ring);
+}
+button svg {
+  width: 16px;
+  height: 16px;
+}
+@media (pointer: coarse) {
+  :host(:not([hide-controls-on-touch="false"])) button {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [part="viewport"] {
+    scroll-behavior: auto;
+  }
+}

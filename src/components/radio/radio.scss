@@ -1,0 +1,47 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/choice" as *;
+
+@include choice;
+
+:host {
+  outline: none;
+}
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_box);
+  height: var(--_box);
+  border: 1px solid var(--nlc-radio-border-color, var(--nlc-color-border));
+  border-radius: 50%;
+  background: var(--nlc-color-bg);
+  cursor: pointer;
+  transition:
+    background-color var(--nlc-motion-duration-fast),
+    border-color var(--nlc-motion-duration-fast);
+
+  &::after {
+    content: "";
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    background: var(--_on);
+    transform: scale(0);
+    transition: transform var(--nlc-motion-duration-fast);
+  }
+}
+:host([checked]) .circle {
+  background: var(--_c);
+  border-color: var(--_c);
+
+  &::after {
+    transform: scale(1);
+  }
+}
+:host(:focus-visible) .circle {
+  @include focus-ring;
+}
+:host([disabled]) .circle {
+  background: var(--nlc-color-surface);
+  border-color: var(--nlc-color-border);
+}

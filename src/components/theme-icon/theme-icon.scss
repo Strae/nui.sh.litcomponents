@@ -1,0 +1,24 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variants" as *;
+
+@include accent;
+@include control-size;
+@include radius;
+@include variants;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--nlc-theme-icon-size, var(--_h));
+  height: var(--nlc-theme-icon-size, var(--_h));
+  border: 1px solid var(--_bd);
+  border-radius: var(--nlc-theme-icon-radius, var(--_r));
+  background: var(--_bg);
+  color: var(--_fg);
+}
+::slotted(svg) {
+  width: 60%;
+  height: 60%;
+}

@@ -1,0 +1,28 @@
+<nlc-group>
+  <nlc-popover with-arrow trap-focus>
+    <nlc-button slot="target">Popover (click)</nlc-button>
+    <nlc-stack gap="xs" style="width: 220px">
+      <nlc-text size="sm">Iscriviti alla newsletter</nlc-text>
+      <nlc-text-input placeholder="tu@example.com" size="sm"></nlc-text-input>
+      <nlc-button size="sm">Invia</nlc-button>
+    </nlc-stack>
+  </nlc-popover>
+  <nlc-popover trigger="hover" placement="top" with-arrow open-delay="200">
+    <nlc-anchor slot="target" href="#popover">@nlc (hover card)</nlc-anchor>
+    <nlc-group style="width: 240px" gap="sm" nowrap>
+      <nlc-avatar name="Nice Web" auto-color></nlc-avatar>
+      <nlc-stack gap="0">
+        <nlc-text fw="bold" size="sm">Nice Web Components</nlc-text>
+        <nlc-text size="xs" c="dimmed"
+          >Web components leggeri per Lit + Sass</nlc-text
+        >
+      </nlc-stack>
+    </nlc-group>
+  </nlc-popover>
+  <nlc-popover placement="right-start" width="target">
+    <nlc-button slot="target" variant="default"
+      >Larghezza del target</nlc-button
+    >
+    <nlc-text size="sm">Stessa larghezza del bottone.</nlc-text>
+  </nlc-popover>
+</nlc-group>

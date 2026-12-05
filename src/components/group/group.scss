@@ -1,0 +1,18 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_gap);
+}
+:host([nowrap]) {
+  flex-wrap: nowrap;
+}
+:host([grow]) ::slotted(*) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@include gap-prop;
+@include flex-align-props;
+@include style-props;

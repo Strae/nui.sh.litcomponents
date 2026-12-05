@@ -1,0 +1,91 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-token-field
+    id="tf-mixed"
+    label="Oggetto dell'email"
+    helper="Scrivi il testo; digita ${ o premi + per inserire un dato"
+    placeholder="Preventivo ${ quote.number } per ${ buyer.name }"
+    value="Preventivo ${ quote.number } per ${ buyer.name }"
+  ></nlc-token-field>
+  <nlc-token-field
+    id="tf-path"
+    label="Dato da controllare"
+    mode="path"
+    value="quote.fields.totalAmount"
+  ></nlc-token-field>
+  <nlc-token-field
+    id="tf-expr"
+    label="Condizione"
+    mode="expression"
+    value="quote.fields.totalAmount > 5000 and input.urgent = true"
+  ></nlc-token-field>
+  <nlc-token-field
+    id="tf-strict"
+    label="Strict: un dato inesistente è segnalato (non rifiutato)"
+    strict
+    value="Totale ${ quote.fields.totale } per ${ buyer.name }"
+  ></nlc-token-field>
+  <nlc-token-field
+    id="tf-nomanual"
+    label="Solo dati (senza testo manuale)"
+    manual-text="false"
+    mode="path"
+  ></nlc-token-field>
+  <nlc-token-field
+    id="tf-list"
+    label="Ruoli (modalità list)"
+    helper="Digita per filtrare; Invio o virgola aggiunge; Testo manuale per un ruolo nuovo"
+    mode="list"
+    value="admin,accounting"
+  ></nlc-token-field>
+</nlc-grid>
+<script type="module">
+  // The tree: entities, fields and their types; `children` is evaluated when a level is opened.
+  const field = (key, label, value, options) => ({
+    key,
+    label,
+    kind: "field",
+    value,
+    ...(options ? { options } : {}),
+  });
+  const quoteFields = () => [
+    field("number", "Numero", "text"),
+    field("totalAmount", "Totale", "number"),
+    field("validUntil", "Valido fino al", "date"),
+    field("recordState", "Stato", "choice", ["draft", "sent", "accepted"]),
+  ];
+  const tree = [
+    {
+      key: "quote",
+      kind: "entity",
+      label: "Preventivo",
+      children: () => [
+        field("id", "", "text"),
+        {
+          key: "fields",
+          kind: "container",
+          children: quoteFields,
+        },
+      ],
+    },
+    {
+      key: "buyer",
+      kind: "entity",
+      label: "Cliente",
+      children: () => [field("name", "Ragione sociale", "text")],
+    },
+    {
+      key: "input",
+      kind: "root",
+      // A shape that is not known: the menu offers Manual text for the next segment.
+      unknownShape: true,
+    },
+  ];
+  const roles = ["admin", "accounting", "sales", "warehouse"].map((key) => ({
+    key,
+    kind: "value",
+  }));
+  for (const el of document.querySelectorAll("nlc-token-field")) {
+    el.tree = el.mode === "list" ? roles : tree;
+    el.addEventListener("input", () => console.debug(el.id, el.value));
+  }
+</script>

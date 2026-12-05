@@ -1,0 +1,16 @@
+<nlc-grid cols="1" cols-md="3">
+  <nlc-number-input
+    label="Quantità"
+    min="0"
+    max="10"
+    value="1"
+  ></nlc-number-input>
+  <nlc-number-input label="Prezzo" precision="2" step="0.5" value="9.99">
+    <span slot="left-section">€</span>
+  </nlc-number-input>
+  <nlc-number-input
+    label="Senza controlli"
+    hide-controls
+    placeholder="0"
+  ></nlc-number-input>
+</nlc-grid>

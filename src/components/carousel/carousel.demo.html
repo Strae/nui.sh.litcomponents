@@ -1,0 +1,51 @@
+<nlc-carousel id="carousel-demo">
+  <nlc-carousel-item
+    tone="entity"
+    value="1"
+    heading="1 · Tipo"
+    label="Preventivo"
+    description="Identità e pacchetto"
+  ></nlc-carousel-item>
+  <nlc-carousel-item
+    tone="field"
+    value="2"
+    heading="2 · Campo"
+    label="totalAmount"
+    description="Importo totale del preventivo, calcolato dalle righe"
+    current
+  ></nlc-carousel-item>
+  <nlc-carousel-item
+    tone="value"
+    value="3"
+    heading="3 · Valori"
+    label="recordState"
+  ></nlc-carousel-item>
+  <nlc-carousel-item
+    tone="rule"
+    value="4"
+    heading="4 · Hook"
+    label="Calcola il totale"
+  ></nlc-carousel-item>
+  <nlc-carousel-item
+    tone="system"
+    value="5"
+    heading="5 · Pagina"
+    label="Elenco preventivi"
+  ></nlc-carousel-item>
+  <nlc-carousel-item
+    tone="entity"
+    value="6"
+    heading="6 · Ruoli"
+    label="Venditore"
+  ></nlc-carousel-item>
+</nlc-carousel>
+<nlc-text id="carousel-out" size="sm" c="dimmed">Clicca una scheda.</nlc-text>
+<script type="module">
+  const carousel = document.getElementById("carousel-demo");
+  carousel.addEventListener("nlc-select", (event) => {
+    for (const item of carousel.children)
+      item.current = item.value === event.detail.value;
+    document.getElementById("carousel-out").textContent =
+      "Scheda aperta: " + event.detail.value;
+  });
+</script>

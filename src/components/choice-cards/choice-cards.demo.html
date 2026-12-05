@@ -1,0 +1,57 @@
+<nlc-choice-cards
+  id="cc-demo"
+  label="Tipo di campo"
+  value="amount_computed"
+></nlc-choice-cards>
+<script type="module">
+  document.getElementById("cc-demo").items = [
+    {
+      value: "string",
+      label: "Testo",
+      description: "breve, lungo",
+      tone: "value",
+    },
+    {
+      value: "number",
+      label: "Numero",
+      description: "intero, decimale",
+      tone: "value",
+    },
+    {
+      value: "amount",
+      label: "Importo",
+      description: "monetario",
+      tone: "value",
+    },
+    {
+      value: "amount_computed",
+      label: "Importo calcolato",
+      description: "da righe e imposte",
+      tone: "value",
+    },
+    {
+      value: "date",
+      label: "Data",
+      description: "giorno, data e ora",
+      tone: "value",
+    },
+    {
+      value: "options",
+      label: "Scelta",
+      description: "un valore o più",
+      tone: "value",
+    },
+    {
+      value: "relation",
+      label: "Relazione",
+      description: "verso un altro tipo",
+      tone: "entity",
+    },
+    {
+      value: "code",
+      label: "Codice automatico",
+      description: "contatore",
+      tone: "rule",
+    },
+  ];
+</script>

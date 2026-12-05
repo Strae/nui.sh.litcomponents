@@ -1,0 +1,11 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:host([inline]) {
+  display: inline-flex;
+}
+@include style-props;

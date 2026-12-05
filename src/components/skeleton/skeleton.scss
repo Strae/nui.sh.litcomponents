@@ -1,0 +1,46 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 1em;
+  border-radius: var(--nlc-skeleton-radius, var(--nlc-radius-sm));
+  overflow: hidden;
+}
+:host([circle]) {
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+:host([visible]) {
+  background: var(--nlc-skeleton-bg, var(--nlc-color-surface));
+
+  ::slotted(*) {
+    visibility: hidden;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--nlc-color-bg) 50%, transparent),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+}
+:host([visible][animate="false"])::after {
+  display: none;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@include reduced-motion {
+  :host([visible])::after {
+    animation: none;
+  }
+}

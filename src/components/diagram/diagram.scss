@@ -1,0 +1,167 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  contain: inline-size;
+}
+// The frame and, laid on it, the zoom controls (they stay put while the drawing scrolls).
+.canvas {
+  position: relative;
+  max-width: 100%;
+}
+.frame {
+  overflow: auto;
+  max-height: var(--nlc-diagram-max-height, 28rem);
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--nlc-space-sm, 0.5rem);
+  border: 1px solid color-mix(in srgb, var(--pele-border) 60%, transparent);
+  border-radius: var(--nlc-radius-md, 8px);
+  background: var(--pele-bg);
+  color: var(--pele-fg);
+  outline: none;
+}
+.frame:focus-visible {
+  box-shadow: 0 0 0 2px var(--nlc-color-primary, #36c);
+}
+.frame svg {
+  zoom: var(--_zoom, 1);
+}
+// A drawing larger than the frame is dragged around: a grab hand while dragging, no text selection.
+.frame[data-panning] {
+  cursor: grabbing;
+  user-select: none;
+}
+:host([fit]) .frame {
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--nlc-diagram-max-height, 28rem);
+}
+:host([fit]) .frame svg {
+  max-width: calc(100% - 2 * var(--nlc-space-sm, 0.5rem) - 2px) !important;
+  max-height: calc(100% - 2 * var(--nlc-space-sm, 0.5rem) - 2px);
+  width: auto;
+  height: auto;
+}
+
+// Zoom controls on the drawing, as on pele.run: a small dark pill in the top right corner.
+.controls {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--pele-border) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pele-surface) 88%, transparent);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+  opacity: 0.82;
+  transition: opacity 0.15s ease;
+}
+.canvas:hover .controls,
+.controls:focus-within {
+  opacity: 1;
+}
+.controls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pele-fg);
+  font: inherit;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.controls button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pele-fg) 14%, transparent);
+}
+.controls button:focus-visible {
+  outline: 2px solid var(--pele-accent);
+  outline-offset: 1px;
+}
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.controls button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--pele-accent) 35%, transparent);
+}
+.controls .scale {
+  min-width: 2.6rem;
+}
+.controls svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls {
+    transition: none;
+  }
+}
+
+:host([interactive]) .frame .pele-node {
+  cursor: pointer;
+}
+:host([interactive])
+  .frame
+  .pele-node:hover
+  > :is(rect, path, polygon, ellipse),
+:host([interactive])
+  .frame
+  .pele-node:focus-visible
+  > :is(rect, path, polygon, ellipse) {
+  stroke: var(--pele-accent);
+  stroke-width: 2.5;
+}
+.frame .pele-node:focus {
+  outline: none;
+}
+
+// States of a node set through `textClasses` (a run on a railroad): done, running, failed, not reached.
+.frame .pele-node.done > :is(rect, path, polygon, ellipse) {
+  stroke: var(--pele-series-3);
+  stroke-width: 2;
+  fill: color-mix(in srgb, var(--pele-series-3) 24%, var(--pele-surface));
+}
+.frame .pele-node.running > :is(rect, path, polygon, ellipse) {
+  stroke: var(--pele-series-2);
+  stroke-width: 2.5;
+  fill: color-mix(in srgb, var(--pele-series-2) 30%, var(--pele-surface));
+}
+.frame .pele-node.fail > :is(rect, path, polygon, ellipse) {
+  stroke: var(--pele-series-1);
+  stroke-width: 2.5;
+  fill: color-mix(in srgb, var(--pele-series-1) 30%, var(--pele-surface));
+}
+.frame .pele-node.skipped {
+  opacity: 0.45;
+}
+.frame .pele-node.choice > :is(rect, path, polygon, ellipse) {
+  stroke-dasharray: 3 2;
+  fill: transparent;
+}
+.frame .pele-node.choice text {
+  fill: var(--pele-muted);
+  font-style: italic;
+}
+// The name above each row of a railroad: the rule a `ref` box points at.
+.frame .pele-rule-name {
+  fill: var(--pele-muted);
+  font-style: italic;
+}

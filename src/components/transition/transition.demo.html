@@ -1,0 +1,12 @@
+<div class="pg-row">
+  <nlc-button id="tr-toggle">Toggle</nlc-button>
+  <nlc-transition id="tr" transition="pop" mounted>
+    <nlc-box p="md" bg="primary-light" radius="md">Contenuto animato</nlc-box>
+  </nlc-transition>
+</div>
+<script>
+  const tr = document.getElementById("tr");
+  document
+    .getElementById("tr-toggle")
+    .addEventListener("click", () => (tr.mounted = !tr.mounted));
+</script>

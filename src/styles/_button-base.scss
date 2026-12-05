@@ -1,0 +1,105 @@
+@use "mixins" as *;
+@use "variants" as *;
+
+// Shared by button and icon-button. The inner element has class `.btn`.
+@mixin button-base {
+  @include accent;
+  @include control-size;
+  @include radius;
+  @include variants;
+
+  :host {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .btn {
+    all: unset;
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: var(--_h);
+    border: 1px solid var(--_bd);
+    border-radius: var(--_r);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--_fs);
+    font-weight: var(--nlc-font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--nlc-motion-duration-fast),
+      transform var(--nlc-motion-duration-fast);
+
+    &:hover:not([aria-disabled="true"]) {
+      background: var(--_bg-hover);
+    }
+    &:active:not([aria-disabled="true"]) {
+      transform: translateY(1px);
+    }
+    &:focus-visible {
+      @include focus-ring;
+    }
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+    }
+
+    @include touch {
+      min-height: var(--nlc-control-touch);
+    }
+  }
+
+  :host([disabled]) .btn {
+    --_bg: var(--nlc-color-surface);
+    --_bg-hover: var(--nlc-color-surface);
+    --_fg: var(--nlc-color-text-muted);
+    --_bd: transparent;
+  }
+
+  // Red is for errors: a destructive action that is not filled (a trash icon, a subtle / outline / light button) rests
+  // neutral and shows the danger color only on hover and keyboard focus; a filled danger button (the confirm step of a
+  // delete) keeps it. The hover background is the danger tint of the host, unchanged.
+  :host([color="danger"]:not([variant="filled"]):not([disabled]))
+    .btn:not(:hover):not(:focus-visible) {
+    --_fg: var(--nlc-color-text-muted);
+  }
+  :host([color="danger"][variant="outline"]:not([disabled]))
+    .btn:not(:hover):not(:focus-visible) {
+    --_bd: var(--nlc-color-border);
+  }
+  :host([color="danger"][variant="light"]:not([disabled]))
+    .btn:not(:hover):not(:focus-visible) {
+    --_bg: var(--nlc-color-surface);
+  }
+
+  .loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    background: inherit;
+
+    &::after {
+      content: "";
+      width: 1.1em;
+      height: 1.1em;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: nlc-spin 0.7s linear infinite;
+    }
+  }
+
+  @keyframes nlc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

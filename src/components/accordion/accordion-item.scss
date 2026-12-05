@@ -1,0 +1,83 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+  border-bottom: 1px solid var(--nlc-color-border);
+}
+[part="control"] {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-sm);
+  width: 100%;
+  min-height: var(--nlc-control-lg);
+  padding: var(--nlc-space-sm) var(--nlc-space-md);
+  font-weight: var(--nlc-font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--nlc-motion-duration-fast);
+
+  &:hover {
+    background: var(--nlc-color-surface);
+  }
+  &:focus-visible {
+    @include focus-ring;
+    outline-offset: -2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+.label {
+  flex: 1;
+  text-align: start;
+}
+[part="chevron"] {
+  display: flex;
+  color: var(--nlc-color-text-muted);
+  transition: transform var(--nlc-motion-duration) var(--nlc-motion-easing);
+}
+:host([opened]) [part="chevron"] {
+  transform: rotate(180deg);
+}
+:host([data-chevron-position="left"]) [part="chevron"] {
+  order: -1;
+}
+[part="panel"] {
+  padding: 0 var(--nlc-space-md) var(--nlc-space-md);
+}
+
+// Variants are set by the parent accordion as data-variant.
+:host([data-variant="contained"]) {
+  border: 1px solid var(--nlc-color-border);
+  border-top-width: 0;
+}
+:host([data-variant="contained"]:first-of-type) {
+  border-top-width: 1px;
+  border-radius: var(--nlc-radius-md) var(--nlc-radius-md) 0 0;
+}
+:host([data-variant="contained"]:last-of-type) {
+  border-radius: 0 0 var(--nlc-radius-md) var(--nlc-radius-md);
+}
+:host([data-variant="separated"]) {
+  margin-bottom: var(--nlc-space-sm);
+  border: 1px solid transparent;
+  border-radius: var(--nlc-radius-md);
+  background: var(--nlc-color-surface);
+}
+:host([data-variant="separated"][opened]) {
+  border-color: var(--nlc-color-border);
+  background: var(--nlc-color-bg);
+}
+:host([data-variant="filled"]) {
+  border: 0;
+  border-radius: var(--nlc-radius-md);
+}
+:host([data-variant="filled"][opened]) {
+  background: var(--nlc-color-surface);
+}
+:host([data-variant="separated"]) [part="control"]:hover,
+:host([data-variant="filled"]) [part="control"]:hover {
+  background: transparent;
+}

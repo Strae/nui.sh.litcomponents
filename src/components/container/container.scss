@@ -1,0 +1,20 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  --_max: var(--nlc-container-md);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--nlc-container-max-width, var(--_max));
+  margin-inline: auto;
+  padding-inline: var(--nlc-container-padding, var(--nlc-space-md));
+}
+@each $s in $sizes {
+  :host([size="#{$s}"]) {
+    --_max: var(--nlc-container-#{$s});
+  }
+}
+:host([fluid]) {
+  --_max: 100%;
+}
+@include style-props;

@@ -1,0 +1,22 @@
+<nlc-paper with-border p="xs" style="max-width: 280px">
+  <nlc-nav-link href="#nav-link" label="Dashboard" active>
+    <span slot="left-section">🏠</span>
+  </nlc-nav-link>
+  <nlc-nav-link href="#nav-link" label="Ordini" description="12 da evadere">
+    <span slot="left-section">📦</span>
+    <nlc-badge slot="right-section" size="xs" circle color="danger"
+      >12</nlc-badge
+    >
+  </nlc-nav-link>
+  <nlc-nav-link label="Impostazioni" opened>
+    <span slot="left-section">⚙️</span>
+    <nlc-nav-link href="#nav-link" label="Profilo"></nlc-nav-link>
+    <nlc-nav-link
+      href="#nav-link"
+      label="Sicurezza"
+      active
+      variant="filled"
+    ></nlc-nav-link>
+    <nlc-nav-link href="#nav-link" label="Fatturazione" disabled></nlc-nav-link>
+  </nlc-nav-link>
+</nlc-paper>

@@ -1,0 +1,26 @@
+@use "../../styles/field" as *;
+
+@include field;
+
+.wrapper {
+  align-items: stretch;
+}
+.control {
+  padding-block: calc(var(--_h) / 5);
+  min-height: calc(var(--_h) * 1.6);
+  resize: vertical;
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: var(--nlc-font-line-height);
+}
+:host([autosize]) .control,
+:host([resize="none"]) .control {
+  resize: none;
+}
+:host([resize="both"]) .control {
+  resize: both;
+}
+:host([format="json"]) .control {
+  font-family: var(--nlc-font-family-mono);
+  font-size: 0.9em;
+}

@@ -1,0 +1,13 @@
+<nlc-step-bar id="sb-demo" aria-label="Steps"></nlc-step-bar>
+<script type="module">
+  const bar = document.getElementById("sb-demo");
+  bar.steps = [
+    { key: "type", label: "Tipo di campo", done: true },
+    { key: "behaviour", label: "Comportamento", done: true },
+    { key: "calc", label: "Calcolo" },
+    { key: "look", label: "Aspetto" },
+    { key: "sum", label: "Riepilogo" },
+  ];
+  bar.current = "calc";
+  bar.addEventListener("nlc-select", (e) => (bar.current = e.detail.key));
+</script>

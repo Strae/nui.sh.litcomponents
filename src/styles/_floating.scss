@@ -1,0 +1,58 @@
+@use "mixins" as *;
+
+// Base look of a top-layer floating panel (`[popover]` element with class `.dropdown`).
+@mixin floating-panel {
+  .dropdown {
+    // Reset UA popover styles; position is set inline by autoPosition().
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+    padding: var(--nlc-popover-padding, var(--nlc-space-sm));
+    overflow: visible;
+    border: 1px solid var(--nlc-popover-border-color, var(--nlc-color-border));
+    border-radius: var(--nlc-popover-radius, var(--nlc-radius-md));
+    background: var(--nlc-popover-bg, var(--nlc-color-popover));
+    color: var(--nlc-color-popover-foreground);
+    box-shadow: var(--nlc-popover-shadow, var(--nlc-shadow-md));
+    font-family: var(--nlc-font-family);
+    font-size: var(--nlc-font-size-sm);
+    line-height: var(--nlc-font-line-height);
+  }
+  .dropdown:not(:popover-open) {
+    display: none;
+  }
+  .arrow {
+    position: absolute;
+    width: var(--_arrow, 8px);
+    height: var(--_arrow, 8px);
+    background: inherit;
+    border: inherit;
+    transform: rotate(45deg);
+  }
+  [data-side="bottom"] > .arrow {
+    top: calc(var(--_arrow, 8px) / -2 - 1px);
+    left: var(--_ax);
+    border-right: 0;
+    border-bottom: 0;
+  }
+  [data-side="top"] > .arrow {
+    bottom: calc(var(--_arrow, 8px) / -2 - 1px);
+    left: var(--_ax);
+    border-left: 0;
+    border-top: 0;
+  }
+  [data-side="right"] > .arrow {
+    left: calc(var(--_arrow, 8px) / -2 - 1px);
+    top: var(--_ay);
+    border-right: 0;
+    border-top: 0;
+  }
+  [data-side="left"] > .arrow {
+    right: calc(var(--_arrow, 8px) / -2 - 1px);
+    top: var(--_ay);
+    border-left: 0;
+    border-bottom: 0;
+  }
+}

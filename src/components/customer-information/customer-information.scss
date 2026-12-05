@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--nlc-color-text);
+}
+[part="root"] {
+  min-width: 0;
+}
+[part="header"][hidden] {
+  display: none;
+}
+[part="header"] {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nlc-space-sm);
+  padding-bottom: var(--nlc-space-sm);
+  border-bottom: 1px solid var(--nlc-color-border);
+}
+[part="icon"] {
+  display: inline-flex;
+  flex: none;
+  color: var(--nlc-color-primary);
+}
+[part="titles"] {
+  flex: 1;
+  min-width: 0;
+}
+[part="heading"] {
+  margin: 0;
+  font: inherit;
+  font-weight: var(--nlc-font-weight-semibold, 600);
+}
+[part="description"] {
+  margin: var(--nlc-space-xs) 0 0;
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-sm);
+}
+[part="actions"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+}
+[part="content"] {
+  min-width: 0;
+  padding-top: var(--nlc-space-sm);
+}
+[part="header"][hidden] + [part="content"] {
+  padding-top: 0;
+}
+::slotted([slot="icon"]),
+::slotted([slot="actions"]) {
+  display: inline-flex;
+}
+
+// A heading that names the document (the quote's metadata): small, bold, upper case, like a card title.
+:host([data-titled]) [part="heading"] {
+  font-size: var(--nlc-font-size-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+:host([data-titled]) [part="header"] {
+  align-items: center;
+  margin-bottom: var(--nlc-space-xs);
+}

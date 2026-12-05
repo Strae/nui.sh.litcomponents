@@ -1,0 +1,82 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+@include size-map(
+  (
+    xs: 18px,
+    sm: 22px,
+    md: 36px,
+    lg: 44px,
+    xl: 58px,
+  ),
+  $override: --nlc-loader-size
+);
+:host {
+  display: inline-flex;
+  color: var(--_c);
+}
+.oval {
+  width: var(--_s);
+  height: var(--_s);
+  border: calc(var(--_s) / 8) solid
+    color-mix(in srgb, currentColor 20%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.bars,
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--_s) / 8);
+  width: var(--_s);
+  height: var(--_s);
+
+  span {
+    background: currentColor;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+.bars span {
+  width: calc(var(--_s) / 5);
+  height: 100%;
+  border-radius: 2px;
+}
+.dots span {
+  width: calc(var(--_s) / 4);
+  height: calc(var(--_s) / 4);
+  border-radius: 50%;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@include reduced-motion {
+  .oval {
+    animation-duration: 2s;
+  }
+  .bars span,
+  .dots span {
+    animation: none;
+  }
+}

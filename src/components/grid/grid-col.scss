@@ -1,0 +1,33 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+  min-width: 0;
+  grid-column: span var(--_span, 1) / span var(--_span, 1);
+}
+:host([span="full"]) {
+  grid-column: 1 / -1;
+}
+@mixin spans($suffix) {
+  @for $i from 1 through 12 {
+    :host([span#{$suffix}="#{$i}"]) {
+      --_span: #{$i};
+      grid-column: span #{$i} / span #{$i};
+    }
+  }
+  :host([span#{$suffix}="full"]) {
+    grid-column: 1 / -1;
+  }
+  @for $i from 1 through 11 {
+    :host([offset#{$suffix}="#{$i}"]) {
+      grid-column-start: #{$i + 1};
+    }
+  }
+}
+@include spans("");
+@each $bp, $_ in $breakpoints {
+  @include up($bp) {
+    @include spans("-#{$bp}");
+  }
+}
+@include style-props;

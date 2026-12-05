@@ -1,0 +1,45 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-select
+    label="Framework"
+    placeholder="Scegli…"
+    data='["React", "Lit", "Vue", "Svelte", "Angular"]'
+    clearable
+  ></nlc-select>
+  <nlc-select
+    label="Ricercabile, con gruppi"
+    searchable
+    placeholder="Cerca un linguaggio"
+    data='[{"group":"Frontend","items":["JavaScript","TypeScript","Elm"]},{"group":"Backend","items":["Go","Rust","Python",{"value":"cobol","label":"COBOL","disabled":true}]}]'
+  ></nlc-select>
+  <nlc-select
+    label="Ricercabile senza pulsante di cancellazione"
+    searchable
+    clearable="false"
+    value="Lit"
+    data='["React", "Lit", "Vue"]'
+  ></nlc-select>
+  <nlc-select
+    label="Multipla"
+    multiple
+    searchable
+    clearable
+    value='["lit","vue"]'
+    placeholder="Aggiungi"
+  >
+    <option value="react">React</option>
+    <option value="lit">Lit</option>
+    <option value="vue">Vue</option>
+    <option value="svelte">Svelte</option>
+    <option value="solid">Solid</option>
+  </nlc-select>
+  <nlc-select
+    label="Tag (multiple + creatable)"
+    multiple
+    creatable
+    searchable
+    helper="Invio o virgola per creare un tag"
+    value='["web"]'
+    data='["web","css","a11y","performance"]'
+    placeholder="Aggiungi tag"
+  ></nlc-select>
+</nlc-grid>

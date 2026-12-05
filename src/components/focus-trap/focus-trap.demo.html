@@ -1,0 +1,19 @@
+<nlc-button id="ft-toggle" variant="light">Attiva focus trap</nlc-button>
+<nlc-focus-trap id="ft">
+  <nlc-box p="md" bg="surface" radius="md">
+    <div class="pg-row">
+      <nlc-text-input placeholder="Primo campo" data-autofocus></nlc-text-input>
+      <nlc-text-input placeholder="Secondo campo"></nlc-text-input>
+      <nlc-button id="ft-off">Disattiva</nlc-button>
+    </div>
+  </nlc-box>
+</nlc-focus-trap>
+<script>
+  const ft = document.getElementById("ft");
+  document
+    .getElementById("ft-toggle")
+    .addEventListener("click", () => (ft.active = true));
+  document
+    .getElementById("ft-off")
+    .addEventListener("click", () => (ft.active = false));
+</script>

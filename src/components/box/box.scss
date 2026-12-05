@@ -1,0 +1,9 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+}
+:host([inline]) {
+  display: inline-block;
+}
+@include style-props;

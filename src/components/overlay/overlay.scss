@@ -1,0 +1,24 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: var(--nlc-overlay-z-index, var(--nlc-z-index-overlay));
+  display: block;
+  border-radius: inherit;
+  background: var(--nlc-overlay-bg, var(--nlc-color-overlay));
+}
+:host([fixed]) {
+  position: fixed;
+}
+:host([center]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:host([variant="light"]) {
+  background: var(
+    --nlc-overlay-bg,
+    color-mix(in srgb, var(--nlc-color-bg) 70%, transparent)
+  );
+}

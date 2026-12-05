@@ -1,0 +1,50 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/field" as *;
+
+@include field;
+
+:host {
+  display: inline-block;
+}
+.pins {
+  display: flex;
+  gap: var(--nlc-pin-input-gap, var(--nlc-space-sm));
+}
+.pin {
+  all: unset;
+  box-sizing: border-box;
+  width: var(--_h);
+  height: var(--_h);
+  border: 1px solid var(--nlc-input-border-color, var(--nlc-color-input));
+  border-radius: var(--nlc-input-radius, var(--_r));
+  background: var(--nlc-input-bg, var(--nlc-color-bg));
+  color: var(--nlc-color-text);
+  font-size: var(--_fs);
+  text-align: center;
+  caret-color: var(--nlc-color-primary);
+  transition: border-color var(--nlc-motion-duration-fast);
+
+  &:focus {
+    border-color: var(--nlc-color-primary);
+  }
+  &::placeholder {
+    color: var(--nlc-color-text-muted);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    background: var(--nlc-color-surface);
+  }
+  @include touch {
+    width: max(var(--_h), var(--nlc-control-touch));
+    height: max(var(--_h), var(--nlc-control-touch));
+    font-size: max(1rem, var(--_fs));
+  }
+}
+:host([variant="filled"]) .pin {
+  background: var(--nlc-color-surface);
+  border-color: transparent;
+}
+:host([data-invalid]) .pin {
+  border-color: var(--nlc-color-danger);
+}

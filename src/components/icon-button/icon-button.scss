@@ -1,0 +1,99 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/button-base" as *;
+@use "../../styles/variants" as *;
+
+@include button-base;
+
+:host {
+  @include variant("subtle");
+}
+.btn {
+  width: var(--nlc-icon-button-size, var(--_h));
+  height: var(--nlc-icon-button-size, var(--_h));
+  padding: 0;
+  border-radius: var(--nlc-icon-button-radius, var(--_r));
+
+  @include touch {
+    min-width: var(--nlc-control-touch);
+  }
+}
+::slotted(svg),
+.btn > svg {
+  width: 55%;
+  height: 55%;
+}
+
+:host([preset="close"]:not([variant])) {
+  @include variant("subtle");
+  --_fg: var(--nlc-color-text-muted);
+  --_bg-hover: var(--nlc-color-surface);
+}
+
+// Burger: three bars morphing into an X when `opened`.
+.burger {
+  position: relative;
+  width: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: background-color var(--nlc-motion-duration);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--nlc-motion-duration) var(--nlc-motion-easing);
+  }
+  &::before {
+    transform: translateY(-6px);
+  }
+  &::after {
+    transform: translateY(6px);
+  }
+}
+:host([opened]) .burger {
+  background: transparent;
+
+  &::before {
+    transform: rotate(45deg);
+  }
+  &::after {
+    transform: rotate(-45deg);
+  }
+}
+
+// Floating action button.
+:host([fab]) {
+  --_r: var(--nlc-radius-full);
+  --_h: var(--nlc-control-xl);
+  @include variant("filled");
+}
+:host([fab]) .btn {
+  box-shadow: var(--nlc-shadow-lg);
+}
+:host([fab][position]) {
+  position: fixed;
+  z-index: var(--nlc-z-index-sticky);
+  --_off: var(--nlc-icon-button-fab-offset, var(--nlc-space-lg));
+}
+:host([position="bottom-right"]) {
+  right: var(--_off);
+  bottom: var(--_off);
+}
+:host([position="bottom-left"]) {
+  left: var(--_off);
+  bottom: var(--_off);
+}
+:host([position="top-right"]) {
+  right: var(--_off);
+  top: var(--_off);
+}
+:host([position="top-left"]) {
+  left: var(--_off);
+  top: var(--_off);
+}

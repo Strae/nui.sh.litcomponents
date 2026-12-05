@@ -1,0 +1,44 @@
+<div
+  class="nlc-app-shell-demo"
+  style="
+    height: 420px;
+    contain: layout paint;
+    overflow: auto;
+    border: 1px solid var(--nlc-color-border);
+    border-radius: 8px;
+  "
+>
+  <nlc-app-shell>
+    <nlc-app-bar slot="header">
+      <nlc-icon-button
+        preset="burger"
+        label="Menu"
+        data-navbar-toggle
+        class="burger"
+      ></nlc-icon-button>
+      <nlc-title order="4">La mia app</nlc-title>
+      <span style="flex: 1"></span>
+      <nlc-avatar name="Mario Rossi" auto-color size="sm"></nlc-avatar>
+    </nlc-app-bar>
+    <div slot="navbar" style="padding: 8px">
+      <nlc-nav-link href="#" label="Dashboard" active></nlc-nav-link>
+      <nlc-nav-link href="#" label="Progetti"></nlc-nav-link>
+      <nlc-nav-link href="#" label="Impostazioni"></nlc-nav-link>
+    </div>
+    <nlc-group slot="navbar-footer" gap="xs">
+      <nlc-avatar name="Mario Rossi" auto-color size="sm"></nlc-avatar>
+      <nlc-text size="sm">Mario Rossi</nlc-text>
+    </nlc-group>
+    <nlc-title order="2">Contenuto principale</nlc-title>
+    <nlc-text
+      >Header fisso, navbar laterale agganciata da 576px in su.</nlc-text
+    >
+  </nlc-app-shell>
+  <style>
+    @media (min-width: 576px) {
+      .nlc-app-shell-demo .burger {
+        display: none;
+      }
+    }
+  </style>
+</div>

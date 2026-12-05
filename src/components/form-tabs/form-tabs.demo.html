@@ -1,0 +1,47 @@
+<nlc-form-tabs id="invoice-tabs" variant="default" class="invoice-tabs">
+  <div slot="panel-0" class="tab-content">
+    <h3>Shipping</h3>
+    <p>FedEx Priority Overnight</p>
+    <nlc-text-input
+      label="Tracking number"
+      value="Pending shipment"
+    ></nlc-text-input>
+    <nlc-textarea
+      label="Delivery instructions"
+      value="Deliver to the loading dock"
+    ></nlc-textarea>
+  </div>
+  <div slot="panel-1" class="tab-content">
+    <h3>Payment</h3>
+    <p>Bank transfer · Net 30</p>
+    <nlc-date-input label="Due date" value="2026-11-23"></nlc-date-input>
+  </div>
+  <div slot="panel-2" class="tab-content">
+    <h3>Notes</h3>
+    <nlc-textarea
+      label="Internal notes"
+      value="Check delivery details before sending"
+    ></nlc-textarea>
+  </div>
+</nlc-form-tabs>
+<style>
+  .invoice-tabs {
+    --nlc-tabs-panel-padding: var(--nlc-space-md);
+  }
+  .tab-content {
+    display: grid;
+    gap: var(--nlc-space-sm);
+  }
+</style>
+<script type="module">
+  const tabs = document.querySelector("#invoice-tabs");
+  tabs.tabs = [
+    { value: "shipping", label: "Shipping", groupLabel: "Shipping" },
+    { value: "payment", label: "Payment", groupLabel: "Payment" },
+    { value: "notes", label: "Notes", groupLabel: "Notes", reloadable: true },
+  ];
+  // The reload icon of the selected tab: the selection stays, the host reads the panel again.
+  tabs.addEventListener("reload", (event) =>
+    console.info("reload", event.detail.value),
+  );
+</script>

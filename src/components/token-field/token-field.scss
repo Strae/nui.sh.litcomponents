@@ -1,0 +1,224 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/field" as *;
+
+@include field;
+
+// Colors of the kinds of node. They come from the semantic colors of the theme (so they follow it, light or dark) and are
+// mixed with the text color for contrast. Per-instance overrides: --nlc-token-root / -entity / -field / -value / -system.
+:host {
+  --_k-root: var(
+    --nlc-token-root,
+    color-mix(
+      in srgb,
+      color-mix(in oklch, var(--nlc-color-warning) 55%, var(--nlc-color-danger))
+        72%,
+      var(--nlc-color-text)
+    )
+  );
+  --_k-entity: var(
+    --nlc-token-entity,
+    color-mix(in srgb, var(--nlc-color-info) 72%, var(--nlc-color-text))
+  );
+  --_k-field: var(
+    --nlc-token-field,
+    color-mix(
+      in srgb,
+      color-mix(in oklch, var(--nlc-color-info) 55%, var(--nlc-color-danger))
+        72%,
+      var(--nlc-color-text)
+    )
+  );
+  --_k-value: var(
+    --nlc-token-value,
+    color-mix(
+      in srgb,
+      color-mix(in oklch, var(--nlc-color-info) 50%, var(--nlc-color-success))
+        72%,
+      var(--nlc-color-text)
+    )
+  );
+  --_k-system: var(
+    --nlc-token-system,
+    color-mix(in srgb, var(--nlc-color-success) 72%, var(--nlc-color-text))
+  );
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.wrapper {
+  align-items: flex-start;
+  padding-inline-end: var(--nlc-space-xs);
+}
+
+.parts {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--nlc-space-xs);
+  min-width: 0;
+  padding: 3px var(--nlc-space-sm);
+  min-height: calc(var(--nlc-input-height, var(--_h)) - 2px);
+  cursor: text;
+}
+
+input.text,
+input.filter,
+input.idle {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: calc(var(--_h) - 10px);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--_fs);
+
+  &::placeholder {
+    color: var(--nlc-color-text-muted);
+  }
+}
+input.idle {
+  flex: 1 1 8rem;
+}
+input.text:last-child {
+  flex: 1 1 4rem;
+  width: auto;
+}
+
+.token,
+.composer {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+}
+.sep {
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 0.45em;
+  // Hairline border and a light tint of the kind color
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: var(--nlc-radius-sm);
+  background: color-mix(
+    in srgb,
+    currentColor 7%,
+    var(--nlc-color-card, var(--nlc-color-bg))
+  );
+  color: var(--nlc-color-text-muted);
+  font-family: var(--nlc-font-family-mono);
+  font-size: 0.8em;
+  font-weight: var(--nlc-font-weight-medium);
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow-wrap: anywhere;
+
+  &.root,
+  &.container {
+    color: var(--_k-root);
+  }
+  &.entity {
+    color: var(--_k-entity);
+  }
+  &.field {
+    color: var(--_k-field);
+  }
+  &.value {
+    color: var(--_k-value);
+  }
+  &.system {
+    color: var(--_k-system);
+  }
+  &.free {
+    border-style: dashed;
+    background: var(--nlc-color-card, var(--nlc-color-bg));
+  }
+}
+button.seg {
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 14%, var(--nlc-color-card));
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+  &:disabled {
+    cursor: default;
+  }
+}
+.remove,
+.add {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nlc-color-text-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--nlc-color-muted);
+    color: var(--nlc-color-text);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+.add {
+  flex: none;
+  align-self: center;
+  width: 1.8em;
+  height: 1.8em;
+  border: 1px solid var(--nlc-color-border);
+  font-size: var(--nlc-font-size-sm);
+}
+
+// The menu is `nlc-token-picker` (its own styles).
+
+// Texts grow with what is typed (where the browser can size an input to its content).
+@supports (field-sizing: content) {
+  input.text,
+  input.filter {
+    field-sizing: content;
+    width: auto !important;
+    min-width: 0.3ch;
+  }
+  input.text:last-child {
+    min-width: 6ch;
+  }
+}
+
+// A list with nothing to pick from says so in its placeholder.
+:host([data-no-options]) input.text::placeholder {
+  color: var(--nlc-color-warning, #b45309);
+  font-style: italic;
+  opacity: 1;
+}
+
+// strict: a value the tree does not know (a warning, it is kept)
+.token.unknown .seg {
+  border-style: dashed;
+  color: var(--nlc-color-warning, #f08c00);
+}
+.warning {
+  margin-top: 0.25rem;
+  color: var(--nlc-color-warning, #f08c00);
+  font-size: var(--nlc-font-size-xs);
+}

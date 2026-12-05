@@ -1,0 +1,14 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+@each $s in $sizes {
+  :host([h="#{$s}"]) {
+    height: var(--nlc-space-#{$s});
+  }
+  :host([w="#{$s}"]) {
+    width: var(--nlc-space-#{$s});
+  }
+}

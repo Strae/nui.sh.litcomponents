@@ -1,0 +1,56 @@
+@use "mixins" as *;
+
+// c = dimmed | inherit | <color>; fw; ta; tt; truncate; line-clamp 1..10
+@mixin text-props {
+  :host([c="dimmed"]) {
+    color: var(--nlc-color-text-muted);
+  }
+  :host([c="inherit"]) {
+    color: inherit;
+  }
+  @each $c in $colors {
+    :host([c="#{$c}"]) {
+      color: var(--nlc-color-#{$c});
+    }
+  }
+  :host([fw="regular"]) {
+    font-weight: var(--nlc-font-weight-regular);
+  }
+  :host([fw="medium"]) {
+    font-weight: var(--nlc-font-weight-medium);
+  }
+  :host([fw="bold"]) {
+    font-weight: var(--nlc-font-weight-bold);
+  }
+  @each $a in left, center, right, justify {
+    :host([ta="#{$a}"]) {
+      text-align: $a;
+    }
+  }
+  @each $t in uppercase, lowercase, capitalize {
+    :host([tt="#{$t}"]) {
+      text-transform: $t;
+    }
+  }
+  :host([italic]) {
+    font-style: italic;
+  }
+  :host([truncate]) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :host([truncate="start"]) {
+    direction: rtl;
+    text-align: right;
+  }
+  @for $i from 1 through 10 {
+    :host([line-clamp="#{$i}"]) {
+      display: -webkit-box;
+      -webkit-line-clamp: #{$i};
+      line-clamp: #{$i};
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+}

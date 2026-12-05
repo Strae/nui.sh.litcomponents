@@ -1,0 +1,27 @@
+<nlc-mindmap-diagram
+  id="mindmap-diagram-demo"
+  label="Dove è usato"
+></nlc-mindmap-diagram>
+<script type="module">
+  const el = document.getElementById("mindmap-diagram-demo");
+  // The playground has no Pele: this stand-in draws the generated source as text lines (the apps register Pele with
+  // registerNlcDiagramRenderer, and the same element draws the real diagram).
+  el.renderer = (source) => {
+    const lines = source.split("\n");
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="${lines.length * 18 + 12}"><g class="pele-node">${lines
+      .map(
+        (l, i) =>
+          `<text x="8" y="${i * 18 + 20}" fill="var(--pele-fg)" font-family="monospace" font-size="12" xml:space="preserve">${esc(l)}</text>`,
+      )
+      .join("")}</g></svg>`;
+  };
+  el.root = "daily_2";
+  el.branches = [
+    {
+      label: "Campi",
+      children: [{ label: "quote · number" }, { label: "invoice · number" }],
+    },
+    { label: "Workflow", children: [{ label: "quote-create-guided" }] },
+  ];
+</script>

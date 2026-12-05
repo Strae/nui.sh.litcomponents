@@ -1,0 +1,324 @@
+@use "sass:map";
+@use "sass:list";
+
+$sizes: xs, sm, md, lg, xl;
+$colors: primary, neutral, success, warning, danger, info;
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+// Mobile first: write base styles for small screens, then layer up.
+@mixin up($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Touch devices get a minimum hit area regardless of the chosen size.
+@mixin touch {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--nlc-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// `color="success"` etc. → private `--_c` (accent) and `--_on` (text on accent) vars.
+// A custom color can be passed per instance with `--nlc-accent` / `--nlc-on-accent`.
+@mixin accent($default: primary) {
+  :host {
+    --_c: var(--nlc-accent, var(--nlc-color-#{$default}));
+    --_c-hover: var(
+      --nlc-accent-hover,
+      color-mix(in srgb, var(--_c) 88%, black)
+    );
+    --_c-light: color-mix(in srgb, var(--_c) 12%, transparent);
+    --_c-light-hover: color-mix(in srgb, var(--_c) 20%, transparent);
+    --_on: var(--nlc-on-accent, var(--nlc-color-on-#{$default}));
+  }
+  @each $c in $colors {
+    :host([color="#{$c}"]) {
+      --_c: var(--nlc-accent, var(--nlc-color-#{$c}));
+      --_on: var(--nlc-on-accent, var(--nlc-color-on-#{$c}));
+    }
+  }
+}
+
+// Font size of each control size: shadcn buttons and inputs use `text-sm` from sm to lg.
+$control-font-sizes: (
+  xs: xs,
+  sm: sm,
+  md: sm,
+  lg: sm,
+  xl: md,
+);
+
+// `size="sm"` etc. → `--_h` (control height) and `--_fs` (font size).
+@mixin control-size($default: md) {
+  :host {
+    --_h: var(--nlc-control-#{$default});
+    --_fs: var(--nlc-font-size-#{map.get($control-font-sizes, $default)});
+  }
+  @each $s in $sizes {
+    :host([size="#{$s}"]) {
+      --_h: var(--nlc-control-#{$s});
+      --_fs: var(--nlc-font-size-#{map.get($control-font-sizes, $s)});
+    }
+  }
+}
+
+// Widths of dialogs (`nlc-modal`) and side panels (`nlc-drawer`) for `size="xs".."xl"`.
+$dialog-widths: (
+  xs: 320px,
+  sm: 380px,
+  md: 440px,
+  lg: 620px,
+  xl: 780px,
+);
+
+// `size="sm"` etc. → `$var` from a component's own map of sizes (keys xs..xl), with the
+// `$default` key on the bare host. With `$override`, a per-instance custom property wins.
+@mixin size-map($map, $var: --_s, $default: md, $override: null) {
+  :host {
+    #{$var}: _sized(map.get($map, $default), $override);
+  }
+  @each $k, $v in $map {
+    :host([size="#{$k}"]) {
+      #{$var}: _sized($v, $override);
+    }
+  }
+}
+@function _sized($v, $override) {
+  @if $override {
+    @return var(#{$override}, #{$v});
+  }
+  @return $v;
+}
+
+// `radius="lg"` → `$prop: var(--nlc-radius-lg)` on the host, or on `$sel` inside it.
+// `$prop` may be a custom property (e.g. the component's public `--nlc-<name>-radius`).
+@mixin radius-attr($prop: border-radius, $sel: null) {
+  @each $s in $sizes {
+    :host([radius="#{$s}"]) #{$sel} {
+      #{$prop}: var(--nlc-radius-#{$s});
+    }
+  }
+}
+
+// `radius="lg"` → `--_r`. Per-instance override: `--nlc-<component>-radius`.
+@mixin radius($default: md) {
+  :host {
+    --_r: var(--nlc-radius-#{$default});
+  }
+  :host([radius="0"]) {
+    --_r: 0px;
+  }
+  @each $s in list.join($sizes, (full)) {
+    :host([radius="#{$s}"]) {
+      --_r: var(--nlc-radius-#{$s});
+    }
+  }
+}
+
+// Spacing/visual "style props" on the host, mapped to theme tokens, zero JS:
+// p px py pt pb pl pr m mx my mt mb ml mr  = xs..xl | 0
+// bg = surface | bg | <accent>-light | <accent>    radius = xs..xl    shadow = xs..xl
+@mixin style-props {
+  $props: (
+    p: (padding),
+    px: (padding-inline),
+    py: (padding-block),
+    pt: (padding-top),
+    pb: (padding-bottom),
+    pl: (padding-left),
+    pr: (padding-right),
+    m: (margin),
+    mx: (margin-inline),
+    my: (margin-block),
+    mt: (margin-top),
+    mb: (margin-bottom),
+    ml: (margin-left),
+    mr: (margin-right),
+  );
+  @each $attr, $css in $props {
+    :host([#{$attr}="0"]) {
+      #{$css}: 0;
+    }
+    @each $s in $sizes {
+      :host([#{$attr}="#{$s}"]) {
+        #{$css}: var(--nlc-space-#{$s});
+      }
+    }
+  }
+  :host([bg="surface"]) {
+    background: var(--nlc-color-surface);
+  }
+  :host([bg="bg"]) {
+    background: var(--nlc-color-bg);
+  }
+  @each $c in $colors {
+    :host([bg="#{$c}"]) {
+      background: var(--nlc-color-#{$c});
+      color: var(--nlc-color-on-#{$c});
+    }
+    :host([bg="#{$c}-light"]) {
+      background: var(--nlc-color-#{$c}-light);
+    }
+  }
+  @include radius-attr;
+  @include shadow-attr;
+}
+
+// `shadow="md"` → `box-shadow: var(--nlc-shadow-md)` on the host, or on `$sel` inside it.
+@mixin shadow-attr($sel: null) {
+  @each $s in $sizes {
+    :host([shadow="#{$s}"]) #{$sel} {
+      box-shadow: var(--nlc-shadow-#{$s});
+    }
+  }
+}
+
+// `gap="md"` → flex/grid gap. Responsive: `gap-md="xl"`.
+@mixin gap-prop($default: md) {
+  :host {
+    --_gap: var(--nlc-space-#{$default});
+  }
+  :host([gap="0"]) {
+    --_gap: 0px;
+  }
+  @each $s in $sizes {
+    :host([gap="#{$s}"]) {
+      --_gap: var(--nlc-space-#{$s});
+    }
+  }
+  @each $bp, $_ in $breakpoints {
+    @include up($bp) {
+      :host([gap-#{$bp}="0"]) {
+        --_gap: 0px;
+      }
+      @each $s in $sizes {
+        :host([gap-#{$bp}="#{$s}"]) {
+          --_gap: var(--nlc-space-#{$s});
+        }
+      }
+    }
+  }
+}
+
+// Flex alignment props on a container: align / justify (+ responsive variants).
+@mixin flex-align-props {
+  $align: (
+    start: flex-start,
+    center: center,
+    end: flex-end,
+    stretch: stretch,
+    baseline: baseline,
+  );
+  $justify: (
+    start: flex-start,
+    center: center,
+    end: flex-end,
+    between: space-between,
+    around: space-around,
+    evenly: space-evenly,
+  );
+  @each $k, $v in $align {
+    :host([align="#{$k}"]) {
+      align-items: $v;
+    }
+  }
+  @each $k, $v in $justify {
+    :host([justify="#{$k}"]) {
+      justify-content: $v;
+    }
+  }
+}
+
+// Themed scrollbars. Standard properties first (Firefox, Chrome 121+, Safari 18.2+); the `::-webkit-scrollbar` rules
+// only for older WebKit/Blink, where `scrollbar-color` is not supported (rounded thumbs show only there).
+// Tokens (all optional, derived from the theme's text color): `--nlc-scrollbar-thumb`, `--nlc-scrollbar-thumb-hover`,
+// `--nlc-scrollbar-track`, `--nlc-scrollbar-size` (`thin` | `auto` | `none`), `--nlc-scrollbar-width` (px, old WebKit),
+// `--nlc-scrollbar-radius`.
+@mixin scrollbar {
+  scrollbar-width: var(--nlc-scrollbar-size, thin);
+  scrollbar-color: var(
+      --nlc-scrollbar-thumb,
+      color-mix(in srgb, var(--nlc-color-text) 30%, transparent)
+    )
+    var(--nlc-scrollbar-track, transparent);
+  @supports not (scrollbar-color: auto) {
+    &::-webkit-scrollbar {
+      width: var(--nlc-scrollbar-width, 8px);
+      height: var(--nlc-scrollbar-width, 8px);
+      background: var(--nlc-scrollbar-track, transparent);
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(
+        --nlc-scrollbar-thumb,
+        color-mix(in srgb, var(--nlc-color-text) 30%, transparent)
+      );
+      border-radius: var(--nlc-scrollbar-radius, 999px);
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: var(
+        --nlc-scrollbar-thumb-hover,
+        color-mix(in srgb, var(--nlc-color-text) 50%, transparent)
+      );
+    }
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+}
+
+// Text scale of an area (plan: text size by category). The component captures the type tokens it inherits on :host and
+// redefines them on its direct children multiplied by `$var` (default 1); the children set `$var` back to 1, so a nested
+// component of the same area does not scale twice. Inherited text without tokens follows through the host font size.
+// `$host`: another element than the component's host (e.g. a column of a shell).
+@mixin text-area-scale($var, $host: ":host") {
+  #{$host} {
+    --_ta-k: var(#{$var}, 1);
+    --_ta-xs: var(--nlc-font-size-xs);
+    --_ta-sm: var(--nlc-font-size-sm);
+    --_ta-md: var(--nlc-font-size-md);
+    --_ta-lg: var(--nlc-font-size-lg);
+    --_ta-xl: var(--nlc-font-size-xl);
+    @for $h from 1 through 6 {
+      --_ta-h#{$h}: var(--nlc-heading-h#{$h});
+    }
+    font-size: calc(1em * var(--_ta-k));
+  }
+  #{$host} > * {
+    @each $z in xs, sm, md, lg, xl {
+      --nlc-font-size-#{$z}: calc(var(--_ta-#{$z}) * var(--_ta-k));
+    }
+    @for $h from 1 through 6 {
+      --nlc-heading-h#{$h}: calc(var(--_ta-h#{$h}) * var(--_ta-k));
+    }
+    #{$var}: 1;
+  }
+}

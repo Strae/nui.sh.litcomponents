@@ -1,0 +1,35 @@
+<nlc-diagram
+  id="dg-demo"
+  interactive
+  label="Diagramma di esempio"
+></nlc-diagram>
+<nlc-text id="dg-out" size="sm" c="dimmed">Clicca un nodo.</nlc-text>
+<script type="module">
+  // The playground has no diagram renderer: a tiny fake one draws the node ids as boxes (the apps pass Pele).
+  const el = document.getElementById("dg-demo");
+  el.renderer = (source) => {
+    const nodes = [...source.matchAll(/^\s*(\w+)\["([^"]+)"\](?::::(\w+))?/gm)];
+    const w = 160;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${nodes.length * (w + 20)} 60" width="${nodes.length * (w + 20)}" height="60">${nodes
+      .map(
+        ([, id, text, cls], i) =>
+          `<g class="pele-node ${cls ?? ""}" data-id="${id}" transform="translate(${i * (w + 20) + 10},6)"><rect width="${w}" height="48" rx="6" fill="var(--pele-surface)" stroke="var(--pele-border)"/><text x="${w / 2}" y="29" text-anchor="middle" fill="var(--pele-fg)" font-size="13">${text}</text></g>`,
+      )
+      .join("")}</svg>`;
+  };
+  el.classColors = {
+    t_string: "var(--nlc-color-chart-2)",
+    t_relation: "var(--nlc-color-chart-1)",
+  };
+  el.source = `flowchart LR
+  E["contact"]
+  f1["name : Nome"]:::t_string
+  f2["company : Azienda"]:::t_relation`;
+  el.addEventListener(
+    "nlc-node-click",
+    (e) =>
+      (document.getElementById("dg-out").textContent = JSON.stringify(
+        e.detail,
+      )),
+  );
+</script>

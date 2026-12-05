@@ -1,0 +1,20 @@
+<nlc-stack gap="xl" style="padding-top: 12rem">
+  <nlc-group gap="sm" justify="flex-end">
+    <nlc-button variant="default">Torna all'elenco</nlc-button>
+    <nlc-missing id="missing-save">
+      <nlc-button variant="default" disabled>Salva</nlc-button>
+      <nlc-button disabled>Salva e torna all'elenco</nlc-button>
+    </nlc-missing>
+  </nlc-group>
+  <nlc-group gap="sm" justify="flex-end">
+    <nlc-missing id="missing-none"
+      ><nlc-button>Conferma</nlc-button></nlc-missing
+    >
+  </nlc-group>
+</nlc-stack>
+<script type="module">
+  document.getElementById("missing-save").items = Array.from(
+    { length: 14 },
+    (_, i) => `Campo ${i + 1}: obbligatorio`,
+  );
+</script>

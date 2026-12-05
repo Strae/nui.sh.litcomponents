@@ -1,0 +1,33 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/text-props" as *;
+
+:host {
+  display: inline;
+  color: var(--nlc-anchor-color, var(--nlc-color-primary));
+}
+a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  border-radius: var(--nlc-radius-xs);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+:host([underline="always"]) a {
+  text-decoration: underline;
+}
+:host([underline="never"]) a {
+  text-decoration: none;
+}
+@each $s in $sizes {
+  :host([size="#{$s}"]) {
+    font-size: var(--nlc-font-size-#{$s});
+  }
+}
+@include text-props;

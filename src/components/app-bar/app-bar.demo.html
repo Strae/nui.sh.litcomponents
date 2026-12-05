@@ -1,0 +1,46 @@
+<nlc-app-bar>
+  <nlc-icon-button preset="burger" label="Menu"></nlc-icon-button>
+  <nlc-title order="5">Default</nlc-title>
+  <span style="flex: 1"></span>
+  <nlc-button size="sm" variant="light">Accedi</nlc-button>
+</nlc-app-bar>
+<nlc-app-bar variant="filled" shadow="sm">
+  <nlc-title order="5" c="inherit">Filled</nlc-title>
+  <span style="flex: 1"></span>
+  <nlc-icon-button
+    label="Cerca"
+    variant="transparent"
+    style="--nlc-accent: currentColor"
+    >🔍</nlc-icon-button
+  >
+</nlc-app-bar>
+<nlc-app-bar shadow="xs">
+  <nlc-icon-button slot="start" preset="burger" label="Menu"></nlc-icon-button>
+  <nlc-breadcrumbs slot="breadcrumb">
+    <a href="#">Vendite</a>
+    <a href="#">Fatture</a>
+    <span>FT-2026-001</span>
+  </nlc-breadcrumbs>
+  <nlc-text-input
+    slot="search"
+    size="sm"
+    placeholder="Cerca fatture, clienti…"
+    aria-label="Cerca"
+  ></nlc-text-input>
+  <nlc-icon-button
+    slot="actions"
+    label="Notifiche"
+    variant="subtle"
+    color="neutral"
+    >🔔</nlc-icon-button
+  >
+  <nlc-icon-button slot="actions" label="Aiuto" variant="subtle" color="neutral"
+    >?</nlc-icon-button
+  >
+  <nlc-avatar
+    slot="avatar"
+    name="Mario Rossi"
+    auto-color
+    size="sm"
+  ></nlc-avatar>
+</nlc-app-bar>

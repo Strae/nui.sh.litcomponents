@@ -1,0 +1,273 @@
+@use "mixins" as *;
+
+// Shared look of field-like controls (text input, textarea, select, number, file...).
+// Per-instance overrides: --nlc-input-*
+@mixin field {
+  @include control-size;
+  @include radius;
+
+  :host {
+    display: block;
+    font-size: var(--_fs);
+  }
+
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nlc-input-gap, var(--nlc-space-xs));
+  }
+
+  [part="label"] {
+    font-size: var(--nlc-input-label-size, var(--nlc-font-size-sm));
+    font-weight: var(--nlc-font-weight-medium);
+    color: var(--nlc-input-label-color, var(--nlc-color-text));
+    text-transform: var(--nlc-input-label-transform, none);
+    letter-spacing: var(--nlc-input-label-tracking, normal);
+
+    &.required::after {
+      content: " *";
+      // A required field is not an error: red is kept for errors.
+      color: var(--nlc-input-required-color, var(--nlc-color-primary));
+    }
+  }
+  .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nlc-space-xs);
+  }
+  [part="helper"],
+  [part="error"] {
+    font-size: var(--nlc-font-size-xs);
+    line-height: 1.4;
+  }
+  [part="helper"] {
+    color: var(--nlc-color-text-muted);
+  }
+  [part="error"] {
+    color: var(--nlc-color-danger);
+  }
+
+  .wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-height: var(--nlc-input-height, var(--_h));
+    color: var(--nlc-input-color, var(--nlc-color-text));
+    background: var(--nlc-input-bg, var(--nlc-color-bg));
+    border-style: solid;
+    border-width: var(--nlc-input-border-width, 1px);
+    border-color: var(--nlc-input-border-color, var(--nlc-color-input));
+    border-radius: var(--nlc-input-radius, var(--_r));
+    box-shadow: var(--nlc-input-shadow, none);
+    transition:
+      border-color var(--nlc-motion-duration-fast),
+      box-shadow var(--nlc-motion-duration-fast);
+
+    &:focus-within {
+      border-color: var(--nlc-input-focus-color, var(--nlc-color-primary));
+      box-shadow: var(--nlc-input-focus-shadow, none);
+    }
+
+    @include touch {
+      min-height: max(
+        var(--nlc-input-height, var(--_h)),
+        var(--nlc-control-touch)
+      );
+    }
+  }
+
+  :host([variant="filled"]) .wrapper {
+    background: var(--nlc-input-bg, var(--nlc-color-surface));
+    border-color: transparent;
+  }
+  :host([variant="unstyled"]) .wrapper {
+    background: transparent;
+    border-color: transparent;
+    min-height: 0;
+  }
+  :host([variant="unstyled"]) .control {
+    padding-inline: 0;
+  }
+
+  // Underline: only a bottom border, flush with the text (dense document forms).
+  :host([variant="underline"]) .wrapper {
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: var(--nlc-input-bg, transparent);
+    box-shadow: 0 1px 0 transparent;
+    transition:
+      border-color var(--nlc-motion-duration-fast),
+      box-shadow var(--nlc-motion-duration-fast);
+
+    &:focus-within {
+      box-shadow: 0 1px 0 var(--nlc-input-focus-color, var(--nlc-color-primary));
+    }
+  }
+  :host([variant="underline"]) .control {
+    padding-inline: 0;
+  }
+  :host([variant="underline"]) ::slotted([slot="left-section"]) {
+    margin-inline: 0 var(--nlc-space-xs);
+  }
+  :host([variant="underline"]) ::slotted([slot="right-section"]) {
+    margin-inline: var(--nlc-space-xs) 0;
+  }
+
+  :host([data-invalid]) .wrapper {
+    border-color: var(--nlc-color-danger);
+    color: var(--nlc-color-danger);
+  }
+  // Disabled (and read-only computed) values: muted and italic, still readable.
+  :host([disabled]) .wrapper {
+    cursor: not-allowed;
+    color: var(--nlc-color-text-muted);
+    background: var(--nlc-color-surface);
+  }
+  :host([disabled]) .control {
+    font-style: italic;
+  }
+  :host([disabled][variant="underline"]) .wrapper {
+    background: color-mix(in srgb, var(--nlc-color-surface) 50%, transparent);
+  }
+
+  ::slotted([slot="left-section"]),
+  ::slotted([slot="right-section"]) {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--nlc-color-text-muted);
+  }
+  ::slotted([slot="left-section"]) {
+    margin-inline-start: var(--nlc-space-sm);
+  }
+  ::slotted([slot="right-section"]) {
+    margin-inline-end: var(--nlc-space-sm);
+  }
+
+  // The native element inside the wrapper.
+  .control {
+    all: unset;
+    box-sizing: border-box;
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    padding-inline: var(--nlc-input-padding-x, calc(var(--_h) / 3));
+    font: inherit;
+    color: inherit;
+    cursor: inherit;
+
+    &::placeholder {
+      color: var(--nlc-color-text-muted);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    // iOS zooms into inputs with font-size < 16px.
+    @include touch {
+      font-size: max(1rem, var(--_fs));
+    }
+  }
+
+  // Compact form look (`data-compact`, set by the form renderer): smaller spaces, the label inside an empty field
+  // (inline) and small on the top border once the field has a value or the focus. Fields without a text placeholder
+  // (date, native select) always show the small label.
+  :host([data-compact]) {
+    --_h: calc(var(--nlc-control-md) * 0.9);
+  }
+  :host([data-compact]) .root {
+    position: relative;
+    gap: 0;
+    // Room for the small label that sits on the top border once the field is filled.
+    padding-block-start: 0.5rem;
+  }
+  :host([data-compact]) [part="label"] {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: calc(var(--_h) / 3 - 0.2rem);
+    inset-block-start: calc(0.5rem + var(--nlc-input-height, var(--_h)) / 2);
+    transform: translateY(-50%);
+    max-width: calc(100% - var(--_h) * 0.8);
+    // Inline in an empty field: the size and case of the text, not the small caps of the filled state.
+    font-size: var(--_fs);
+    text-transform: none;
+    letter-spacing: normal;
+    pointer-events: none;
+    padding-inline: 0.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--nlc-font-weight-normal, 400);
+    color: var(--nlc-color-text-muted);
+    background: transparent;
+    line-height: 1;
+    transition:
+      inset-block-start var(--nlc-motion-duration-fast),
+      font-size var(--nlc-motion-duration-fast),
+      color var(--nlc-motion-duration-fast);
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+  :host([data-compact])
+    .root:has(.control:not(:placeholder-shown))
+    [part="label"],
+  :host([data-compact]) .root:has(.control:focus) [part="label"],
+  :host([data-compact]) .root:has(.control[type="date"]) [part="label"],
+  :host([data-compact]) .root:has(select.control) [part="label"] {
+    inset-block-start: 0.5rem;
+    font-size: 0.625rem;
+    text-transform: var(--nlc-input-label-transform, none);
+    letter-spacing: var(--nlc-input-label-tracking, normal);
+    background: var(--nlc-input-bg, var(--nlc-color-bg));
+    color: var(--nlc-input-label-color, var(--nlc-color-text-muted));
+  }
+  :host([data-compact]) .root:has(.control:focus) [part="label"] {
+    color: var(--nlc-input-focus-color, var(--nlc-color-primary));
+  }
+  :host([data-compact][data-invalid]) [part="label"] {
+    color: var(--nlc-color-danger);
+  }
+  // Disabled and read-only fields keep their border (the underline of the mock).
+  :host([data-compact][disabled]) .wrapper,
+  :host([data-compact][readonly]) .wrapper {
+    border-color: var(--nlc-input-border-color, var(--nlc-color-input));
+    opacity: 1;
+  }
+  :host([data-compact]) [part="helper"],
+  :host([data-compact]) [part="error"] {
+    margin-block-start: 0.15rem;
+  }
+  :host([data-compact]) .control[type="date"] {
+    padding-block-start: 0.2rem;
+  }
+
+  // Small square buttons inside the wrapper (clear, password toggle, steppers).
+  .action {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: calc(var(--_h) * 0.75);
+    height: calc(var(--_h) * 0.75);
+    margin-inline-end: calc(var(--_h) * 0.125);
+    border-radius: var(--nlc-radius-sm);
+    color: var(--nlc-color-text-muted);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--nlc-color-surface);
+      color: var(--nlc-color-text);
+    }
+    &:focus-visible {
+      @include focus-ring;
+    }
+    svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+}

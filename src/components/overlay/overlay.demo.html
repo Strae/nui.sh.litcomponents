@@ -1,0 +1,17 @@
+<nlc-button id="lo-toggle" variant="light" size="sm"
+  >Toggle loading overlay</nlc-button
+>
+<nlc-paper with-border p="md" style="position: relative; max-width: 420px">
+  <nlc-loading-overlay id="lo" visible></nlc-loading-overlay>
+  <nlc-stack gap="sm">
+    <nlc-text-input label="Nome"></nlc-text-input>
+    <nlc-text-input label="Email"></nlc-text-input>
+    <nlc-button>Salva</nlc-button>
+  </nlc-stack>
+</nlc-paper>
+<script>
+  document.getElementById("lo-toggle").addEventListener("click", () => {
+    const lo = document.getElementById("lo");
+    lo.visible = !lo.visible;
+  });
+</script>

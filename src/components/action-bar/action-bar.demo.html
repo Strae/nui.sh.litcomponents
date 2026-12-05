@@ -1,0 +1,42 @@
+<nlc-checkbox-group
+  id="ab-group"
+  label="Seleziona dei file per mostrare la barra azioni"
+>
+  <nlc-checkbox value="a" label="report.pdf"></nlc-checkbox>
+  <nlc-checkbox value="b" label="foto.jpg"></nlc-checkbox>
+  <nlc-checkbox value="c" label="note.txt"></nlc-checkbox>
+</nlc-checkbox-group>
+<nlc-action-bar id="ab">
+  <nlc-button size="xs" variant="white" radius="full">Scarica</nlc-button>
+  <nlc-button size="xs" color="danger" radius="full">Elimina</nlc-button>
+</nlc-action-bar>
+<script>
+  const abg = document.getElementById("ab-group");
+  const ab = document.getElementById("ab");
+  abg.addEventListener("change", () => {
+    ab.label = `${abg.value.length} selezionati`;
+    ab.opened = abg.value.length > 0;
+  });
+</script>
+<nlc-text size="sm" c="dimmed">variant="sticky" con azioni segmentate</nlc-text>
+<nlc-action-bar variant="sticky" segmented>
+  <div slot="label">
+    <nlc-title order="5">Modifica fattura FT-2026-001</nlc-title>
+    <nlc-text size="xs" c="dimmed"
+      >Modificata il 24/10/2026 · Stato
+      <nlc-badge size="xs" variant="light">Bozza</nlc-badge></nlc-text
+    >
+  </div>
+  <nlc-button size="xs" variant="default">Crea DDT</nlc-button>
+  <nlc-button size="xs" variant="default">Invia email</nlc-button>
+  <nlc-button size="xs" variant="default">Stampa PDF</nlc-button>
+  <nlc-button size="xs" variant="default">Blocca</nlc-button>
+</nlc-action-bar>
+<nlc-text size="sm" c="dimmed">variant="footer"</nlc-text>
+<nlc-action-bar variant="footer">
+  <nlc-text slot="label" size="sm"
+    >Totale documento <b>€ 18.050,50</b></nlc-text
+  >
+  <nlc-button size="sm" variant="default">Annulla</nlc-button>
+  <nlc-button size="sm">Converti in fattura</nlc-button>
+</nlc-action-bar>

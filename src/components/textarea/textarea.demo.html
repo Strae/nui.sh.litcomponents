@@ -1,0 +1,22 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-textarea
+    label="Note"
+    helper="Massimo 200 caratteri"
+    maxlength="200"
+    placeholder="Scrivi..."
+  ></nlc-textarea>
+  <nlc-textarea
+    label="Autosize (2–6 righe)"
+    autosize
+    min-rows="2"
+    max-rows="6"
+    placeholder="Scrivi su più righe"
+  ></nlc-textarea>
+  <nlc-textarea
+    label="JSON"
+    format="json"
+    autosize
+    value='{"a":1,"b":[1,2]}'
+    helper="Formattato all'uscita dal campo"
+  ></nlc-textarea>
+</nlc-grid>

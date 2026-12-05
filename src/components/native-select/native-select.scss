@@ -1,0 +1,32 @@
+@use "../../styles/field" as *;
+
+@include field;
+
+.control {
+  appearance: none;
+  // Native selects ignore flex centering: center the text with line-height.
+  line-height: calc(var(--nlc-input-height, var(--_h)) - 2px);
+  padding-inline-end: calc(var(--_h) * 0.8);
+  cursor: pointer;
+  // Single line: long labels are cut with an ellipsis instead of growing the control.
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  // `all: unset` drops option colors in some browsers.
+  option,
+  optgroup {
+    color: var(--nlc-color-text);
+    background: var(--nlc-color-bg);
+  }
+}
+.chevron {
+  position: absolute;
+  inset-inline-end: calc(var(--_h) / 4);
+  display: flex;
+  pointer-events: none;
+  color: var(--nlc-color-text-muted);
+}
+::slotted([slot="right-section"]) {
+  display: none;
+}

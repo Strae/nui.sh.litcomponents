@@ -1,0 +1,71 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/choice" as *;
+
+@include choice;
+
+// Track is twice the box; the thumb slides inside it.
+input {
+  appearance: none;
+  margin: 0;
+  position: relative;
+  width: calc(var(--_box) * 1.9);
+  height: var(--_box);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-switch-radius, var(--nlc-radius-full));
+  background: var(--nlc-color-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--nlc-motion-duration),
+    border-color var(--nlc-motion-duration);
+
+  &:checked {
+    background: var(--_c);
+    border-color: var(--_c);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+[part="thumb"] {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(var(--_box) - 6px);
+  height: calc(var(--_box) - 6px);
+  border-radius: var(--nlc-switch-radius, var(--nlc-radius-full));
+  background: #fff;
+  box-shadow: var(--nlc-shadow-xs);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--_c);
+  transition: transform var(--nlc-motion-duration) var(--nlc-motion-easing);
+}
+input:checked ~ [part="thumb"] {
+  transform: translateX(calc(var(--_box) * 0.9));
+}
+[part="track-label"] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  font-size: calc(var(--_box) * 0.4);
+  font-weight: var(--nlc-font-weight-bold);
+  text-transform: uppercase;
+  pointer-events: none;
+  color: var(--nlc-color-text-muted);
+  right: 5px;
+}
+input:checked ~ [part="track-label"] {
+  right: auto;
+  left: 6px;
+  color: var(--_on);
+}
+[part="icon"] {
+  display: none;
+}

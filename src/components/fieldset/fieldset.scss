@@ -1,0 +1,43 @@
+@use "../../styles/mixins" as *;
+
+@include radius;
+
+:host {
+  display: block;
+}
+fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: var(--nlc-fieldset-padding, var(--nlc-space-md));
+  padding-top: calc(var(--nlc-fieldset-padding, var(--nlc-space-md)) * 0.5);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-fieldset-radius, var(--_r));
+  background: var(--nlc-fieldset-bg, var(--nlc-color-bg));
+}
+legend {
+  padding-inline: var(--nlc-space-xs);
+  font-size: var(--nlc-font-size-sm);
+  font-weight: var(--nlc-font-weight-medium);
+}
+:host([variant="filled"]) fieldset {
+  background: var(--nlc-fieldset-bg, var(--nlc-color-surface));
+}
+:host([variant="unstyled"]) fieldset {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+
+  legend {
+    padding: 0;
+    margin-bottom: var(--nlc-space-sm);
+  }
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nlc-fieldset-gap, var(--nlc-space-md));
+}
+:host([disabled]) .content {
+  opacity: 0.7;
+}

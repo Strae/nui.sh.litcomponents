@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+nlc-tabs {
+  --nlc-tabs-panel-padding: var(
+    --nlc-form-tabs-panel-padding,
+    var(--nlc-space-md)
+  );
+}
+
+.reload {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  margin-inline-start: var(--nlc-space-2xs, 0.25rem);
+  border-radius: var(--nlc-radius-sm, 4px);
+  color: var(--nlc-color-text-muted, currentColor);
+  cursor: pointer;
+}
+.reload:hover {
+  color: var(--nlc-color-primary, currentColor);
+  background: var(--nlc-color-surface-hover, rgba(0, 0, 0, 0.05));
+}
+.reload:focus-visible {
+  outline: 2px solid
+    var(--nlc-color-focus, var(--nlc-color-primary, currentColor));
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reload:active svg {
+    transform: rotate(120deg);
+    transition: transform 0.2s ease;
+  }
+}

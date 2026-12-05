@@ -1,0 +1,144 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  --_hh: var(--nlc-app-shell-header-height, 60px);
+  --_nw: var(--nlc-app-shell-navbar-width, 260px);
+  --_aw: var(--nlc-app-shell-aside-width, 300px);
+  --_pad: var(--nlc-app-shell-padding, var(--nlc-space-md));
+  --_nav-offset: 0px;
+  --_aside-offset: 0px;
+  display: block;
+  min-height: 100dvh;
+  background: var(--nlc-app-shell-bg, var(--nlc-color-bg));
+}
+:host(:not([data-has-header])) {
+  --_hh: 0px;
+}
+
+[part="header"] {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--nlc-z-index-sticky);
+  height: var(--_hh);
+}
+
+// Mobile first: the navbar is an off-canvas panel under the header.
+[part="navbar"] {
+  position: fixed;
+  top: var(--_hh);
+  bottom: 0;
+  left: 0;
+  z-index: calc(var(--nlc-z-index-sticky) - 1);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--_nw), 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-inline-end: 1px solid var(--nlc-color-sidebar-border);
+  background: var(
+    --nlc-app-shell-navbar-bg,
+    var(--nlc-color-sidebar-background)
+  );
+  color: var(--nlc-color-sidebar-foreground);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--nlc-motion-duration) var(--nlc-motion-easing),
+    visibility var(--nlc-motion-duration);
+}
+:host([navbar-opened]) [part="navbar"] {
+  transform: none;
+  visibility: visible;
+}
+// Anchored at the bottom of the navbar, also when the navigation scrolls.
+[part="navbar-footer"] {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--nlc-space-sm);
+  border-top: 1px solid var(--nlc-color-sidebar-border);
+  background: inherit;
+}
+:host(:not([data-has-navbar-footer])) [part="navbar-footer"] {
+  display: none;
+}
+[part="backdrop"] {
+  position: fixed;
+  inset: var(--_hh) 0 0;
+  z-index: calc(var(--nlc-z-index-sticky) - 2);
+  background: var(--nlc-color-overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--nlc-motion-duration);
+}
+:host([navbar-opened]) [part="backdrop"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+[part="aside"] {
+  display: none;
+  position: fixed;
+  top: var(--_hh);
+  bottom: 0;
+  right: 0;
+  width: var(--_aw);
+  overflow-y: auto;
+  border-inline-start: 1px solid var(--nlc-color-sidebar-border);
+  background: var(
+    --nlc-app-shell-aside-bg,
+    var(--nlc-color-sidebar-background)
+  );
+  color: var(--nlc-color-sidebar-foreground);
+}
+
+[part="main"] {
+  box-sizing: border-box;
+  min-height: calc(100dvh - var(--_hh));
+  padding: calc(var(--_hh) + var(--_pad))
+    calc(var(--_aside-offset) + var(--_pad)) var(--_pad)
+    calc(var(--_nav-offset) + var(--_pad));
+}
+[part="footer"] {
+  padding-left: var(--_nav-offset);
+  padding-right: var(--_aside-offset);
+}
+
+// From the breakpoint the navbar is docked; `navbar-collapsed` hides it on desktop.
+@each $bp, $_ in $breakpoints {
+  @include up($bp) {
+    :host([navbar-breakpoint="#{$bp}"]:not([navbar-collapsed])) {
+      --_nav-offset: var(--_nw);
+
+      [part="navbar"] {
+        width: var(--_nw);
+        transform: none;
+        visibility: visible;
+      }
+    }
+    :host([navbar-breakpoint="#{$bp}"]) [part="backdrop"] {
+      display: none;
+    }
+    :host([aside-breakpoint="#{$bp}"][data-has-aside]) {
+      --_aside-offset: var(--_aw);
+
+      [part="aside"] {
+        display: block;
+      }
+    }
+  }
+}
+:host(:not([data-has-navbar])) {
+  --_nav-offset: 0px !important;
+
+  [part="navbar"],
+  [part="backdrop"] {
+    display: none;
+  }
+}
+@include reduced-motion {
+  [part="navbar"],
+  [part="backdrop"] {
+    transition: none;
+  }
+}

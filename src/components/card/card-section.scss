@@ -1,0 +1,24 @@
+// Sections bleed to the card edges by cancelling the card padding (inherited var).
+:host {
+  --_pad: var(--nlc-card-padding, 0px);
+  display: block;
+  margin-inline: calc(var(--_pad) * -1);
+}
+:host(:first-child) {
+  margin-top: calc(var(--_pad) * -1);
+}
+:host(:last-child) {
+  margin-bottom: calc(var(--_pad) * -1);
+}
+:host([inherit-padding]) {
+  padding-inline: var(--_pad);
+}
+:host([with-border]) {
+  border-block: 1px solid var(--nlc-color-border);
+}
+:host([with-border]:first-child) {
+  border-top: 0;
+}
+:host([with-border]:last-child) {
+  border-bottom: 0;
+}

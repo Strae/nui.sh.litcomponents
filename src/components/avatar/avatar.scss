@@ -1,0 +1,50 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variants" as *;
+
+@include accent(neutral);
+@include variants("light");
+
+@include size-map(
+  (
+    xs: 16px,
+    sm: 26px,
+    md: 38px,
+    lg: 56px,
+    xl: 84px,
+  )
+);
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nlc-avatar-size, var(--_s));
+  height: var(--nlc-avatar-size, var(--_s));
+  overflow: hidden;
+  border: 1px solid var(--_bd);
+  border-radius: var(--nlc-avatar-radius, var(--nlc-radius-full));
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: calc(var(--nlc-avatar-size, var(--_s)) * 0.4);
+  font-weight: var(--nlc-font-weight-bold);
+  user-select: none;
+}
+@include radius-attr($sel: ".root");
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+svg {
+  width: 60%;
+  height: 60%;
+}
+// Inside a group: overlap and ring.
+:host([data-in-group]) .root {
+  border: 2px solid var(--nlc-color-bg);
+}

@@ -1,0 +1,46 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+:host {
+  display: block;
+}
+[part="steps"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nlc-space-sm);
+}
+// Mobile first: vertical list; horizontal from `sm` unless orientation="vertical".
+@include up(sm) {
+  :host(:not([orientation="vertical"])) [part="steps"] {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--nlc-space-md);
+  }
+  :host(:not([orientation="vertical"])) .separator {
+    flex: 1;
+    height: 2px;
+    min-width: var(--nlc-space-md);
+  }
+}
+.separator {
+  flex-shrink: 0;
+  width: 2px;
+  min-height: var(--nlc-space-md);
+  margin-inline-start: calc(var(--_icon, 36px) / 2 - 1px);
+  background: var(--nlc-color-border);
+  transition: background-color var(--nlc-motion-duration);
+}
+@include up(sm) {
+  :host(:not([orientation="vertical"])) .separator {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+  }
+}
+.separator[data-done] {
+  background: var(--_c);
+}
+[part="content"] {
+  padding-top: var(--nlc-space-md);
+}

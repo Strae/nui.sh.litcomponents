@@ -1,0 +1,85 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-schema-form id="sf-kpi" label="Cifre (KPI)"></nlc-schema-form>
+  <nlc-schema-form id="sf-summary" label="Riepilogo"></nlc-schema-form>
+</nlc-grid>
+<pre id="sf-out" style="font-size: 11px; white-space: pre-wrap"></pre>
+<script type="module">
+  // Schemas like the catalog of the blocks of PageBlocksManager: `x-tree` names the tree a text is picked from.
+  const FIELD = { type: "string", "x-tree": "fields" };
+  const kpi = {
+    type: "array",
+    items: {
+      type: "object",
+      required: ["label"],
+      properties: {
+        label: { type: "string" },
+        value: { type: "string", examples: ["{form.total}"] },
+        aggregate: {
+          type: "string",
+          enum: ["sum", "count", "avg", "max", "min"],
+        },
+        format: { type: "string", enum: ["number", "currency", "percent"] },
+        trend: { type: "boolean" },
+        tag: {
+          type: "object",
+          required: ["text"],
+          properties: {
+            text: { type: "string" },
+            color: { type: "string", enum: ["success", "warning", "danger"] },
+          },
+        },
+        from: { type: "object" },
+      },
+    },
+  };
+  const summary = {
+    type: "object",
+    required: ["entityTypeKey", "recordIdTemplate", "fields"],
+    properties: {
+      entityTypeKey: { type: "string", "x-tree": "entityTypes" },
+      recordIdTemplate: { type: "string", examples: ["{params.id}"] },
+      hideTitle: { type: "boolean" },
+      fields: {
+        type: "array",
+        items: {
+          type: "object",
+          required: ["fieldKey", "label"],
+          properties: {
+            fieldKey: FIELD,
+            label: { type: "string" },
+            format: { type: "string", enum: ["text", "number", "date"] },
+          },
+        },
+      },
+      labels: { type: "object", additionalProperties: { type: "string" } },
+    },
+  };
+  const trees = {
+    fields: ["number", "total", "status", "quoteDate"].map((key) => ({
+      key,
+      kind: "field",
+    })),
+    entityTypes: ["quote", "company", "invoice"].map((key) => ({
+      key,
+      kind: "entity",
+    })),
+  };
+  const out = document.getElementById("sf-out");
+  const a = document.getElementById("sf-kpi");
+  a.schema = kpi;
+  a.trees = trees;
+  a.value = [{ label: "Totale", value: "{form.total}", format: "currency" }];
+  const b = document.getElementById("sf-summary");
+  b.schema = summary;
+  b.trees = trees;
+  b.value = {
+    entityTypeKey: "quote",
+    recordIdTemplate: "{params.id}",
+    fields: [{ fieldKey: "number", label: "Numero" }],
+  };
+  for (const el of [a, b])
+    el.addEventListener(
+      "nlc-schema-change",
+      (e) => (out.textContent = JSON.stringify(e.detail.value, null, 1)),
+    );
+</script>

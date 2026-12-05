@@ -1,0 +1,50 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/combobox" as *;
+
+@include combobox;
+
+.wrapper {
+  cursor: pointer;
+}
+.control {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.placeholder {
+  color: var(--nlc-color-text-muted);
+}
+.dropdown {
+  display: flex;
+  max-width: calc(100vw - 16px);
+  padding: 0;
+  overflow-x: auto;
+}
+.dropdown:not(:popover-open) {
+  display: none;
+}
+.column {
+  min-width: var(--nlc-cascader-column-width, 160px);
+  max-height: var(--_mh, 280px);
+  padding: 4px;
+  overflow-y: auto;
+
+  & + & {
+    border-inline-start: 1px solid var(--nlc-color-border);
+  }
+}
+.option[aria-expanded="true"] {
+  background: var(--nlc-color-surface);
+}
+.next {
+  display: inline-flex;
+  color: var(--nlc-color-text-muted);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}

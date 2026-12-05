@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nlc-breadcrumbs-gap, var(--nlc-space-xs));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--nlc-font-size-sm);
+}
+li {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+[part="separator"] {
+  display: inline-flex;
+  color: var(--nlc-color-text-muted);
+  user-select: none;
+}
+.ellipsis {
+  all: unset;
+  padding: 0 4px;
+  border-radius: var(--nlc-radius-sm);
+  color: var(--nlc-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--nlc-color-surface);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--nlc-color-focus-ring);
+  }
+}
+::slotted(*) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+::slotted([aria-current="page"]) {
+  color: var(--nlc-color-text-muted);
+}

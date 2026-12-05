@@ -1,0 +1,14 @@
+<nlc-switch id="fs-toggle" label="Disabilita il fieldset"></nlc-switch>
+<nlc-fieldset id="fs" legend="Dati personali">
+  <nlc-text-input label="Nome"></nlc-text-input>
+  <nlc-text-input label="Email" type="email"></nlc-text-input>
+  <nlc-checkbox label="Newsletter"></nlc-checkbox>
+</nlc-fieldset>
+<nlc-fieldset legend="Variante filled" variant="filled">
+  <nlc-text-input label="Città"></nlc-text-input>
+</nlc-fieldset>
+<script>
+  document.getElementById("fs-toggle").addEventListener("change", (e) => {
+    document.getElementById("fs").disabled = e.target.checked;
+  });
+</script>

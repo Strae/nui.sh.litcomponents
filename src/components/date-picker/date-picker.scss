@@ -1,0 +1,155 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+:host {
+  --_cell: var(--nlc-date-picker-cell-size, 36px);
+  display: inline-block;
+  font-size: var(--nlc-font-size-sm);
+  user-select: none;
+}
+.months {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nlc-space-md);
+}
+// Mobile first: extra months stack below 576px, side by side above.
+@include up(sm) {
+  .months {
+    flex-direction: row;
+  }
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: var(--nlc-space-xs);
+}
+.level {
+  all: unset;
+  flex: 1;
+  height: var(--_cell);
+  border-radius: var(--nlc-radius-sm);
+  font-weight: var(--nlc-font-weight-medium);
+  text-align: center;
+  text-transform: capitalize;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--nlc-color-surface);
+  }
+  &:disabled {
+    cursor: default;
+  }
+}
+.nav {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_cell);
+  height: var(--_cell);
+  border-radius: var(--nlc-radius-sm);
+  color: var(--nlc-color-text-muted);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--nlc-color-surface);
+    color: var(--nlc-color-text);
+  }
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  &.hidden {
+    visibility: hidden;
+  }
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+button:focus-visible,
+[role="gridcell"]:focus-visible {
+  @include focus-ring;
+  outline-offset: -1px;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0 2px;
+}
+th {
+  height: calc(var(--_cell) * 0.8);
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+  font-weight: normal;
+  text-transform: capitalize;
+}
+td {
+  padding: 0;
+}
+.day,
+.cell {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_cell);
+  height: var(--_cell);
+  border-radius: var(--nlc-radius-sm);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+
+  &:hover:not([aria-disabled="true"]) {
+    background: var(--nlc-color-surface);
+  }
+  @include touch {
+    --_cell: max(var(--nlc-date-picker-cell-size, 40px), 40px);
+  }
+}
+.cell {
+  width: calc(var(--_cell) * 2);
+  text-transform: capitalize;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 4px;
+}
+.day[data-outside] {
+  color: var(--nlc-color-text-muted);
+  opacity: 0.6;
+}
+:host([hide-outside-dates]) .day[data-outside] {
+  visibility: hidden;
+}
+.day[data-weekend]:not([aria-selected="true"]) {
+  color: var(--nlc-date-picker-weekend-color, var(--nlc-color-danger));
+}
+.day[data-today] {
+  box-shadow: inset 0 0 0 1px var(--nlc-color-border);
+}
+.day[data-in-range] {
+  border-radius: 0;
+  background: var(--_c-light);
+}
+.day[aria-selected="true"],
+.cell[aria-selected="true"] {
+  background: var(--_c) !important;
+  color: var(--_on);
+}
+.day[data-range-start] {
+  border-radius: var(--nlc-radius-sm) 0 0 var(--nlc-radius-sm);
+}
+.day[data-range-end] {
+  border-radius: 0 var(--nlc-radius-sm) var(--nlc-radius-sm) 0;
+}
+.day[data-range-start][data-range-end] {
+  border-radius: var(--nlc-radius-sm);
+}
+.day[aria-disabled="true"],
+.cell[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.35;
+}

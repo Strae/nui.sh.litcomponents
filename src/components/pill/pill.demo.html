@@ -1,0 +1,11 @@
+<nlc-group id="pills" gap="xs">
+  <nlc-pill>Semplice</nlc-pill>
+  <nlc-pill with-remove-button>Rimovibile</nlc-pill>
+  <nlc-pill with-remove-button variant="contrast">Contrast</nlc-pill>
+  <nlc-pill size="lg" with-remove-button>Grande</nlc-pill>
+</nlc-group>
+<script>
+  document
+    .getElementById("pills")
+    .addEventListener("nlc-remove", (e) => e.target.remove());
+</script>

@@ -1,0 +1,28 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-file-input
+    label="Curriculum"
+    placeholder="Scegli o trascina un file"
+    accept=".pdf"
+    clearable
+    helper="Solo PDF"
+  ></nlc-file-input>
+  <nlc-file-input
+    label="Foto"
+    placeholder="Più file"
+    multiple
+    accept="image/*"
+    clearable
+  ></nlc-file-input>
+</nlc-grid>
+<nlc-group>
+  <nlc-file-button id="fb" accept="image/*">
+    <nlc-button variant="light">Carica immagine</nlc-button>
+  </nlc-file-button>
+  <nlc-text id="fb-out" size="sm" c="dimmed">Nessun file</nlc-text>
+</nlc-group>
+<script>
+  document.getElementById("fb").addEventListener("change", (e) => {
+    document.getElementById("fb-out").textContent =
+      e.detail.files.map((f) => f.name).join(", ") || "Nessun file";
+  });
+</script>

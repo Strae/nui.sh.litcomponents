@@ -1,0 +1,23 @@
+@use "../../styles/mixins" as *;
+
+@include size-map($dialog-widths, --_w);
+dialog {
+  --_size: min(var(--nlc-drawer-size, var(--_w)), 100%);
+  width: var(--_size);
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+}
+:host([position="left"]) dialog {
+  margin: 0 auto 0 0;
+}
+:host([position="top"]) dialog,
+:host([position="bottom"]) dialog {
+  width: 100%;
+  height: min(var(--nlc-drawer-size, var(--_w)), 100%);
+  margin: 0 0 auto;
+}
+:host([position="bottom"]) dialog {
+  margin: auto 0 0;
+}

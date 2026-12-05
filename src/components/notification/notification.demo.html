@@ -1,0 +1,37 @@
+<nlc-stack gap="sm" style="max-width: 380px">
+  <nlc-notification heading="Profilo aggiornato"
+    >Le modifiche sono state salvate.</nlc-notification
+  >
+  <nlc-notification heading="Errore" color="danger" with-border>
+    <svg
+      slot="icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+    Connessione al server non riuscita.
+  </nlc-notification>
+  <nlc-notification
+    heading="Documento pronto per l'invio"
+    color="success"
+    meta="Adesso"
+    timed
+  >
+    Puoi generare il PDF o inviare il documento via email al cliente.
+    <span slot="footer">Scarica PDF</span>
+    <nlc-button slot="footer" size="xs">Invia ora</nlc-button>
+  </nlc-notification>
+  <nlc-notification loading heading="Caricamento" with-close-button="false"
+    >Invio dei dati in corso…</nlc-notification
+  >
+</nlc-stack>
+<nlc-group>
+  <nlc-button id="toast">Mostra notifica</nlc-button>
+  <nlc-button id="toast-load" variant="light">Loading → successo</nlc-button>
+  <nlc-button id="toast-bottom" variant="default"
+    >In basso al centro</nlc-button
+  >
+</nlc-group>

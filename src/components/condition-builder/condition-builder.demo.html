@@ -1,0 +1,53 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-condition-builder
+    id="cb-tree"
+    label="Condizione (con i dati ad albero)"
+    helper="Scegli il dato, l'operatore e il valore."
+    value="quote.fields.totalAmount > 5000"
+  ></nlc-condition-builder>
+  <nlc-condition-builder
+    id="cb-fields"
+    label="Condizione (elenco di percorsi)"
+  ></nlc-condition-builder>
+</nlc-grid>
+<nlc-code id="cb-out">—</nlc-code>
+<script type="module">
+  const field = (key, label, value, options) => ({
+    key,
+    label,
+    kind: "field",
+    value,
+    ...(options ? { options } : {}),
+  });
+  document.getElementById("cb-tree").tree = [
+    {
+      key: "quote",
+      kind: "entity",
+      label: "Preventivo",
+      children: () => [
+        {
+          key: "fields",
+          kind: "container",
+          children: () => [
+            field("totalAmount", "Totale", "number"),
+            field("urgent", "Urgente", "bool"),
+            field("recordState", "Stato", "choice", [
+              "draft",
+              "sent",
+              "accepted",
+            ]),
+          ],
+        },
+      ],
+    },
+  ];
+  document.getElementById("cb-fields").fields = [
+    { path: "input.amount", label: "Importo" },
+    { path: "input.customer", label: "Cliente" },
+  ];
+  for (const el of document.querySelectorAll("nlc-condition-builder"))
+    el.addEventListener("nlc-value-change", (event) => {
+      document.getElementById("cb-out").textContent =
+        event.detail.value ?? "(incompleta)";
+    });
+</script>

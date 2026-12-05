@@ -1,0 +1,88 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  --_icon: var(--nlc-stepper-icon-size, 36px);
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-sm);
+  min-width: 0;
+  border-radius: var(--nlc-radius-sm);
+  outline: none;
+}
+:host([data-clickable]) {
+  cursor: pointer;
+}
+:host(:focus-visible) {
+  @include focus-ring;
+}
+[part="icon"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--_icon);
+  height: var(--_icon);
+  border: 2px solid var(--nlc-color-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nlc-color-text-muted);
+  font-size: calc(var(--_icon) * 0.4);
+  font-weight: var(--nlc-font-weight-bold);
+  transition:
+    background-color var(--nlc-motion-duration),
+    border-color var(--nlc-motion-duration);
+
+  svg {
+    width: 50%;
+    height: 50%;
+    stroke-width: 3;
+  }
+}
+:host([data-state="completed"]) [part="icon"] {
+  // A step already done: outline only, with its check in the accent color.
+  border-color: var(--_c);
+  background: transparent;
+  color: var(--_c);
+}
+:host([data-state="progress"]) [part="icon"] {
+  // The current step is the only filled one.
+  border-color: var(--_c);
+  background: var(--_c);
+  color: var(--_on);
+}
+:host([color="danger"]) [part="icon"],
+:host([data-error]) [part="icon"] {
+  border-color: var(--nlc-color-danger);
+  background: var(--nlc-color-danger);
+  color: var(--nlc-color-on-danger);
+}
+.spinner {
+  width: 50%;
+  height: 50%;
+  border: 2px solid color-mix(in srgb, var(--_c) 25%, transparent);
+  border-top-color: var(--_c);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+[part="label"] {
+  font-size: var(--nlc-font-size-sm);
+  font-weight: var(--nlc-font-weight-medium);
+}
+[part="description"] {
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-text-muted);
+}
+:host([disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

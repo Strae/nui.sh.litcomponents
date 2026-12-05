@@ -1,0 +1,903 @@
+@use "../../styles/mixins" as *;
+
+@include text-area-scale(--nlc-table-text-scale);
+
+:host {
+  display: block;
+  color: var(--nlc-color-text);
+  font: inherit;
+  --_gap: var(--nlc-data-table-gap, var(--nlc-space-sm));
+}
+
+// The search and options panel: quick search (one line) and advanced filters on the left, the options on the
+// right, then grouping / count and page size / pages in two halves. Filters show their label as a placeholder or
+// resting on their top border (`.float`), so a line keeps the height of its controls.
+[part="toolbar"] {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--nlc-space-sm) var(--_gap);
+  padding: var(--nlc-space-sm) 0;
+  --_float-bg: var(--nlc-color-bg);
+}
+.panel-search {
+  min-width: 0;
+  display: grid;
+  gap: var(--nlc-space-sm);
+}
+
+[part="filters"],
+[part="tools"],
+[part="selection"],
+[part="footer"],
+.pager,
+.pair,
+.chips,
+.move,
+.quick-end,
+.grouping,
+.meta-half {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+}
+[part="filters"] {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.quick-strip {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.quick-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 20px;
+  padding: 0.45rem 2px 2px;
+}
+.quick-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+  width: max-content;
+  white-space: nowrap;
+}
+.quick-controls > * {
+  flex: none;
+}
+.quick-arrow {
+  all: unset;
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--nlc-color-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+
+  &:hover {
+    color: var(--nlc-color-primary);
+  }
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+  &.start {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--_float-bg) 45%, transparent);
+  }
+  &.end {
+    inset-inline-end: 0;
+    justify-content: flex-end;
+    background: linear-gradient(to left, var(--_float-bg) 45%, transparent);
+  }
+  &:dir(rtl) {
+    svg {
+      transform: scaleX(-1);
+    }
+    &.start {
+      background: linear-gradient(to left, var(--_float-bg) 45%, transparent);
+    }
+    &.end {
+      background: linear-gradient(to right, var(--_float-bg) 45%, transparent);
+    }
+  }
+}
+.quick-strip[data-more-start] .start,
+.quick-strip[data-more-end] .end {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-scroll {
+    scroll-behavior: auto;
+  }
+  .quick-arrow {
+    transition: none;
+  }
+}
+.quick-end {
+  flex: none;
+  margin-inline-start: auto;
+  padding-top: 0.45rem;
+}
+// The commands (Refresh, Options, the app's "+ New"…) stay on the quick search's line, always visible: only the
+// quick filters scroll (one line, arrows at the hidden ends, like the action bar of the top bar).
+[part="tools"] {
+  flex-wrap: nowrap;
+  justify-content: end;
+  padding-top: 0.45rem;
+  white-space: nowrap;
+}
+[part="tools"] > *,
+[part="tools"] ::slotted(*) {
+  flex: none;
+}
+[part="advanced"] {
+  display: grid;
+  gap: var(--nlc-space-md);
+  padding-top: var(--nlc-space-sm);
+  border-top: 1px dashed var(--nlc-color-border);
+}
+.meta {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--_gap);
+  padding-top: var(--nlc-space-xs);
+  border-top: 1px solid
+    color-mix(in srgb, var(--nlc-color-border) 60%, transparent);
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+.meta-half {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+// The right half: result count, page size and pages, aligned to the right.
+.meta-half.end {
+  justify-content: end;
+  text-align: end;
+}
+.count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cascade {
+  color: var(--nlc-color-text-muted);
+}
+@container (max-width: 44rem) {
+  // Narrow: "Advanced search" keeps its icon only (name and tooltip stay), so the quick filters keep their room.
+  .advanced-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// A control with its label resting on its top-left border: the label takes no room.
+.float {
+  position: relative;
+  min-width: 0;
+}
+.float-label {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-start: 0.65rem;
+  max-width: calc(100% - 1.3rem);
+  padding: 0 0.3rem;
+  overflow: hidden;
+  transform: translateY(-55%);
+  background: var(--_float-bg);
+  color: var(--nlc-color-text-muted);
+  font-size: 0.65rem;
+  font-weight: var(--nlc-font-weight-medium, 500);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.float.boxed .chips {
+  padding: 0.45rem 0.5rem 0.3rem;
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-radius-md);
+}
+
+// Text fields of the search: rounded and sunken, the placeholder as their label.
+.search {
+  box-sizing: border-box;
+  flex: 1 1 12rem;
+  max-width: 22rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: var(--nlc-control-xs, 28px);
+  padding: 0 0.75rem;
+  border: 1px solid var(--nlc-color-border);
+  border-radius: 999px;
+  background: var(--nlc-data-table-segments-bg, var(--nlc-color-muted));
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+.search:focus-within {
+  border-color: var(--nlc-color-primary);
+  background: var(--_float-bg);
+  outline: 2px solid var(--nlc-color-focus-ring, transparent);
+  outline-offset: 1px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--nlc-color-text);
+  font: inherit;
+}
+
+.filter-group {
+  display: grid;
+  gap: var(--nlc-space-sm);
+}
+.filter-group h3 {
+  margin: 0;
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+  font-weight: var(--nlc-font-weight-bold);
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--nlc-space-sm);
+}
+.pair {
+  flex-wrap: nowrap;
+}
+.pair > * {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.chips {
+  flex-wrap: wrap;
+}
+
+.body {
+  position: relative;
+  max-height: var(--nlc-data-table-max-height, none);
+}
+nlc-table {
+  --nlc-table-max-height: var(--nlc-data-table-max-height, none);
+}
+table {
+  min-width: 100%;
+}
+// A soft header (a light tint of the border color, muted labels, a hairline under it) and a light
+// hover on the rows; the theme can still set --nlc-table-header-bg.
+thead th {
+  background: var(
+    --nlc-table-header-bg,
+    color-mix(in srgb, var(--nlc-color-border) 45%, var(--nlc-color-bg))
+  );
+  color: var(--nlc-table-header-color, var(--nlc-color-text-muted));
+  border-bottom: 1px solid var(--nlc-color-border);
+}
+tbody tr:not([data-group]):not([data-summary]):hover td {
+  background: var(
+    --nlc-table-hover-bg,
+    color-mix(in srgb, var(--nlc-color-border) 30%, var(--nlc-color-bg))
+  );
+}
+th[data-pin],
+td[data-pin] {
+  position: sticky;
+  z-index: 1;
+  background: var(--nlc-color-bg);
+}
+th[data-pin] {
+  z-index: 2;
+  background: var(
+    --nlc-table-header-bg,
+    color-mix(in srgb, var(--nlc-color-border) 45%, var(--nlc-color-bg))
+  );
+}
+[data-pin="start"] {
+  inset-inline-start: var(--_o, 0);
+}
+[data-pin="end"] {
+  inset-inline-end: var(--_o, 0);
+}
+[data-edge][data-pin="start"] {
+  box-shadow: 2px 0 4px
+    var(
+      --nlc-data-table-pinned-shadow,
+      color-mix(in srgb, var(--nlc-color-text) 12%, transparent)
+    );
+}
+[data-edge][data-pin="end"] {
+  box-shadow: -2px 0 4px
+    var(
+      --nlc-data-table-pinned-shadow,
+      color-mix(in srgb, var(--nlc-color-text) 12%, transparent)
+    );
+}
+tr[data-selected] td {
+  background: var(--nlc-table-selected-bg, var(--nlc-color-primary-light));
+}
+tr[data-group] td,
+tr[data-summary] td {
+  background: var(--nlc-table-group-bg, var(--nlc-color-surface));
+}
+tr[data-group] td {
+  color: var(--nlc-table-group-color, inherit);
+  text-transform: var(--nlc-table-group-transform, none);
+  letter-spacing: var(--nlc-table-group-tracking, normal);
+}
+.group-label {
+  margin-inline-end: var(--nlc-space-xs);
+}
+// The heading: chevron button (the only control that opens and closes the group; styled by nlc-table), name, count.
+.summary-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--nlc-space-xs);
+}
+.group-toggle {
+  margin-inline-end: 0;
+}
+.group-toggle svg {
+  width: 1em;
+  height: 1em;
+}
+
+// Grouped rows (`data-depth`: 0..2, the nesting level, deeper levels share the last): heading, rows and subtotal of a
+// group share the sand/paper tint of its level; the alternate rows (`data-stripe`, counted from the group's first row)
+// add a light overlay; the first cell carries one vertical bar per containing level; the group name and the first
+// column are indented by the level (`--_level`). Defaults for themes that miss the tokens: border mixed into the bg.
+tr[data-depth] {
+  --_b1: linear-gradient(
+    var(--nlc-table-group-bar-1, var(--nlc-color-border)),
+    var(--nlc-table-group-bar-1, var(--nlc-color-border))
+  );
+}
+tr[data-depth="0"] > td {
+  background-color: var(
+    --nlc-table-group-bg-1,
+    color-mix(in oklab, var(--nlc-color-border) 20%, var(--nlc-color-bg))
+  );
+}
+tr[data-depth="1"] {
+  --_b2: linear-gradient(
+    var(--nlc-table-group-bar-2, var(--nlc-color-border)),
+    var(--nlc-table-group-bar-2, var(--nlc-color-border))
+  );
+}
+tr[data-depth="1"] > td {
+  background-color: var(
+    --nlc-table-group-bg-2,
+    color-mix(in oklab, var(--nlc-color-border) 40%, var(--nlc-color-bg))
+  );
+}
+tr[data-depth="2"] {
+  --_b2: linear-gradient(
+    var(--nlc-table-group-bar-2, var(--nlc-color-border)),
+    var(--nlc-table-group-bar-2, var(--nlc-color-border))
+  );
+  --_b3: linear-gradient(
+    var(--nlc-table-group-bar-3, var(--nlc-color-border)),
+    var(--nlc-table-group-bar-3, var(--nlc-color-border))
+  );
+}
+tr[data-depth="2"] > td {
+  background-color: var(
+    --nlc-table-group-bg-3,
+    color-mix(in oklab, var(--nlc-color-border) 60%, var(--nlc-color-bg))
+  );
+}
+tr[data-depth][data-stripe] > td {
+  background-image: linear-gradient(
+    var(
+      --nlc-table-group-stripe,
+      color-mix(in srgb, var(--nlc-color-text) 3%, transparent)
+    ),
+    var(
+      --nlc-table-group-stripe,
+      color-mix(in srgb, var(--nlc-color-text) 3%, transparent)
+    )
+  );
+}
+tr[data-depth][data-selected] > td {
+  background-color: var(
+    --nlc-table-selected-bg,
+    var(--nlc-color-primary-light)
+  );
+}
+// The bars: 3px wide, 5px apart from the start edge of the first cell (room left in its padding).
+tr[data-depth] > :first-child {
+  padding-inline-start: calc(var(--_hs, 0.8rem) + 6px);
+}
+tr[data-depth] > :first-child:not([data-pin]) {
+  position: relative;
+}
+tr[data-depth] > :first-child::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 15px;
+  pointer-events: none;
+  background:
+    var(--_b1) 2px 0 / 3px 100% no-repeat,
+    var(--_b2, none) 7px 0 / 3px 100% no-repeat,
+    var(--_b3, none) 12px 0 / 3px 100% no-repeat;
+}
+tr[data-depth] > :first-child:dir(rtl)::after {
+  transform: scaleX(-1);
+}
+// Group name, subtotal label and the first column of the rows: 18px more per nesting level.
+tr[data-level] > [data-label-cell],
+tr[data-depth] > [data-first-col] {
+  padding-inline-start: calc(
+    var(--_hs, 0.8rem) + var(--_level, 0) *
+      var(--nlc-data-table-group-indent, 18px)
+  );
+}
+tr[data-depth] > [data-label-cell]:first-child,
+tr[data-depth] > [data-first-col]:first-child {
+  padding-inline-start: calc(
+    var(--_hs, 0.8rem) + 6px + var(--_level, 0) *
+      var(--nlc-data-table-group-indent, 18px)
+  );
+}
+tr[data-group-end] td {
+  border-top: 1px solid var(--nlc-color-border);
+  font-weight: var(--nlc-font-weight-bold);
+}
+[data-label-cell] {
+  font-weight: var(--nlc-font-weight-bold);
+}
+.summary-label-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nlc-space-sm);
+}
+.summary-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-actions],
+[data-select] {
+  text-align: center;
+  white-space: nowrap;
+}
+// The selection column takes only its checkbox: the free width goes to the data columns.
+th[data-select],
+td[data-select] {
+  width: 1%;
+}
+
+nlc-checkbox.bare::part(label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[part="selection"] {
+  min-height: var(--nlc-control-xs);
+  padding: var(--nlc-space-xs) var(--nlc-space-sm);
+  margin-block: var(--nlc-space-xs);
+  border-radius: var(--nlc-radius-sm);
+  background: var(--nlc-color-primary-light);
+  color: var(--nlc-color-text);
+  font-size: var(--nlc-font-size-xs);
+}
+[part="error"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nlc-space-sm);
+  padding: var(--nlc-space-sm);
+  border: 1px solid var(--nlc-color-danger);
+  border-radius: var(--nlc-radius-sm);
+  color: var(--nlc-color-danger);
+}
+[part="loading"] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--nlc-color-bg) 70%, transparent);
+}
+[part="footer"] {
+  justify-content: space-between;
+  min-height: var(--nlc-control-sm);
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+.range {
+  font-variant-numeric: tabular-nums;
+}
+.range strong {
+  color: var(--nlc-color-text);
+  font-weight: var(--nlc-font-weight-medium, 600);
+}
+
+// Switches (single-select filters, density): a group of buttons on a sunken track, the active one raised.
+.segment-group {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 1px;
+  min-height: var(--nlc-control-xs, 28px);
+  padding: 2px;
+  border: 1px solid var(--nlc-color-border);
+  border-radius: 999px;
+  background: var(--nlc-data-table-segments-bg, var(--nlc-color-muted));
+  box-shadow: var(--nlc-shadow-xs, none);
+}
+.segment {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: calc(var(--nlc-control-xs, 28px) - 6px);
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+  font-weight: var(--nlc-font-weight-medium, 500);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 120ms ease-out,
+    background 120ms ease-out;
+}
+.segment:hover {
+  color: var(--nlc-color-text);
+}
+.segment[aria-pressed="true"] {
+  background: var(
+    --nlc-data-table-card-bg,
+    var(--nlc-color-card, var(--nlc-color-bg))
+  );
+  color: var(--nlc-color-text);
+  font-weight: var(--nlc-font-weight-bold);
+  box-shadow: var(--nlc-shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.06));
+}
+.segment:focus-visible {
+  outline: 2px solid var(--nlc-color-focus-ring);
+  outline-offset: 1px;
+}
+.segment-count {
+  font-variant-numeric: tabular-nums;
+}
+
+// Cards: the toolbar and the table each in a framed card; the footer is a tinted bar closing the table's card.
+:host([appearance="cards"]) {
+  --_card-bg: var(
+    --nlc-data-table-card-bg,
+    var(--nlc-color-card, var(--nlc-color-bg))
+  );
+  --_card-r: var(--nlc-data-table-card-radius, var(--nlc-radius-lg));
+  --_card-shadow: var(--nlc-data-table-card-shadow, var(--nlc-shadow-xs, none));
+}
+:host([appearance="cards"]) [part="toolbar"] {
+  padding: var(--nlc-space-sm) 0.75rem;
+  margin-block-end: 0.75rem;
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--_card-r);
+  background: var(--_card-bg);
+  box-shadow: var(--_card-shadow);
+  --_float-bg: var(--_card-bg);
+}
+:host([appearance="cards"]) .frame {
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--_card-r);
+  background: var(--_card-bg);
+  box-shadow: var(--_card-shadow);
+  // Menus and popovers open in the top layer: clipping the corners hides nothing.
+  overflow: clip;
+}
+:host([appearance="cards"]) [part="footer"] {
+  margin: 0;
+  padding: var(--nlc-space-sm) 0.75rem;
+  border-top: 1px solid var(--nlc-color-border);
+  background: var(--nlc-data-table-footer-bg, var(--nlc-color-muted));
+  --nlc-pagination-bg: var(--_card-bg);
+}
+:host([appearance="cards"]) td[data-pin] {
+  background: var(--_card-bg);
+}
+:host([appearance="cards"]) tbody tr:not(:last-child) {
+  border-bottom-color: var(
+    --nlc-data-table-row-border,
+    var(--nlc-color-border)
+  );
+}
+:host([appearance="cards"]) tbody {
+  border-bottom: 0;
+}
+.pager {
+  justify-content: end;
+}
+.pager.start {
+  justify-content: end;
+}
+.columns {
+  min-width: min(26rem, calc(100vw - 2rem));
+  padding: var(--nlc-space-sm);
+}
+.columns-head,
+.columns-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) auto 5.5rem 5.5rem;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+}
+.columns-head {
+  padding: 0 var(--nlc-space-xs) var(--nlc-space-xs);
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+.columns-row {
+  padding: var(--nlc-space-2xs, 2px) var(--nlc-space-xs);
+}
+.columns-row[data-part] > nlc-checkbox {
+  padding-inline-start: 1.1rem;
+}
+.density {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nlc-space-sm);
+  padding: 0 var(--nlc-space-xs) var(--nlc-space-sm);
+  margin-bottom: var(--nlc-space-xs);
+  border-bottom: 1px solid var(--nlc-color-border);
+}
+.density-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+.columns-row:nth-child(odd) {
+  background: var(--nlc-color-surface);
+}
+.columns-foot {
+  display: flex;
+  justify-content: end;
+  padding-top: var(--nlc-space-sm);
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Density of the rows: the class of nlc-table is the density of the current view (the user's choice in the toolbar,
+// which can differ from the `density` attribute). Cell padding is the table's `--_vs` / `--_hs`.
+nlc-table.compact {
+  --_vs: 0.2rem;
+  --_hs: 0.4rem;
+}
+nlc-table.normal {
+  --_vs: var(--nlc-data-table-cell-py, 0.8rem);
+  --_hs: var(--nlc-data-table-cell-px, 0.8rem);
+}
+nlc-table.comfortable {
+  --_vs: 1.2rem;
+  --_hs: 1.1rem;
+}
+
+@media (max-width: 575.98px) {
+  [part="footer"] {
+    align-items: start;
+  }
+  .pager {
+    width: 100%;
+    justify-content: space-between;
+  }
+  :host([mobile="stack"]) table {
+    min-width: 0;
+  }
+}
+
+// A row left out (e.g. not selected for an invoice): struck through and muted; editors inside keep their look.
+tr[data-excluded] td {
+  color: var(--nlc-color-text-muted);
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+tr[data-excluded] td nlc-text-input,
+tr[data-excluded] td nlc-number-input,
+tr[data-excluded] td nlc-checkbox {
+  text-decoration: none;
+}
+// Filter labels: the same quiet label on every kind of filter (text, select, number, date).
+[part="filters"]
+  :is(
+    nlc-text-input,
+    nlc-native-select,
+    nlc-select,
+    nlc-number-input,
+    nlc-date-input,
+    nlc-autocomplete
+  )::part(label),
+[part="advanced"]
+  :is(
+    nlc-text-input,
+    nlc-native-select,
+    nlc-select,
+    nlc-number-input,
+    nlc-date-input,
+    nlc-autocomplete
+  )::part(label) {
+  font-weight: var(--nlc-font-weight-normal, 400);
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-text-muted);
+}
+
+// Row actions: icon in the menu items, text fallback of a single action without an icon.
+.action-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.1em;
+}
+.action-text {
+  font-size: var(--nlc-font-size-xs);
+  padding-inline: var(--nlc-space-xs);
+  white-space: nowrap;
+}
+
+// Cell helpers for `render` functions: a bold value, a code (bold, mono), a person with an avatar, a second muted line.
+.dt-strong {
+  font-weight: var(--nlc-font-weight-bold);
+}
+.dt-code {
+  font-family: var(--nlc-font-family-mono, ui-monospace, monospace);
+  font-weight: var(--nlc-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.dt-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+.dt-person nlc-avatar {
+  --nlc-avatar-size: 1.25rem;
+  flex: none;
+}
+.dt-sub {
+  display: block;
+  margin-block-start: 1px;
+  color: var(--nlc-color-text-muted);
+  font-size: 0.917em;
+  font-weight: var(--nlc-font-weight-normal, 400);
+}
+
+// Virtual mode: the rows scroll inside the frame (the virtualizer needs a bounded scroll area); spacers keep the
+// scroll height of the rows that are not drawn.
+:host([virtual]) .body {
+  max-height: var(--nlc-data-table-max-height, 70vh);
+}
+:host([virtual]) nlc-table {
+  --nlc-table-max-height: var(--nlc-data-table-max-height, 70vh);
+}
+tbody.spacer td {
+  padding: 0;
+  border: 0;
+}
+
+// Extra content of a column header (`column.header`), on its own line under the label: plain case and weight.
+th .th-extra {
+  margin-block-start: var(--nlc-space-xs);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: var(--nlc-font-weight-normal, 400);
+}
+
+// Row detail (`expandable`): the chevron of the first data cell, the clickable row, the detail row under it.
+tr[data-clickable] {
+  cursor: pointer;
+}
+tr[data-clickable]:focus-visible {
+  outline: 2px solid var(--nlc-color-primary);
+  outline-offset: -2px;
+}
+.row-expander {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -0.2em 0;
+  margin-inline-end: var(--nlc-space-xs);
+  padding: 0;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  border-radius: var(--nlc-radius-sm);
+  background: none;
+  color: var(--nlc-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+
+  svg {
+    width: 0.9em;
+    height: 0.9em;
+    transition: transform var(--nlc-motion-duration-fast, 120ms) ease-out;
+  }
+  &[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+  &:hover {
+    color: var(--nlc-color-primary);
+    background: var(--nlc-color-primary-light);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--nlc-color-primary);
+    outline-offset: 1px;
+  }
+}
+tr[data-expanded] > td {
+  border-bottom-color: transparent;
+}
+tr[data-detail] > td.row-detail-cell {
+  padding: 0;
+  background: var(
+    --nlc-data-table-detail-bg,
+    color-mix(
+      in srgb,
+      var(--nlc-color-muted, var(--nlc-color-surface)) 60%,
+      transparent
+    )
+  );
+}
+tr[data-detail] > td::before {
+  content: none !important;
+  display: none !important;
+}
+// mobile `stack`: the detail cell takes the whole card width (no label column)
+tr[data-detail] > td {
+  grid-template-columns: 1fr;
+}
+.row-detail {
+  padding: var(--nlc-space-sm) var(--nlc-space-md);
+  padding-inline-start: calc(var(--nlc-space-md) + 1.5em);
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-expander svg {
+    transition: none;
+  }
+}

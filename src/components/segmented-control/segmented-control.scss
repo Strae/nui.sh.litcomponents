@@ -1,0 +1,100 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+@include control-size(sm);
+@include radius;
+
+:host {
+  display: inline-block;
+  max-width: 100%;
+}
+:host([full-width]) {
+  display: block;
+}
+.track {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  padding: 4px;
+  border-radius: var(--nlc-segmented-control-radius, var(--_r));
+  background: var(--nlc-segmented-control-bg, var(--nlc-color-surface));
+  // A hairline around the track
+  border: 1px solid var(--nlc-segmented-control-border, var(--nlc-color-border));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:host([orientation="vertical"]) .track {
+  flex-direction: column;
+}
+.indicator {
+  position: absolute;
+  z-index: 0;
+  top: var(--_y, 4px);
+  left: var(--_x, 4px);
+  width: var(--_w, 0);
+  height: var(--_ih, calc(100% - 8px));
+  border-radius: calc(var(--nlc-segmented-control-radius, var(--_r)) * 0.8);
+  background: var(--nlc-segmented-control-indicator, var(--nlc-color-bg));
+  box-shadow: var(--nlc-shadow-xs);
+  transition:
+    left var(--nlc-motion-duration) var(--nlc-motion-easing),
+    top var(--nlc-motion-duration) var(--nlc-motion-easing),
+    width var(--nlc-motion-duration) var(--nlc-motion-easing),
+    height var(--nlc-motion-duration) var(--nlc-motion-easing);
+}
+:host([color]) .indicator {
+  background: var(--_c);
+}
+:host([data-no-transition]) .indicator {
+  transition: none;
+}
+// No positioning here: labels must have `.track` as offsetParent for the indicator.
+.item {
+  flex: 1 0 auto;
+  display: flex;
+}
+input {
+  @include visually-hidden;
+}
+label {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: calc(var(--_h) - 8px);
+  padding-inline: calc(var(--_h) / 2.5);
+  border-radius: calc(var(--nlc-segmented-control-radius, var(--_r)) * 0.8);
+  font-size: var(--_fs);
+  font-weight: var(--nlc-font-weight-medium);
+  color: var(--nlc-color-text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--nlc-motion-duration-fast);
+
+  &:hover {
+    color: var(--nlc-color-text);
+  }
+  @include touch {
+    min-height: calc(var(--nlc-control-touch) - 8px);
+  }
+}
+input:checked + label {
+  color: var(--nlc-color-text);
+}
+:host([color]) input:checked + label {
+  color: var(--_on);
+}
+input:focus-visible + label {
+  @include focus-ring;
+}
+input:disabled + label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+:host([readonly]) label {
+  cursor: default;
+}

@@ -1,0 +1,138 @@
+@use "sass:map";
+@use "mixins" as *;
+
+// Shared layout of checkbox / switch / radio: control + label/helper/error column.
+$box: (
+  xs: 14px,
+  sm: 16px,
+  md: 20px,
+  lg: 26px,
+  xl: 32px,
+);
+
+@mixin choice {
+  @include accent;
+
+  :host {
+    --_box: #{map.get($box, md)};
+    --_fs: var(--nlc-font-size-sm);
+    display: block;
+    font-size: var(--_fs);
+  }
+  // Labels are one step smaller than the control scale (md → sm text).
+  $fs: (
+    xs: xs,
+    sm: sm,
+    md: sm,
+    lg: md,
+    xl: lg,
+  );
+  @each $s, $v in $box {
+    :host([size="#{$s}"]) {
+      --_box: #{$v};
+      --_fs: var(--nlc-font-size-#{map.get($fs, $s)});
+    }
+  }
+
+  .body {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--nlc-choice-gap, calc(var(--_box) * 0.6));
+  }
+  :host([label-position="left"]) .body {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .inner {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .labels {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    // Center the first text line on the control.
+    padding-top: calc((var(--_box) - 1.4em) / 2);
+  }
+  [part="label"] {
+    line-height: 1.4;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [part="helper"],
+  [part="error"] {
+    font-size: calc(var(--_fs) * 0.85);
+    line-height: 1.4;
+  }
+  [part="helper"] {
+    color: var(--nlc-color-text-muted);
+  }
+  [part="error"] {
+    color: var(--nlc-color-danger);
+  }
+  :host([disabled]) {
+    [part="label"],
+    .inner {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+
+  // Bigger tap area on touch devices without changing the visual size.
+  @include touch {
+    .inner::before {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: max(100%, var(--nlc-control-touch));
+      height: max(100%, var(--nlc-control-touch));
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+// Shared look of group containers (checkbox-group, radio-group, chip-group).
+@mixin choice-group {
+  :host {
+    display: block;
+    border: 0;
+  }
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nlc-space-xs);
+  }
+  [part="label"] {
+    font-size: var(--nlc-font-size-sm);
+    font-weight: var(--nlc-font-weight-medium);
+
+    &.required::after {
+      content: " *";
+      // A required field is not an error: red is kept for errors.
+      color: var(--nlc-input-required-color, var(--nlc-color-primary));
+    }
+  }
+  [part="helper"],
+  [part="error"] {
+    font-size: var(--nlc-font-size-xs);
+  }
+  [part="helper"] {
+    color: var(--nlc-color-text-muted);
+  }
+  [part="error"] {
+    color: var(--nlc-color-danger);
+  }
+  [part="items"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nlc-choice-group-gap, var(--nlc-space-sm));
+    padding-block: var(--nlc-space-xs);
+  }
+  :host([orientation="horizontal"]) [part="items"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--nlc-choice-group-gap, var(--nlc-space-md));
+  }
+}

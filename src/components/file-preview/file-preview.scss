@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+[part="root"] {
+  display: grid;
+  justify-items: start;
+  gap: var(--nlc-space-sm);
+  min-width: 0;
+}
+
+[part="content"] {
+  display: block;
+  max-width: 100%;
+  max-height: var(--nlc-file-preview-max-height, 70vh);
+}
+
+img[part="content"] {
+  object-fit: contain;
+}
+
+iframe[part="content"] {
+  width: 100%;
+  min-height: 24rem;
+  border: 0;
+}
+
+audio[part="content"] {
+  width: min(100%, 36rem);
+}
+
+video[part="content"] {
+  width: min(100%, 48rem);
+  height: auto;
+}
+
+pre[part="content"] {
+  box-sizing: border-box;
+  width: 100%;
+  overflow: auto;
+  max-height: var(--nlc-file-preview-max-height, 70vh);
+  margin: 0;
+  padding: var(--nlc-space-md);
+  color: var(--nlc-color-text);
+  background: var(--nlc-color-surface);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[part="fallback"] {
+  color: var(--nlc-color-text-muted);
+}
+
+[part="download"] {
+  color: var(--nlc-color-primary);
+}

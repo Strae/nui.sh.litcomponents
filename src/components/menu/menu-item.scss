@@ -1,0 +1,51 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  --_fg: var(--nlc-color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-sm);
+  min-height: 34px;
+  padding: 0 var(--nlc-space-sm);
+  border-radius: var(--nlc-radius-sm);
+  color: var(--_fg);
+  font-size: var(--nlc-font-size-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+
+  @include touch {
+    min-height: var(--nlc-control-touch);
+  }
+}
+@each $c in primary, neutral, success, warning, danger, info {
+  :host([color="#{$c}"]) {
+    --_fg: var(--nlc-color-#{$c});
+  }
+}
+:host(:hover),
+:host(:focus-visible),
+:host([data-active]) {
+  background: var(--nlc-color-surface);
+}
+:host([color]:hover),
+:host([color]:focus-visible) {
+  background: color-mix(in srgb, var(--_fg) 12%, transparent);
+}
+:host([disabled]) {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: none;
+}
+.label {
+  flex: 1;
+}
+::slotted([slot="left-section"]),
+::slotted([slot="right-section"]) {
+  display: inline-flex;
+  align-items: center;
+}
+::slotted([slot="right-section"]) {
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}

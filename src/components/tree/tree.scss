@@ -1,0 +1,82 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+:host {
+  display: block;
+  font-size: var(--nlc-font-size-sm);
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  outline: none;
+}
+[part~="node"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding-inline: calc(var(--_level) * var(--nlc-tree-indent, 20px))
+    var(--nlc-space-xs);
+  border-radius: var(--nlc-radius-sm);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background: var(--nlc-color-surface);
+  }
+  @include touch {
+    min-height: var(--nlc-control-touch);
+  }
+}
+li:focus-visible > [part~="node"] {
+  @include focus-ring;
+  outline-offset: -2px;
+}
+li[aria-selected="true"] > [part~="node"] {
+  background: var(--_c-light);
+  color: var(--_c);
+}
+li[aria-disabled="true"] > [part~="node"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+[part~="chevron"] {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--nlc-color-text-muted);
+  transition: transform var(--nlc-motion-duration-fast);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+li[aria-expanded="true"] > [part~="node"] > [part~="chevron"] {
+  transform: rotate(90deg);
+}
+.spacer {
+  width: 18px;
+  flex-shrink: 0;
+}
+[part~="checkbox"] {
+  margin: 0 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--_c);
+  cursor: pointer;
+}
+[part~="label"] {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,69 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/variants" as *;
+
+@include accent;
+@include variants("light");
+
+:host {
+  display: block;
+}
+.root {
+  display: flex;
+  gap: var(--nlc-space-sm);
+  padding: var(--nlc-alert-padding, var(--nlc-space-sm) var(--nlc-space-md));
+  border: 1px solid var(--_bd);
+  border-radius: var(--nlc-alert-radius, var(--nlc-radius-md));
+  background: var(--_bg);
+  color: var(--_fg);
+}
+:host([variant="light"]) .root,
+:host(:not([variant])) .root,
+:host([variant="outline"]) .root,
+:host([variant="default"]) .root {
+  // Body text stays readable; only the title/icon use the accent.
+  color: var(--nlc-color-text);
+}
+// The light alert gets a hairline border of its color.
+:host([variant="light"]) .root,
+:host(:not([variant])) .root {
+  border-color: color-mix(in srgb, var(--_c) 28%, transparent);
+}
+[part="icon"] {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: var(--_fg);
+}
+.body {
+  flex: 1;
+  min-width: 0;
+}
+[part="title"] {
+  margin-bottom: 4px;
+  font-weight: var(--nlc-font-weight-bold);
+  color: var(--_fg);
+}
+[part="message"] {
+  font-size: var(--nlc-font-size-sm);
+}
+.close {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--nlc-radius-sm);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+
+  &:hover {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

@@ -1,0 +1,64 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-paper with-border p="xs">
+    <nlc-tree
+      id="tree-files"
+      label="File del progetto"
+      expanded='["src","components"]'
+      value='["button.ts"]'
+    ></nlc-tree>
+  </nlc-paper>
+  <nlc-paper with-border p="xs">
+    <nlc-tree
+      id="tree-check"
+      label="Permessi"
+      with-checkboxes
+      expanded='["admin"]'
+      checked='["users.read"]'
+      color="success"
+    ></nlc-tree>
+  </nlc-paper>
+</nlc-grid>
+<script>
+  document.getElementById("tree-files").data = [
+    {
+      value: "src",
+      label: "src",
+      children: [
+        {
+          value: "components",
+          label: "components",
+          children: [
+            { value: "button.ts", label: "button.ts" },
+            { value: "modal.ts", label: "modal.ts" },
+          ],
+        },
+        {
+          value: "core",
+          label: "core",
+          children: [{ value: "theme.ts", label: "theme.ts" }],
+        },
+        { value: "index.ts", label: "index.ts" },
+      ],
+    },
+    { value: "package.json", label: "package.json" },
+    { value: "readme", label: "README.md", disabled: true },
+  ];
+  document.getElementById("tree-check").data = [
+    {
+      value: "admin",
+      label: "Amministrazione",
+      children: [
+        {
+          value: "users",
+          label: "Utenti",
+          children: [
+            { value: "users.read", label: "Lettura" },
+            { value: "users.write", label: "Scrittura" },
+          ],
+        },
+        { value: "billing", label: "Fatturazione" },
+      ],
+    },
+    { value: "reports", label: "Report" },
+  ];
+</script>

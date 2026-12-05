@@ -1,0 +1,12 @@
+<nlc-button id="col-toggle" variant="light" size="sm">Apri / chiudi</nlc-button>
+<nlc-collapse id="col">
+  <nlc-paper bg="surface" p="md">
+    Contenuto collassabile di altezza qualsiasi. L'animazione usa solo CSS
+    (grid-template-rows), senza misurare l'altezza in JavaScript.
+  </nlc-paper>
+</nlc-collapse>
+<script>
+  document
+    .getElementById("col-toggle")
+    .addEventListener("click", () => document.getElementById("col").toggle());
+</script>

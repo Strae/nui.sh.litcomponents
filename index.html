@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nlc playground</title>
+    <script>
+      try {
+        var s = localStorage.getItem("nlc-playground-scheme");
+        if (s === "light" || s === "dark")
+          document.documentElement.setAttribute("data-nlc-scheme", s);
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/playground/playground.css" />
+  </head>
+  <body>
+    <header class="pg-header">
+      <strong>nlc</strong>
+      <select id="pg-nav" aria-label="Vai al componente"></select>
+      <select id="pg-theme" aria-label="Tema"></select>
+      <button id="pg-scheme" type="button">Light / Dark</button>
+    </header>
+    <main id="pg-main"></main>
+    <script type="module" src="/playground/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+@use "sass:map";
+
+// Visual variants driven by the accent vars from `accent()`.
+// Each sets --_bg / --_bg-hover / --_fg / --_bd, consumed by the component's own rules.
+$variant-values: (
+  filled: (
+    bg: var(--_c),
+    bg-hover: var(--_c-hover),
+    fg: var(--_on),
+    bd: transparent,
+  ),
+  light: (
+    bg: var(--_c-light),
+    bg-hover: var(--_c-light-hover),
+    fg: var(--_c),
+    bd: transparent,
+  ),
+  outline: (
+    bg: transparent,
+    bg-hover: var(--_c-light),
+    fg: var(--_c),
+    bd: var(--_c),
+  ),
+  subtle: (
+    bg: transparent,
+    bg-hover: var(--_c-light),
+    fg: var(--_c),
+    bd: transparent,
+  ),
+  default: (
+    bg: var(--nlc-color-bg),
+    bg-hover: var(--nlc-color-surface),
+    fg: var(--nlc-color-text),
+    bd: var(--nlc-color-border),
+  ),
+  transparent: (
+    bg: transparent,
+    bg-hover: transparent,
+    fg: var(--_c),
+    bd: transparent,
+  ),
+  white: (
+    bg: #fff,
+    bg-hover: #f1f3f5,
+    fg: var(--_c),
+    bd: transparent,
+  ),
+);
+
+// `variant="…"` on the host; `$default` also applies without the attribute (same rule,
+// so the default block is not emitted twice).
+@mixin variants($default: "filled") {
+  @each $v, $_ in $variant-values {
+    $sel: ':host([variant="#{$v}"])';
+    @if $v == $default {
+      $sel: ":host, #{$sel}";
+    }
+    #{$sel} {
+      @include variant($v);
+    }
+  }
+}
+
+// The declarations of one variant, for component-specific selectors.
+@mixin variant($v) {
+  @each $prop, $value in map.get($variant-values, $v) {
+    --_#{$prop}: #{$value};
+  }
+}

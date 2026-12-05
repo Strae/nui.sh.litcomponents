@@ -1,0 +1,33 @@
+<nlc-stack gap="md">
+  <nlc-confirm-bar id="bar-missing"></nlc-confirm-bar>
+  <nlc-confirm-bar id="bar-ready"></nlc-confirm-bar>
+  <nlc-confirm-bar id="bar-readonly" readonly></nlc-confirm-bar>
+  <div
+    style="
+      display: flex;
+      flex-direction: column;
+      min-height: 14rem;
+      padding: 0 1rem;
+      border: 1px dashed var(--nlc-color-border);
+      --nlc-confirm-bar-bleed: 1rem;
+    "
+  >
+    <nlc-text size="sm"
+      >Pagina breve: la barra <code>docked</code> resta in fondo al
+      contenitore.</nlc-text
+    >
+    <nlc-confirm-bar id="bar-docked" docked></nlc-confirm-bar>
+  </div>
+  <nlc-text id="bar-out" size="sm" c="dimmed">Premi un pulsante.</nlc-text>
+</nlc-stack>
+<script type="module">
+  document.getElementById("bar-missing").missing = [
+    "Il nome del tipo di entità.",
+    "Almeno un campo.",
+  ];
+  const out = document.getElementById("bar-out");
+  for (const bar of document.querySelectorAll("nlc-confirm-bar")) {
+    bar.addEventListener("nlc-confirm", () => (out.textContent = "Confermato"));
+    bar.addEventListener("nlc-cancel", () => (out.textContent = "Annullato"));
+  }
+</script>

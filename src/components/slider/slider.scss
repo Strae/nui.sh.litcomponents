@@ -1,0 +1,138 @@
+@use "sass:map";
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+$track: (
+  xs: 4px,
+  sm: 6px,
+  md: 8px,
+  lg: 10px,
+  xl: 12px,
+);
+:host {
+  --_track: 6px;
+  --_thumb: calc(var(--_track) * 3);
+  display: block;
+  padding-block: calc(var(--_thumb) / 2);
+  touch-action: none;
+}
+@each $s, $v in $track {
+  :host([size="#{$s}"]) {
+    --_track: #{$v};
+  }
+}
+:host([data-has-marks-labels]) {
+  padding-bottom: calc(var(--_thumb) / 2 + 1.5em);
+}
+.root {
+  position: relative;
+  height: var(--_thumb);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.track {
+  position: relative;
+  width: 100%;
+  height: var(--_track);
+  border-radius: var(--nlc-radius-full);
+  background: var(--nlc-slider-track, var(--nlc-color-surface));
+}
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--_from);
+  width: calc(var(--_to) - var(--_from));
+  border-radius: inherit;
+  background: var(--_c);
+}
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--_pos);
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border: 3px solid var(--_c);
+  border-radius: 50%;
+  background: var(--nlc-slider-thumb-bg, #fff);
+  box-shadow: var(--nlc-shadow-xs);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  outline: none;
+  transition: transform var(--nlc-motion-duration-fast);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+  &:active {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  // Larger invisible hit area on touch.
+  @include touch {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+    }
+  }
+}
+.label {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 2px 6px;
+  border-radius: var(--nlc-radius-sm);
+  background: var(--nlc-color-text);
+  color: var(--nlc-color-bg);
+  font-size: var(--nlc-font-size-xs);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--nlc-motion-duration-fast);
+}
+.thumb:hover .label,
+.thumb:focus-visible .label,
+.thumb[data-dragging] .label,
+:host([label-always-on]) .label {
+  opacity: 1;
+}
+.mark {
+  position: absolute;
+  top: 50%;
+  left: var(--_pos);
+  width: var(--_track);
+  height: var(--_track);
+  border: 2px solid var(--nlc-color-border);
+  border-radius: 50%;
+  background: var(--nlc-color-bg);
+  transform: translate(-50%, -50%);
+
+  &[data-filled] {
+    border-color: var(--_c);
+  }
+}
+.mark-label {
+  position: absolute;
+  top: calc(100% + var(--_thumb) / 2 + 4px);
+  left: var(--_pos);
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-text-muted);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+:host([disabled]) {
+  .root {
+    cursor: not-allowed;
+  }
+  .bar {
+    background: var(--nlc-color-border);
+  }
+  .thumb {
+    border-color: var(--nlc-color-border);
+    cursor: not-allowed;
+  }
+}

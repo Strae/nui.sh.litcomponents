@@ -1,0 +1,95 @@
+<nlc-page-edits
+  id="page-edits-demo"
+  description="Changes made to invoice #INV-2023-001"
+></nlc-page-edits>
+<script type="module">
+  const edits = document.querySelector("#page-edits-demo");
+  edits.changes = [
+    {
+      id: "company-name",
+      label: "Company name",
+      type: "form",
+      enabled: true,
+      pending: true,
+      groupLabel: "Customer information",
+      fieldDiffs: [
+        {
+          fieldLabel: "Company name",
+          beforeValue: "Acme Corp",
+          afterValue: "Acme Corp International",
+        },
+      ],
+      timestamp: Date.now() - 2 * 60_000,
+      undoFn: () => console.log("Undo company name"),
+      saveFn: () => new Promise((resolve) => setTimeout(resolve, 900)),
+    },
+    {
+      id: "new-line",
+      label: "New row: Cloud Data Storage",
+      type: "item-add",
+      enabled: true,
+      pending: true,
+      groupLabel: "Invoice items",
+      fieldDiffs: [
+        {
+          fieldLabel: "Item",
+          afterValue: "Added row with subtotal $3,000.00",
+        },
+      ],
+      timestamp: Date.now() - 5 * 60_000,
+      undoFn: () => console.log("Undo new item"),
+      saveFn: () => new Promise((resolve) => setTimeout(resolve, 1400)),
+    },
+    {
+      id: "quantity",
+      label: "Quantity: Custom Integration",
+      type: "item-draft",
+      enabled: true,
+      pending: true,
+      groupLabel: "Invoice items",
+      fieldDiffs: [
+        { fieldLabel: "Quantity", beforeValue: "35", afterValue: "40" },
+      ],
+      timestamp: Date.now() - 8 * 60_000,
+      undoFn: () => console.log("Undo quantity"),
+      saveFn: () => new Promise((resolve) => setTimeout(resolve, 600)),
+    },
+  ];
+
+  edits.addEventListener("nlc-page-edits-discard", () =>
+    console.log("Discard requested"),
+  );
+  edits.addEventListener("nlc-page-edits-undo", (event) =>
+    console.log("Undo requested", event.detail.change),
+  );
+  edits.addEventListener("nlc-page-edits-dismiss", () =>
+    console.log("Widget dismissed"),
+  );
+
+  // The same changes as cards (the Modifiche column), Paper and Material side by side: same sizes, another look.
+  for (const style of ["paper", "material"]) {
+    const cards = document.querySelector(`#page-edits-cards-${style}`);
+    cards.changes = edits.changes.map((change) => ({ ...change }));
+  }
+</script>
+<div
+  style="
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 20rem));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  "
+>
+  <nlc-page-edits
+    id="page-edits-cards-paper"
+    appearance="cards"
+    page-style="paper"
+    hide-actions
+  ></nlc-page-edits>
+  <nlc-page-edits
+    id="page-edits-cards-material"
+    appearance="cards"
+    page-style="material"
+    hide-actions
+  ></nlc-page-edits>
+</div>

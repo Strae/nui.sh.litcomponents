@@ -1,0 +1,30 @@
+@use "../../styles/mixins" as *;
+
+$dirs: row, column, row-reverse, column-reverse;
+
+:host {
+  display: flex;
+  gap: var(--_gap);
+}
+@each $d in $dirs {
+  :host([direction="#{$d}"]) {
+    flex-direction: $d;
+  }
+}
+@each $bp, $_ in $breakpoints {
+  @include up($bp) {
+    @each $d in $dirs {
+      :host([direction-#{$bp}="#{$d}"]) {
+        flex-direction: $d;
+      }
+    }
+  }
+}
+@each $w in wrap, nowrap, wrap-reverse {
+  :host([wrap="#{$w}"]) {
+    flex-wrap: $w;
+  }
+}
+@include gap-prop;
+@include flex-align-props;
+@include style-props;

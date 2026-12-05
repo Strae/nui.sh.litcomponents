@@ -1,0 +1,60 @@
+<nlc-grid cols="1" cols-md="2">
+  <nlc-cascader
+    class="cascader-demo"
+    label="Località"
+    placeholder="Regione / provincia / comune"
+    clearable
+    value="bergamo"
+  ></nlc-cascader>
+  <nlc-cascader
+    class="cascader-demo"
+    label="Hover + selezione intermedia"
+    placeholder="Scegli"
+    expand-trigger="hover"
+    change-on-select
+  ></nlc-cascader>
+</nlc-grid>
+<script>
+  const places = [
+    {
+      value: "lombardia",
+      label: "Lombardia",
+      children: [
+        {
+          value: "mi",
+          label: "Milano",
+          children: [
+            { value: "milano", label: "Milano" },
+            { value: "monza", label: "Monza" },
+          ],
+        },
+        {
+          value: "bg",
+          label: "Bergamo",
+          children: [
+            { value: "bergamo", label: "Bergamo" },
+            { value: "treviglio", label: "Treviglio" },
+          ],
+        },
+      ],
+    },
+    {
+      value: "lazio",
+      label: "Lazio",
+      children: [
+        {
+          value: "rm",
+          label: "Roma",
+          children: [
+            { value: "roma", label: "Roma" },
+            { value: "tivoli", label: "Tivoli" },
+          ],
+        },
+      ],
+    },
+    { value: "molise", label: "Molise", disabled: true },
+  ];
+  document
+    .querySelectorAll(".cascader-demo")
+    .forEach((el) => (el.data = places));
+</script>

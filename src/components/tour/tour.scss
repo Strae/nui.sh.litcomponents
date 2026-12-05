@@ -1,0 +1,94 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/floating" as *;
+
+@include floating-panel;
+
+:host {
+  display: contents;
+}
+.layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.layer:not(:popover-open) {
+  display: none;
+}
+.spotlight {
+  position: fixed;
+  border-radius: var(--nlc-tour-spotlight-radius, var(--nlc-radius-md));
+  // The huge shadow darkens everything except the target.
+  box-shadow: 0 0 0 9999px var(--nlc-tour-overlay, var(--nlc-color-overlay));
+  transition:
+    top var(--nlc-motion-duration) var(--nlc-motion-easing),
+    left var(--nlc-motion-duration) var(--nlc-motion-easing),
+    width var(--nlc-motion-duration) var(--nlc-motion-easing),
+    height var(--nlc-motion-duration) var(--nlc-motion-easing);
+  pointer-events: none;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+.dropdown {
+  position: fixed;
+  width: min(var(--nlc-tour-width, 320px), calc(100vw - 16px));
+  padding: var(--nlc-space-md);
+}
+.dropdown:not(:popover-open) {
+  display: block;
+}
+[part="title"] {
+  margin: 0 0 var(--nlc-space-xs);
+  font-size: var(--nlc-font-size-md);
+  font-weight: var(--nlc-font-weight-bold);
+}
+[part="content"] {
+  color: var(--nlc-color-text-muted);
+}
+[part="footer"] {
+  display: flex;
+  align-items: center;
+  gap: var(--nlc-space-xs);
+  margin-top: var(--nlc-space-md);
+}
+[part="progress"] {
+  margin-inline-end: auto;
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+button {
+  all: unset;
+  padding: 6px 12px;
+  border-radius: var(--nlc-radius-sm);
+  font-size: var(--nlc-font-size-sm);
+  font-weight: var(--nlc-font-weight-medium);
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+.secondary {
+  color: var(--nlc-color-text-muted);
+
+  &:hover {
+    background: var(--nlc-color-surface);
+  }
+}
+.primary {
+  background: var(--nlc-color-primary);
+  color: var(--nlc-color-on-primary);
+
+  &:hover {
+    background: var(--nlc-color-primary-hover);
+  }
+}

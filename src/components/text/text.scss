@@ -1,0 +1,23 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/text-props" as *;
+
+:host {
+  display: block;
+  margin: 0;
+  font-size: var(--nlc-font-size-md);
+}
+:host([inline]) {
+  display: inline;
+  font-size: inherit;
+}
+:host([inherit]) {
+  font: inherit;
+  color: inherit;
+}
+@each $s in $sizes {
+  :host([size="#{$s}"]) {
+    font-size: var(--nlc-font-size-#{$s});
+  }
+}
+@include text-props;
+@include style-props;

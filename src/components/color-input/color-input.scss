@@ -1,0 +1,16 @@
+@use "../../styles/field" as *;
+@use "../../styles/floating" as *;
+
+@include field;
+@include floating-panel;
+
+.dropdown {
+  z-index: var(--nlc-z-index-dropdown);
+  padding: var(--nlc-space-sm);
+}
+.preview {
+  margin-inline-start: calc(var(--_h) / 4);
+}
+.control {
+  padding-inline-start: calc(var(--_h) / 4);
+}

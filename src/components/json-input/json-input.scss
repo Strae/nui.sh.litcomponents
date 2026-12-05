@@ -1,0 +1,114 @@
+@use "../../styles/mixins" as *;
+
+:host {
+  display: block;
+}
+.root {
+  display: grid;
+  gap: var(--nlc-space-xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nlc-space-xs);
+  justify-content: flex-end;
+}
+
+// Contextual completion: a list under the caret.
+.root {
+  position: relative;
+}
+.completions {
+  position: absolute;
+  z-index: var(--nlc-z-index-dropdown, 300);
+  min-width: 14rem;
+  max-width: min(28rem, 100%);
+  max-height: 16rem;
+  overflow-y: auto;
+  padding: var(--nlc-space-xs);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-radius-md);
+  background: var(--nlc-color-popover, var(--nlc-color-card));
+  color: var(--nlc-color-text);
+  box-shadow: var(--nlc-shadow-md);
+  font-family: var(--nlc-font-family-mono, monospace);
+  font-size: var(--nlc-font-size-sm);
+}
+.completion {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nlc-space-sm);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--nlc-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+
+  &[aria-selected="true"] {
+    background: color-mix(in srgb, var(--nlc-color-primary) 12%, transparent);
+    color: var(--nlc-color-primary);
+  }
+}
+.c-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c-detail {
+  color: var(--nlc-color-text-muted);
+  font-size: var(--nlc-font-size-xs);
+}
+
+// Code editor (advanced): label, editor, helper / error like the other fields.
+.label {
+  font-size: var(--nlc-input-label-size, var(--nlc-font-size-sm));
+  font-weight: var(--nlc-font-weight-medium);
+  color: var(--nlc-input-label-color, var(--nlc-color-text));
+}
+.editor {
+  min-width: 0;
+  // `light-dark()` of the syntax colors follows the scheme the theme sets
+  color-scheme: inherit;
+}
+.editor[data-invalid] .cm-editor {
+  border-color: var(--nlc-color-danger);
+}
+.helper,
+.error {
+  font-size: var(--nlc-font-size-xs);
+}
+.helper {
+  color: var(--nlc-color-text-muted);
+}
+.error {
+  color: var(--nlc-color-danger);
+}
+
+// Problems against the schema: a quiet list, not an error (the value is still valid JSON).
+.issues {
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-text);
+  border-left: 3px solid var(--nlc-color-warning, var(--nlc-color-primary));
+  padding: var(--nlc-space-xs) var(--nlc-space-sm);
+  background: var(--nlc-color-surface);
+  ul {
+    margin: var(--nlc-space-xs) 0 0;
+    padding-left: 1.2em;
+  }
+}
+
+// "Insert value": a drill-down field over the variables, then Insert / Cancel.
+.insert-panel {
+  display: grid;
+  gap: var(--nlc-space-sm);
+  padding: var(--nlc-space-sm);
+  border: 1px solid var(--nlc-color-border);
+  border-radius: var(--nlc-radius-sm);
+}
+.insert-actions {
+  display: flex;
+  gap: var(--nlc-space-sm);
+}
+.insert-where {
+  font-size: var(--nlc-font-size-xs);
+  color: var(--nlc-color-danger);
+}

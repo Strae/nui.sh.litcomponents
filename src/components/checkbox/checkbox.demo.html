@@ -1,0 +1,28 @@
+<nlc-checkbox
+  label="Accetto i termini"
+  helper="Obbligatorio per continuare"
+  required
+></nlc-checkbox>
+<nlc-group>
+  <nlc-checkbox checked label="Checked"></nlc-checkbox>
+  <nlc-checkbox indeterminate label="Indeterminate"></nlc-checkbox>
+  <nlc-checkbox
+    checked
+    color="success"
+    size="lg"
+    label="Success lg"
+  ></nlc-checkbox>
+  <nlc-checkbox disabled label="Disabilitato"></nlc-checkbox>
+  <nlc-checkbox label-position="left" label="Label a sinistra"></nlc-checkbox>
+</nlc-group>
+<nlc-checkbox-group
+  label="Framework preferiti"
+  helper="Scegline almeno uno"
+  name="fw"
+  value='["lit"]'
+  orientation="horizontal"
+>
+  <nlc-checkbox value="lit" label="Lit"></nlc-checkbox>
+  <nlc-checkbox value="vue" label="Vue"></nlc-checkbox>
+  <nlc-checkbox value="svelte" label="Svelte"></nlc-checkbox>
+</nlc-checkbox-group>

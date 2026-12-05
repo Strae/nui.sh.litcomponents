@@ -1,0 +1,54 @@
+<nlc-stack gap="lg">
+  <nlc-sentence-field id="sf-acl" size="xl" align="center"></nlc-sentence-field>
+  <nlc-sentence-field id="sf-small"></nlc-sentence-field>
+  <nlc-text id="sf-out" size="sm" c="dimmed">—</nlc-text>
+</nlc-stack>
+<script type="module">
+  const opt = (kind) => (key) => ({ key, kind });
+  const conditions = [
+    { key: "all", label: "tutti i record", kind: "root" },
+    { key: "own_company", label: "della propria azienda", kind: "root" },
+    { key: "field_value", label: "campo con valore", kind: "root" },
+  ];
+  const slots = (value) => [
+    {
+      key: "action",
+      label: "Azione",
+      before: "Può",
+      allowCustom: true,
+      options: ["view", "create", "update", "delete", "print"].map(
+        opt("system"),
+      ),
+    },
+    {
+      key: "on",
+      label: "Tipo di entità",
+      before: "su",
+      allowCustom: true,
+      options: ["invoice", "quote", "contact"].map(opt("entity")),
+    },
+    {
+      key: "condition",
+      label: "Condizione",
+      before: "se",
+      options: conditions,
+    },
+    {
+      key: "values",
+      label: "Valori",
+      multiple: true,
+      allowCustom: true,
+      hidden: value.condition !== "field_value",
+      options: ["draft", "sent", "paid"].map(opt("value")),
+    },
+  ];
+  const out = document.getElementById("sf-out");
+  for (const el of document.querySelectorAll("nlc-sentence-field")) {
+    el.value = { action: "view", on: "invoice", condition: "own_company" };
+    el.slots = slots(el.value);
+    el.addEventListener("change", (e) => {
+      el.slots = slots(e.detail.values);
+      out.textContent = JSON.stringify(e.detail.values);
+    });
+  }
+</script>

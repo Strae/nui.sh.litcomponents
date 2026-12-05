@@ -1,0 +1,27 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/text-props" as *;
+
+:host {
+  --_fs: var(--nlc-heading-h1);
+  display: block;
+  margin: 0;
+  font-size: var(--_fs);
+  font-weight: var(--nlc-heading-weight);
+  line-height: var(--nlc-heading-line-height);
+}
+@for $i from 1 through 6 {
+  :host([order="#{$i}"]) {
+    --_fs: var(--nlc-heading-h#{$i});
+  }
+  // `size` decouples visual size from the semantic level.
+  :host([size="h#{$i}"]) {
+    --_fs: var(--nlc-heading-h#{$i}) !important;
+  }
+}
+@each $s in $sizes {
+  :host([size="#{$s}"]) {
+    --_fs: var(--nlc-font-size-#{$s}) !important;
+  }
+}
+@include text-props;
+@include style-props;

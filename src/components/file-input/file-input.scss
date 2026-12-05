@@ -1,0 +1,26 @@
+@use "../../styles/field" as *;
+
+@include field;
+
+.control {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.placeholder {
+  color: var(--nlc-color-text-muted);
+}
+.native {
+  display: none;
+}
+:host([data-dragging]) .wrapper {
+  border-style: dashed;
+  border-color: var(--nlc-color-primary);
+  background: var(--nlc-color-primary-light);
+}
+:host([disabled]) .control {
+  cursor: not-allowed;
+}

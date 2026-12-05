@@ -1,0 +1,80 @@
+@use "../../styles/mixins" as *;
+
+@include accent;
+
+:host {
+  --_bullet: var(--nlc-timeline-bullet-size, 20px);
+  --_line: var(--nlc-timeline-line-width, 2px);
+  --_line-style: solid;
+  position: relative;
+  display: block;
+  padding-inline-start: calc(var(--_bullet) + var(--nlc-space-md));
+  padding-bottom: var(--nlc-space-lg);
+}
+:host(:last-child) {
+  padding-bottom: 0;
+}
+// Line from this bullet to the next one.
+:host(:not(:last-child))::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--_bullet) / 2 - var(--_line) / 2);
+  border-inline-start: var(--_line) var(--_line-style) var(--nlc-color-border);
+}
+:host([data-line-active]:not(:last-child))::before {
+  border-color: var(--_c);
+}
+:host([line-variant="dashed"]) {
+  --_line-style: dashed;
+}
+:host([line-variant="dotted"]) {
+  --_line-style: dotted;
+}
+:host([data-align="right"]) {
+  padding-inline: 0 calc(var(--_bullet) + var(--nlc-space-md));
+  text-align: end;
+}
+:host([data-align="right"]:not(:last-child))::before {
+  left: auto;
+  right: calc(var(--_bullet) / 2 - var(--_line) / 2);
+}
+[part="bullet"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_bullet);
+  height: var(--_bullet);
+  border: var(--_line) solid var(--nlc-color-border);
+  border-radius: 50%;
+  background: var(--nlc-color-bg);
+  color: var(--nlc-color-text);
+  font-size: calc(var(--_bullet) * 0.55);
+}
+:host([data-align="right"]) [part="bullet"] {
+  left: auto;
+  right: 0;
+}
+:host([data-active]) [part="bullet"] {
+  border-color: var(--_c);
+  background: var(--_c);
+  color: var(--_on);
+}
+::slotted([slot="bullet"]) {
+  display: flex;
+  width: 70%;
+  height: 70%;
+}
+[part="title"] {
+  margin-bottom: 4px;
+  font-weight: var(--nlc-font-weight-medium);
+  line-height: var(--_bullet);
+}
+[part="content"] {
+  font-size: var(--nlc-font-size-sm);
+  color: var(--nlc-color-text-muted);
+}

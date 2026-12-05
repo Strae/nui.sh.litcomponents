@@ -1,0 +1,25 @@
+<nlc-group>
+  <nlc-button data-drawer="right">Destra</nlc-button>
+  <nlc-button data-drawer="left" variant="light">Sinistra</nlc-button>
+  <nlc-button data-drawer="bottom" variant="light">Basso</nlc-button>
+</nlc-group>
+<nlc-drawer id="drawer" heading="Filtri" size="sm">
+  <nlc-stack>
+    <nlc-checkbox label="Disponibili"></nlc-checkbox>
+    <nlc-checkbox label="In offerta"></nlc-checkbox>
+    <nlc-slider range value="20,80" aria-label="Prezzo"></nlc-slider>
+  </nlc-stack>
+  <nlc-button slot="footer" block id="drawer-apply">Applica</nlc-button>
+</nlc-drawer>
+<script>
+  const drawer = document.getElementById("drawer");
+  document.querySelectorAll("[data-drawer]").forEach((b) =>
+    b.addEventListener("click", () => {
+      drawer.position = b.dataset.drawer;
+      drawer.open();
+    }),
+  );
+  document
+    .getElementById("drawer-apply")
+    .addEventListener("click", () => drawer.close());
+</script>
