@@ -1,6 +1,6 @@
 {
   "name": "nui.sh.litcomponents",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Customizable web components built with Lit",
   "type": "module",
   "license": "MIT",
@@ -34,6 +34,7 @@
     "dist",
     "custom-elements.json",
     "README.md",
+    "AI.md",
     "docs",
     "THIRD-PARTY-NOTICES.md",
     "!dist/opencalc",
