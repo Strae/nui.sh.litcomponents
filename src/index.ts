@@ -11,6 +11,7 @@ export * from "./components/app-shell/app-shell";
 export * from "./components/aspect-ratio/aspect-ratio";
 export * from "./components/autocomplete/autocomplete";
 export * from "./components/avatar/avatar";
+export * from "./components/avatar-picker/avatar-picker";
 export * from "./components/background-image/background-image";
 export * from "./components/badge/badge";
 export * from "./components/box/box";

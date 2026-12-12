@@ -1,6 +1,6 @@
 # `<nlc-avatar>`
 
-Last updated: 2026-12-05
+Last updated: 2026-12-12
 
 ```js
 import "nui.sh.litcomponents/avatar";
@@ -9,6 +9,10 @@ import "nui.sh.litcomponents/avatar";
 Registers `<nlc-avatar>`, `<nlc-avatar-group>`.
 
 User avatar: image, initials (from `name`) or a placeholder icon.
+
+Images load lazily (`loading="lazy"`) and decode asynchronously. The fallback
+(slotted content, then initials, then the placeholder icon) stays underneath
+the image. It remains visible while the image loads and if the image fails.
 
 Attributes: `src`, `alt`, `name` (initials + accessible name), `auto-color`
 (color derived from `name`), `variant` (default `light`), `color`, `size` (`xs..xl`),
@@ -66,8 +70,9 @@ Adapted from `src/components/avatar/avatar.demo.html`, texts in English (run `np
 <nlc-group>
   <nlc-avatar
     src="https://i.pravatar.cc/120?img=12"
-    alt="John Smith"
+    name="John Smith"
   ></nlc-avatar>
+  <nlc-avatar src="data:image/png;base64,AA==" name="Alex Brown"></nlc-avatar>
   <nlc-avatar name="Jane Doe" auto-color></nlc-avatar>
   <nlc-avatar
     name="Mark Green"
@@ -87,4 +92,5 @@ Adapted from `src/components/avatar/avatar.demo.html`, texts in English (run `np
 
 ## Network and data
 
-The component makes no network calls: data comes from attributes, properties, slots or child elements, and changes are reported with events.
+The browser loads the supplied `src` as an image. The component does not fetch
+any other data.

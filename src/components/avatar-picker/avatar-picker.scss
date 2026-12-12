@@ -1,0 +1,65 @@
+:host {
+  display: block;
+}
+
+[role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--nlc-avatar-picker-min, 7.5rem), 1fr)
+  );
+  gap: var(--nlc-space-sm, 0.6rem);
+}
+
+button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nlc-space-xs, 0.35rem);
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--nlc-color-border, #ccc);
+  border-radius: var(--nlc-radius-md, 8px);
+  background: var(--nlc-color-card, #fff);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+button:enabled:hover {
+  background: color-mix(
+    in srgb,
+    var(--nlc-color-primary, currentColor) 8%,
+    var(--nlc-color-card, #fff)
+  );
+}
+
+button[aria-checked="true"] {
+  border-width: 3px;
+  border-color: var(--nlc-color-primary, currentColor);
+  padding: calc(0.6rem - 1.5px) calc(0.8rem - 1.5px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--nlc-color-focus, currentColor);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[role="radiogroup"][aria-busy="true"] button {
+  cursor: progress;
+}
+
+[part="label"] {
+  font-weight: var(--nlc-font-weight-bold, 700);
+}
+
+[part="description"] {
+  color: var(--nlc-color-text-muted, #666);
+  font-size: var(--nlc-font-size-sm, 0.85rem);
+}
